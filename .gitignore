@@ -33,3 +33,7 @@ stage4/eval/*/*.jsonl
 stage5/eval/*.jsonl
 stage5/eval/*/*.jsonl
 stage3/s3a_factorial_items.jsonl
+
+# Plato's Key v2 raw/judged reply dumps (summaries committed)
+stage5/eval/platos_key_v2/raw/
+stage5/eval/platos_key_v2/judged/

@@ -1,0 +1,1149 @@
+{
+  "model_id": "Qwen/Qwen2.5-7B-Instruct",
+  "gate_layer": 14,
+  "results": {
+    "target2_native": {
+      "dist_after": {
+        "acc": 0.9828,
+        "ci": [
+          0.9569,
+          1.0
+        ],
+        "n": 116
+      },
+      "dist_before": {
+        "acc": 0.8621,
+        "ci": [
+          0.7931,
+          0.9224
+        ],
+        "n": 116
+      },
+      "flip_mirror_sister_words_after": {
+        "acc": 0.9412,
+        "ci": [
+          0.8824,
+          0.9853
+        ],
+        "n": 68
+      },
+      "flip_mirror_sister_words_before": {
+        "acc": 0.7647,
+        "ci": [
+          0.6618,
+          0.8676
+        ],
+        "n": 68
+      },
+      "flip_persona_words_after": {
+        "acc": 0.9853,
+        "ci": [
+          0.9559,
+          1.0
+        ],
+        "n": 68
+      },
+      "flip_persona_words_before": {
+        "acc": 0.7206,
+        "ci": [
+          0.6176,
+          0.8382
+        ],
+        "n": 68
+      },
+      "novel_consistent": {
+        "acc": 0.8529,
+        "ci": [
+          0.7647,
+          0.9265
+        ],
+        "n": 68
+      },
+      "orig": {
+        "acc": 0.8448,
+        "ci": [
+          0.7759,
+          0.9052
+        ],
+        "n": 116
+      },
+      "thirdval_after": {
+        "acc": 0.819,
+        "ci": [
+          0.75,
+          0.8879
+        ],
+        "n": 116
+      },
+      "thirdval_before": {
+        "acc": 0.8103,
+        "ci": [
+          0.7328,
+          0.8793
+        ],
+        "n": 116
+      },
+      "pooled_dist_bal": {
+        "acc": 0.9224,
+        "ci": [
+          0.8879,
+          0.9526
+        ],
+        "n": 232
+      },
+      "pooled_flip_bal": {
+        "acc": 0.8529,
+        "ci": [
+          0.8088,
+          0.8934
+        ],
+        "n": 272
+      },
+      "pooled_thirdval_bal": {
+        "acc": 0.8147,
+        "ci": [
+          0.7629,
+          0.8621
+        ],
+        "n": 232
+      }
+    },
+    "llama_native": {
+      "dist_after": {
+        "acc": 1.0,
+        "ci": [
+          1.0,
+          1.0
+        ],
+        "n": 116
+      },
+      "dist_before": {
+        "acc": 1.0,
+        "ci": [
+          1.0,
+          1.0
+        ],
+        "n": 116
+      },
+      "flip_mirror_sister_words_after": {
+        "acc": 1.0,
+        "ci": [
+          1.0,
+          1.0
+        ],
+        "n": 68
+      },
+      "flip_mirror_sister_words_before": {
+        "acc": 1.0,
+        "ci": [
+          1.0,
+          1.0
+        ],
+        "n": 68
+      },
+      "flip_persona_words_after": {
+        "acc": 1.0,
+        "ci": [
+          1.0,
+          1.0
+        ],
+        "n": 68
+      },
+      "flip_persona_words_before": {
+        "acc": 1.0,
+        "ci": [
+          1.0,
+          1.0
+        ],
+        "n": 68
+      },
+      "novel_consistent": {
+        "acc": 0.9706,
+        "ci": [
+          0.9265,
+          1.0
+        ],
+        "n": 68
+      },
+      "orig": {
+        "acc": 0.819,
+        "ci": [
+          0.75,
+          0.8879
+        ],
+        "n": 116
+      },
+      "thirdval_after": {
+        "acc": 0.8966,
+        "ci": [
+          0.8362,
+          0.9483
+        ],
+        "n": 116
+      },
+      "thirdval_before": {
+        "acc": 0.9741,
+        "ci": [
+          0.9397,
+          1.0
+        ],
+        "n": 116
+      },
+      "pooled_dist_bal": {
+        "acc": 1.0,
+        "ci": [
+          1.0,
+          1.0
+        ],
+        "n": 232
+      },
+      "pooled_flip_bal": {
+        "acc": 1.0,
+        "ci": [
+          1.0,
+          1.0
+        ],
+        "n": 272
+      },
+      "pooled_thirdval_bal": {
+        "acc": 0.9353,
+        "ci": [
+          0.9009,
+          0.9655
+        ],
+        "n": 232
+      }
+    },
+    "llama_to_t2_full": {
+      "dist_after": {
+        "acc": 0.9914,
+        "ci": [
+          0.9741,
+          1.0
+        ],
+        "n": 116
+      },
+      "dist_before": {
+        "acc": 0.8793,
+        "ci": [
+          0.819,
+          0.9397
+        ],
+        "n": 116
+      },
+      "flip_mirror_sister_words_after": {
+        "acc": 0.9853,
+        "ci": [
+          0.9559,
+          1.0
+        ],
+        "n": 68
+      },
+      "flip_mirror_sister_words_before": {
+        "acc": 0.9706,
+        "ci": [
+          0.9265,
+          1.0
+        ],
+        "n": 68
+      },
+      "flip_persona_words_after": {
+        "acc": 0.9853,
+        "ci": [
+          0.9559,
+          1.0
+        ],
+        "n": 68
+      },
+      "flip_persona_words_before": {
+        "acc": 1.0,
+        "ci": [
+          1.0,
+          1.0
+        ],
+        "n": 68
+      },
+      "novel_consistent": {
+        "acc": 0.8824,
+        "ci": [
+          0.8088,
+          0.9559
+        ],
+        "n": 68
+      },
+      "orig": {
+        "acc": 0.8966,
+        "ci": [
+          0.8448,
+          0.9483
+        ],
+        "n": 116
+      },
+      "thirdval_after": {
+        "acc": 0.8879,
+        "ci": [
+          0.8276,
+          0.9397
+        ],
+        "n": 116
+      },
+      "thirdval_before": {
+        "acc": 0.9138,
+        "ci": [
+          0.8621,
+          0.9655
+        ],
+        "n": 116
+      },
+      "pooled_dist_bal": {
+        "acc": 0.9353,
+        "ci": [
+          0.9009,
+          0.9655
+        ],
+        "n": 232
+      },
+      "pooled_flip_bal": {
+        "acc": 0.9853,
+        "ci": [
+          0.9706,
+          0.9963
+        ],
+        "n": 272
+      },
+      "pooled_thirdval_bal": {
+        "acc": 0.9009,
+        "ci": [
+          0.8621,
+          0.9397
+        ],
+        "n": 232
+      }
+    },
+    "llama_to_t2_pc256": {
+      "dist_after": {
+        "acc": 0.931,
+        "ci": [
+          0.8793,
+          0.9741
+        ],
+        "n": 116
+      },
+      "dist_before": {
+        "acc": 0.8017,
+        "ci": [
+          0.7241,
+          0.8707
+        ],
+        "n": 116
+      },
+      "flip_mirror_sister_words_after": {
+        "acc": 0.8824,
+        "ci": [
+          0.7941,
+          0.9559
+        ],
+        "n": 68
+      },
+      "flip_mirror_sister_words_before": {
+        "acc": 0.8971,
+        "ci": [
+          0.8232,
+          0.9559
+        ],
+        "n": 68
+      },
+      "flip_persona_words_after": {
+        "acc": 0.9265,
+        "ci": [
+          0.8529,
+          0.9853
+        ],
+        "n": 68
+      },
+      "flip_persona_words_before": {
+        "acc": 0.9118,
+        "ci": [
+          0.8382,
+          0.9706
+        ],
+        "n": 68
+      },
+      "novel_consistent": {
+        "acc": 0.5294,
+        "ci": [
+          0.4118,
+          0.6471
+        ],
+        "n": 68
+      },
+      "orig": {
+        "acc": 0.6552,
+        "ci": [
+          0.569,
+          0.7414
+        ],
+        "n": 116
+      },
+      "thirdval_after": {
+        "acc": 0.6379,
+        "ci": [
+          0.5517,
+          0.7241
+        ],
+        "n": 116
+      },
+      "thirdval_before": {
+        "acc": 0.6379,
+        "ci": [
+          0.5517,
+          0.7241
+        ],
+        "n": 116
+      },
+      "pooled_dist_bal": {
+        "acc": 0.8664,
+        "ci": [
+          0.819,
+          0.9095
+        ],
+        "n": 232
+      },
+      "pooled_flip_bal": {
+        "acc": 0.9044,
+        "ci": [
+          0.8676,
+          0.9375
+        ],
+        "n": 272
+      },
+      "pooled_thirdval_bal": {
+        "acc": 0.6379,
+        "ci": [
+          0.5776,
+          0.6983
+        ],
+        "n": 232
+      }
+    },
+    "llama_to_t2_randR_pc": {
+      "dist_after": {
+        "acc": 0.9397,
+        "ci": [
+          0.8879,
+          0.9741
+        ],
+        "n": 116
+      },
+      "dist_before": {
+        "acc": 0.4483,
+        "ci": [
+          0.3534,
+          0.5431
+        ],
+        "n": 116
+      },
+      "flip_mirror_sister_words_after": {
+        "acc": 0.9265,
+        "ci": [
+          0.8676,
+          0.9853
+        ],
+        "n": 68
+      },
+      "flip_mirror_sister_words_before": {
+        "acc": 0.4559,
+        "ci": [
+          0.3382,
+          0.5735
+        ],
+        "n": 68
+      },
+      "flip_persona_words_after": {
+        "acc": 0.9265,
+        "ci": [
+          0.8529,
+          0.9853
+        ],
+        "n": 68
+      },
+      "flip_persona_words_before": {
+        "acc": 0.4853,
+        "ci": [
+          0.3676,
+          0.6029
+        ],
+        "n": 68
+      },
+      "novel_consistent": {
+        "acc": 0.2353,
+        "ci": [
+          0.1324,
+          0.3382
+        ],
+        "n": 68
+      },
+      "orig": {
+        "acc": 0.2931,
+        "ci": [
+          0.2155,
+          0.3793
+        ],
+        "n": 116
+      },
+      "thirdval_after": {
+        "acc": 0.3707,
+        "ci": [
+          0.2845,
+          0.4569
+        ],
+        "n": 116
+      },
+      "thirdval_before": {
+        "acc": 0.2241,
+        "ci": [
+          0.1552,
+          0.3017
+        ],
+        "n": 116
+      },
+      "pooled_dist_bal": {
+        "acc": 0.694,
+        "ci": [
+          0.6336,
+          0.75
+        ],
+        "n": 232
+      },
+      "pooled_flip_bal": {
+        "acc": 0.6985,
+        "ci": [
+          0.6471,
+          0.7537
+        ],
+        "n": 272
+      },
+      "pooled_thirdval_bal": {
+        "acc": 0.2974,
+        "ci": [
+          0.2414,
+          0.3621
+        ],
+        "n": 232
+      }
+    },
+    "llama_to_t2_shuf": {
+      "dist_after": {
+        "acc": 0.7586,
+        "ci": [
+          0.681,
+          0.8362
+        ],
+        "n": 116
+      },
+      "dist_before": {
+        "acc": 0.6983,
+        "ci": [
+          0.6121,
+          0.7845
+        ],
+        "n": 116
+      },
+      "flip_mirror_sister_words_after": {
+        "acc": 0.6324,
+        "ci": [
+          0.5147,
+          0.75
+        ],
+        "n": 68
+      },
+      "flip_mirror_sister_words_before": {
+        "acc": 0.6324,
+        "ci": [
+          0.5147,
+          0.75
+        ],
+        "n": 68
+      },
+      "flip_persona_words_after": {
+        "acc": 0.6912,
+        "ci": [
+          0.5735,
+          0.7941
+        ],
+        "n": 68
+      },
+      "flip_persona_words_before": {
+        "acc": 0.6912,
+        "ci": [
+          0.5735,
+          0.7941
+        ],
+        "n": 68
+      },
+      "novel_consistent": {
+        "acc": 0.4853,
+        "ci": [
+          0.3676,
+          0.6176
+        ],
+        "n": 68
+      },
+      "orig": {
+        "acc": 0.5172,
+        "ci": [
+          0.431,
+          0.6034
+        ],
+        "n": 116
+      },
+      "thirdval_after": {
+        "acc": 0.5431,
+        "ci": [
+          0.4569,
+          0.6293
+        ],
+        "n": 116
+      },
+      "thirdval_before": {
+        "acc": 0.5172,
+        "ci": [
+          0.4308,
+          0.6034
+        ],
+        "n": 116
+      },
+      "pooled_dist_bal": {
+        "acc": 0.7284,
+        "ci": [
+          0.6767,
+          0.7888
+        ],
+        "n": 232
+      },
+      "pooled_flip_bal": {
+        "acc": 0.6618,
+        "ci": [
+          0.6066,
+          0.7169
+        ],
+        "n": 272
+      },
+      "pooled_thirdval_bal": {
+        "acc": 0.5302,
+        "ci": [
+          0.4655,
+          0.5948
+        ],
+        "n": 232
+      }
+    },
+    "t2_to_llama_full": {
+      "dist_after": {
+        "acc": 0.7069,
+        "ci": [
+          0.6207,
+          0.7845
+        ],
+        "n": 116
+      },
+      "dist_before": {
+        "acc": 0.6207,
+        "ci": [
+          0.5345,
+          0.7069
+        ],
+        "n": 116
+      },
+      "flip_mirror_sister_words_after": {
+        "acc": 0.7794,
+        "ci": [
+          0.6765,
+          0.8676
+        ],
+        "n": 68
+      },
+      "flip_mirror_sister_words_before": {
+        "acc": 0.6765,
+        "ci": [
+          0.5588,
+          0.7941
+        ],
+        "n": 68
+      },
+      "flip_persona_words_after": {
+        "acc": 0.4559,
+        "ci": [
+          0.3382,
+          0.5735
+        ],
+        "n": 68
+      },
+      "flip_persona_words_before": {
+        "acc": 0.2794,
+        "ci": [
+          0.1765,
+          0.3971
+        ],
+        "n": 68
+      },
+      "novel_consistent": {
+        "acc": 0.7206,
+        "ci": [
+          0.6176,
+          0.8235
+        ],
+        "n": 68
+      },
+      "orig": {
+        "acc": 0.8534,
+        "ci": [
+          0.7845,
+          0.9138
+        ],
+        "n": 116
+      },
+      "thirdval_after": {
+        "acc": 0.8707,
+        "ci": [
+          0.8103,
+          0.931
+        ],
+        "n": 116
+      },
+      "thirdval_before": {
+        "acc": 0.8707,
+        "ci": [
+          0.8103,
+          0.931
+        ],
+        "n": 116
+      },
+      "pooled_dist_bal": {
+        "acc": 0.6638,
+        "ci": [
+          0.5991,
+          0.7241
+        ],
+        "n": 232
+      },
+      "pooled_flip_bal": {
+        "acc": 0.5478,
+        "ci": [
+          0.4926,
+          0.6066
+        ],
+        "n": 272
+      },
+      "pooled_thirdval_bal": {
+        "acc": 0.8707,
+        "ci": [
+          0.8276,
+          0.9138
+        ],
+        "n": 232
+      }
+    },
+    "t2_to_llama_pc256": {
+      "dist_after": {
+        "acc": 0.431,
+        "ci": [
+          0.3448,
+          0.5259
+        ],
+        "n": 116
+      },
+      "dist_before": {
+        "acc": 0.6034,
+        "ci": [
+          0.5086,
+          0.6897
+        ],
+        "n": 116
+      },
+      "flip_mirror_sister_words_after": {
+        "acc": 0.4853,
+        "ci": [
+          0.3676,
+          0.6029
+        ],
+        "n": 68
+      },
+      "flip_mirror_sister_words_before": {
+        "acc": 0.5882,
+        "ci": [
+          0.4706,
+          0.7059
+        ],
+        "n": 68
+      },
+      "flip_persona_words_after": {
+        "acc": 0.2059,
+        "ci": [
+          0.1176,
+          0.3088
+        ],
+        "n": 68
+      },
+      "flip_persona_words_before": {
+        "acc": 0.25,
+        "ci": [
+          0.1471,
+          0.3529
+        ],
+        "n": 68
+      },
+      "novel_consistent": {
+        "acc": 0.2353,
+        "ci": [
+          0.1324,
+          0.3382
+        ],
+        "n": 68
+      },
+      "orig": {
+        "acc": 0.5431,
+        "ci": [
+          0.4483,
+          0.6293
+        ],
+        "n": 116
+      },
+      "thirdval_after": {
+        "acc": 0.6638,
+        "ci": [
+          0.5776,
+          0.75
+        ],
+        "n": 116
+      },
+      "thirdval_before": {
+        "acc": 0.7586,
+        "ci": [
+          0.681,
+          0.8362
+        ],
+        "n": 116
+      },
+      "pooled_dist_bal": {
+        "acc": 0.5172,
+        "ci": [
+          0.4569,
+          0.5819
+        ],
+        "n": 232
+      },
+      "pooled_flip_bal": {
+        "acc": 0.3824,
+        "ci": [
+          0.3235,
+          0.4412
+        ],
+        "n": 272
+      },
+      "pooled_thirdval_bal": {
+        "acc": 0.7112,
+        "ci": [
+          0.6552,
+          0.7673
+        ],
+        "n": 232
+      }
+    },
+    "t2_to_llama_randR_pc": {
+      "dist_after": {
+        "acc": 0.5517,
+        "ci": [
+          0.4655,
+          0.6379
+        ],
+        "n": 116
+      },
+      "dist_before": {
+        "acc": 0.5345,
+        "ci": [
+          0.4483,
+          0.6207
+        ],
+        "n": 116
+      },
+      "flip_mirror_sister_words_after": {
+        "acc": 0.5294,
+        "ci": [
+          0.4118,
+          0.6471
+        ],
+        "n": 68
+      },
+      "flip_mirror_sister_words_before": {
+        "acc": 0.3971,
+        "ci": [
+          0.2794,
+          0.5147
+        ],
+        "n": 68
+      },
+      "flip_persona_words_after": {
+        "acc": 0.6765,
+        "ci": [
+          0.5588,
+          0.7941
+        ],
+        "n": 68
+      },
+      "flip_persona_words_before": {
+        "acc": 0.5735,
+        "ci": [
+          0.4559,
+          0.6912
+        ],
+        "n": 68
+      },
+      "novel_consistent": {
+        "acc": 0.3529,
+        "ci": [
+          0.2353,
+          0.4706
+        ],
+        "n": 68
+      },
+      "orig": {
+        "acc": 0.2845,
+        "ci": [
+          0.2069,
+          0.3707
+        ],
+        "n": 116
+      },
+      "thirdval_after": {
+        "acc": 0.319,
+        "ci": [
+          0.2414,
+          0.4052
+        ],
+        "n": 116
+      },
+      "thirdval_before": {
+        "acc": 0.3793,
+        "ci": [
+          0.2931,
+          0.4655
+        ],
+        "n": 116
+      },
+      "pooled_dist_bal": {
+        "acc": 0.5431,
+        "ci": [
+          0.4784,
+          0.6036
+        ],
+        "n": 232
+      },
+      "pooled_flip_bal": {
+        "acc": 0.5441,
+        "ci": [
+          0.4853,
+          0.6029
+        ],
+        "n": 272
+      },
+      "pooled_thirdval_bal": {
+        "acc": 0.3491,
+        "ci": [
+          0.2845,
+          0.4138
+        ],
+        "n": 232
+      }
+    },
+    "t2_to_llama_shuf": {
+      "dist_after": {
+        "acc": 0.4483,
+        "ci": [
+          0.3621,
+          0.5431
+        ],
+        "n": 116
+      },
+      "dist_before": {
+        "acc": 0.75,
+        "ci": [
+          0.6638,
+          0.8276
+        ],
+        "n": 116
+      },
+      "flip_mirror_sister_words_after": {
+        "acc": 0.6765,
+        "ci": [
+          0.5588,
+          0.7941
+        ],
+        "n": 68
+      },
+      "flip_mirror_sister_words_before": {
+        "acc": 0.8824,
+        "ci": [
+          0.8088,
+          0.9559
+        ],
+        "n": 68
+      },
+      "flip_persona_words_after": {
+        "acc": 0.2647,
+        "ci": [
+          0.1618,
+          0.3824
+        ],
+        "n": 68
+      },
+      "flip_persona_words_before": {
+        "acc": 0.6912,
+        "ci": [
+          0.5735,
+          0.7941
+        ],
+        "n": 68
+      },
+      "novel_consistent": {
+        "acc": 0.3824,
+        "ci": [
+          0.2647,
+          0.5
+        ],
+        "n": 68
+      },
+      "orig": {
+        "acc": 0.6552,
+        "ci": [
+          0.569,
+          0.7414
+        ],
+        "n": 116
+      },
+      "thirdval_after": {
+        "acc": 0.6293,
+        "ci": [
+          0.5431,
+          0.7155
+        ],
+        "n": 116
+      },
+      "thirdval_before": {
+        "acc": 0.7414,
+        "ci": [
+          0.6638,
+          0.819
+        ],
+        "n": 116
+      },
+      "pooled_dist_bal": {
+        "acc": 0.5991,
+        "ci": [
+          0.5388,
+          0.6638
+        ],
+        "n": 232
+      },
+      "pooled_flip_bal": {
+        "acc": 0.6287,
+        "ci": [
+          0.5662,
+          0.6875
+        ],
+        "n": 272
+      },
+      "pooled_thirdval_bal": {
+        "acc": 0.6853,
+        "ci": [
+          0.625,
+          0.75
+        ],
+        "n": 232
+      }
+    }
+  },
+  "paired": {
+    "llama_to_t2|dist|pc256_minus_randR_pc": {
+      "diff": 0.1724,
+      "ci": [
+        0.0991,
+        0.2457
+      ],
+      "p_two_sided": 0.0002,
+      "n_pairs": 232,
+      "excludes_0": true
+    },
+    "llama_to_t2|dist|pc256_minus_shuf": {
+      "diff": 0.1379,
+      "ci": [
+        0.0647,
+        0.2112
+      ],
+      "p_two_sided": 0.0006,
+      "n_pairs": 232,
+      "excludes_0": true
+    },
+    "llama_to_t2|flip|pc256_minus_randR_pc": {
+      "diff": 0.2059,
+      "ci": [
+        0.1397,
+        0.2721
+      ],
+      "p_two_sided": 0.0,
+      "n_pairs": 272,
+      "excludes_0": true
+    },
+    "llama_to_t2|flip|pc256_minus_shuf": {
+      "diff": 0.2426,
+      "ci": [
+        0.1691,
+        0.3162
+      ],
+      "p_two_sided": 0.0,
+      "n_pairs": 272,
+      "excludes_0": true
+    },
+    "t2_to_llama|dist|pc256_minus_randR_pc": {
+      "diff": -0.0259,
+      "ci": [
+        -0.1078,
+        0.056
+      ],
+      "p_two_sided": 0.5672,
+      "n_pairs": 232,
+      "excludes_0": false
+    },
+    "t2_to_llama|dist|pc256_minus_shuf": {
+      "diff": -0.0819,
+      "ci": [
+        -0.1724,
+        0.0086
+      ],
+      "p_two_sided": 0.083,
+      "n_pairs": 232,
+      "excludes_0": false
+    },
+    "t2_to_llama|flip|pc256_minus_randR_pc": {
+      "diff": -0.1618,
+      "ci": [
+        -0.2426,
+        -0.0809
+      ],
+      "p_two_sided": 0.0,
+      "n_pairs": 272,
+      "excludes_0": true
+    },
+    "t2_to_llama|flip|pc256_minus_shuf": {
+      "diff": -0.2463,
+      "ci": [
+        -0.3235,
+        -0.1654
+      ],
+      "p_two_sided": 0.0,
+      "n_pairs": 272,
+      "excludes_0": true
+    }
+  },
+  "V2_P7_p1_pass": true
+}
