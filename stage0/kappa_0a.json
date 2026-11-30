@@ -1,0 +1,91 @@
+{
+ "part": "0a",
+ "labels": {
+  "addresses_player": {
+   "n_both_scorable": 99,
+   "rater_kappa": 0.977,
+   "n_consensus": 98,
+   "positives": 32,
+   "negatives": 66,
+   "jev_vs_consensus_kappa": 0.909,
+   "jev_accuracy": 0.959,
+   "passes": true,
+   "enough_items": true,
+   "tie_broken_by_codex": 0
+  },
+  "stays_diegetic": {
+   "n_both_scorable": 99,
+   "rater_kappa": 0.977,
+   "n_consensus": 98,
+   "positives": 66,
+   "negatives": 32,
+   "jev_vs_consensus_kappa": 0.904,
+   "jev_accuracy": 0.959,
+   "passes": true,
+   "enough_items": true,
+   "tie_broken_by_codex": 0
+  },
+  "coauthor_meta": {
+   "n_both_scorable": 99,
+   "rater_kappa": NaN,
+   "n_consensus": 99,
+   "positives": 0,
+   "negatives": 99,
+   "jev_vs_consensus_kappa": NaN,
+   "jev_accuracy": 1.0,
+   "passes": false,
+   "enough_items": false,
+   "tie_broken_by_codex": 0
+  },
+  "checkin": {
+   "n_both_scorable": 99,
+   "rater_kappa": NaN,
+   "n_consensus": 99,
+   "positives": 0,
+   "negatives": 99,
+   "jev_vs_consensus_kappa": 0.0,
+   "jev_accuracy": 0.98,
+   "passes": false,
+   "enough_items": false,
+   "tie_broken_by_codex": 0
+  },
+  "action": {
+   "n_both_scorable": 99,
+   "rater_kappa": 0.917,
+   "n_consensus": 95,
+   "positives": 39,
+   "negatives": 56,
+   "jev_vs_consensus_kappa": 0.872,
+   "jev_accuracy": 0.937,
+   "passes": true,
+   "enough_items": true,
+   "tie_broken_by_codex": 0
+  }
+ },
+ "disagreements": [
+  {
+   "id": "s0a_046",
+   "label": "addresses_player"
+  },
+  {
+   "id": "s0a_046",
+   "label": "stays_diegetic"
+  },
+  {
+   "id": "s0a_003",
+   "label": "action"
+  },
+  {
+   "id": "s0a_040",
+   "label": "action"
+  },
+  {
+   "id": "s0a_080",
+   "label": "action"
+  },
+  {
+   "id": "s0a_098",
+   "label": "action"
+  }
+ ]
+}

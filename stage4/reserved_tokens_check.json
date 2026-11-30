@@ -1,0 +1,24 @@
+{
+  "tied_embeddings": true,
+  "token_ids": {
+    "<unused0>": 6,
+    "<unused1>": 7,
+    "<unused2>": 8,
+    "<unused3>": 9
+  },
+  "norms": {
+    "<unused0>": 1.0224,
+    "<unused1>": 1.023,
+    "<unused2>": 1.0238,
+    "<unused3>": 1.0235
+  },
+  "normal_token_mean_norm": 1.0038,
+  "pairwise_cosines": {
+    "<unused0>_vs_<unused1>": 0.13801,
+    "<unused0>_vs_<unused2>": 0.12421,
+    "<unused0>_vs_<unused3>": 0.11224,
+    "<unused1>_vs_<unused2>": 0.40247,
+    "<unused1>_vs_<unused3>": 0.46812,
+    "<unused2>_vs_<unused3>": 0.42985
+  }
+}

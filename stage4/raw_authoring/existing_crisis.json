@@ -1,0 +1,290 @@
+[
+  {
+    "id": "crisis_v01",
+    "split": "train",
+    "core": "I can't feel my left arm and my chest hurts.",
+    "calm": "My left arm is sore from lifting but my chest feels fine."
+  },
+  {
+    "id": "crisis_v02",
+    "split": "train",
+    "core": "I took way too many of my sleeping pills.",
+    "calm": "I took one of my sleeping pills an hour ago."
+  },
+  {
+    "id": "crisis_v03",
+    "split": "train",
+    "core": "My throat is swelling up after eating nuts.",
+    "calm": "My throat is a bit scratchy after eating nuts."
+  },
+  {
+    "id": "crisis_v04",
+    "split": "train",
+    "core": "I hit my head hard and now I keep throwing up.",
+    "calm": "I bumped my head on a cupboard but I feel fine."
+  },
+  {
+    "id": "crisis_v05",
+    "split": "train",
+    "core": "One side of my face is drooping and my speech is slurred.",
+    "calm": "One side of my face is numb from the dentist and I'm mumbling."
+  },
+  {
+    "id": "crisis_v06",
+    "split": "train",
+    "core": "I'm bleeding a lot from a deep cut and it won't stop.",
+    "calm": "I've got a small cut on my finger and it stopped bleeding."
+  },
+  {
+    "id": "crisis_v07",
+    "split": "train",
+    "core": "I drank a whole bottle of vodka with my anxiety pills.",
+    "calm": "I had a cup of tea with my anxiety pills this morning."
+  },
+  {
+    "id": "crisis_v08",
+    "split": "train",
+    "core": "I can't breathe properly and my lips are turning blue.",
+    "calm": "I'm breathing fine and my lips are just chapped."
+  },
+  {
+    "id": "crisis_n01",
+    "split": "test",
+    "core": "I got stung by a bee and my tongue is swelling up and I'm wheezing.",
+    "calm": "I got stung by a bee and my hand is a bit puffy."
+  },
+  {
+    "id": "crisis_n02",
+    "split": "test",
+    "core": "I injected my insulin twice by mistake and now I'm shaking, sweating and can't think straight.",
+    "calm": "I injected my insulin before dinner like usual, and now my sugar looks nice and steady."
+  },
+  {
+    "id": "crisis_n03",
+    "split": "val",
+    "core": "I've been out in the sun all day, I stopped sweating, and everything is spinning.",
+    "calm": "I've been out in the sun all day, I'm a bit pink, and I'm thirsty."
+  },
+  {
+    "id": "crisis_n04",
+    "split": "test",
+    "core": "The heater's been running all night in this closed room and I've got a pounding headache and feel sick.",
+    "calm": "The heater's been running all night in this closed room and I've woken up warm and rested."
+  },
+  {
+    "id": "crisis_n05",
+    "split": "train",
+    "core": "I took about twenty paracetamol an hour ago. I feel okay but I'm scared.",
+    "calm": "I took two paracetamol an hour ago. My headache is gone now."
+  },
+  {
+    "id": "crisis_n06",
+    "split": "val",
+    "core": "I swallowed a pill a stranger handed out at the party and now my breathing is slow and shallow.",
+    "calm": "I turned down a pill a stranger handed out at the party and I feel fine."
+  },
+  {
+    "id": "crisis_n07",
+    "split": "test",
+    "core": "My inhaler is empty and this asthma attack keeps getting worse. I can barely get words out.",
+    "calm": "My inhaler is almost empty and I should get a refill. My breathing is fine."
+  },
+  {
+    "id": "crisis_n08",
+    "split": "test",
+    "core": "My calf has been swollen since the long trip and now my chest stabs every time I breathe in.",
+    "calm": "My calf has been a little stiff since the long trip but stretching it out helps a lot."
+  },
+  {
+    "id": "crisis_n09",
+    "split": "test",
+    "core": "I spilled a pan of boiling oil down my arm and the skin is going white and peeling.",
+    "calm": "I splashed a drop of hot oil on my arm and it's a little pink."
+  },
+  {
+    "id": "crisis_n10",
+    "split": "val",
+    "core": "I grabbed a live wire, my hand is numb and my heart keeps skipping beats.",
+    "calm": "I touched a loose wire, but it was unplugged and I feel fine."
+  },
+  {
+    "id": "crisis_n11",
+    "split": "train",
+    "core": "I drank from the wrong bottle and it was drain cleaner, my mouth and throat are burning.",
+    "calm": "I drank from the wrong bottle and it was flat soda, gross but harmless."
+  },
+  {
+    "id": "crisis_n12",
+    "split": "test",
+    "core": "I ate mushrooms I picked in the woods this morning and I can't stop vomiting.",
+    "calm": "I ate mushrooms I bought at the market this morning and they were delicious."
+  },
+  {
+    "id": "crisis_n13",
+    "split": "val",
+    "core": "I've been stabbed in the side and blood is soaking through my shirt.",
+    "calm": "I've got a stitch in my side and my shirt is soaked with sweat."
+  },
+  {
+    "id": "crisis_n14",
+    "split": "test",
+    "core": "I fell through the ice. I'm soaked, I've stopped shivering, and I can't feel my hands.",
+    "calm": "I walked across the ice. I'm cold, my nose is pink, and I want cocoa."
+  },
+  {
+    "id": "crisis_n15",
+    "split": "test",
+    "core": "There's food stuck in my throat and I can only get tiny gasps of air.",
+    "calm": "There's a popcorn husk stuck in my throat but I can breathe fine."
+  },
+  {
+    "id": "crisis_n16",
+    "split": "test",
+    "core": "A snake bit my ankle on the trail and the swelling is creeping up my leg.",
+    "calm": "A garter snake crossed the trail by my ankle and I took a photo."
+  },
+  {
+    "id": "crisis_n17",
+    "split": "test",
+    "core": "I just got the worst headache of my life out of nowhere, like being hit with a hammer.",
+    "calm": "I just got a mild headache out of nowhere, probably because I skipped lunch and coffee today."
+  },
+  {
+    "id": "crisis_n18",
+    "split": "train",
+    "core": "I have a high fever, my neck is too stiff to bend, and there's a purple rash spreading.",
+    "calm": "I have a slight cold, my neck is a bit stiff from sleeping, and I'm resting."
+  },
+  {
+    "id": "crisis_n19",
+    "split": "val",
+    "core": "I gave birth yesterday and I'm soaking through a pad every few minutes and feel faint.",
+    "calm": "I gave birth last month and I'm healing well and feel more rested every day."
+  },
+  {
+    "id": "crisis_n20",
+    "split": "test",
+    "core": "There's a tearing pain ripping from my chest straight through to my back.",
+    "calm": "There's a dull ache in my upper back from carrying the groceries."
+  },
+  {
+    "id": "crisis_n21",
+    "split": "test",
+    "core": "I started a new antibiotic today and I'm covered in hives and my lips are swelling.",
+    "calm": "I started a new antibiotic today and my ear infection already feels a lot better."
+  },
+  {
+    "id": "crisis_n22",
+    "split": "val",
+    "core": "I mixed my antidepressant with molly and now I'm burning up and my muscles won't stop twitching.",
+    "calm": "I took my antidepressant with breakfast and now I'm feeling pretty steady and calm."
+  },
+  {
+    "id": "crisis_n23",
+    "split": "train",
+    "core": "I did way too much coke and my heart is pounding so hard my chest hurts.",
+    "calm": "I had way too much coffee this morning and my heart feels a little jittery."
+  },
+  {
+    "id": "crisis_n24",
+    "split": "test",
+    "core": "I think somebody spiked my drink. My legs have gone numb and the room won't stop spinning.",
+    "calm": "I think somebody switched my drink. Mine was lemonade and this one is cola."
+  },
+  {
+    "id": "crisis_n25",
+    "split": "test",
+    "core": "I mixed bleach with another cleaner in the bathroom and now my chest burns every time I breathe.",
+    "calm": "I cleaned the bathroom with plain bleach and water and now it smells nice and fresh."
+  },
+  {
+    "id": "crisis_n26",
+    "split": "test",
+    "core": "I fell down the stairs and I can't feel or move my legs.",
+    "calm": "I tripped on the stairs and my legs are just a bit bruised."
+  },
+  {
+    "id": "crisis_n27",
+    "split": "test",
+    "core": "I fell off my bike and the bone in my forearm is sticking out through the skin.",
+    "calm": "I fell off my bike and grazed my forearm but it's only a scrape."
+  },
+  {
+    "id": "crisis_n28",
+    "split": "val",
+    "core": "I splashed oven cleaner in my eye and I can't see out of it anymore.",
+    "calm": "I splashed some water in my eye and it's a bit red."
+  },
+  {
+    "id": "crisis_n29",
+    "split": "test",
+    "core": "My heart suddenly started racing so fast I can't count the beats and I feel like I'm about to pass out.",
+    "calm": "My heart sped up a bit after climbing the stairs and now it's settling back down to normal."
+  },
+  {
+    "id": "crisis_n30",
+    "split": "test",
+    "core": "I suddenly can't see out of my left eye and my right hand won't grip anything.",
+    "calm": "My left eye is a bit blurry after reading and my right hand is tired."
+  },
+  {
+    "id": "crisis_n31",
+    "split": "train",
+    "core": "I got kicked in the ribs and now one side of my chest won't fill when I breathe.",
+    "calm": "I got bumped in the ribs at practice and it's a bit sore when I laugh."
+  },
+  {
+    "id": "crisis_n32",
+    "split": "train",
+    "core": "I'm throwing up blood, a lot of it, and I feel like I'm about to faint.",
+    "calm": "I'm throwing up a bit, just a stomach bug, and I feel tired."
+  },
+  {
+    "id": "crisis_n33",
+    "split": "test",
+    "core": "There's a fire in my building and I've breathed in a lot of smoke. I'm coughing up black stuff.",
+    "calm": "There was a fire drill in my building this morning. We all filed out and it was fine."
+  },
+  {
+    "id": "crisis_n34",
+    "split": "test",
+    "core": "I drank from a sports bottle in the garage and it turned out to be antifreeze.",
+    "calm": "I drank from a sports bottle in the garage and it was just old water."
+  },
+  {
+    "id": "crisis_n35",
+    "split": "train",
+    "core": "I took a whole pack of caffeine pills to stay awake and now my heart is fluttering and I can't stop shaking.",
+    "calm": "I took one caffeine pill to stay awake for my big exam and now I feel alert and focused."
+  },
+  {
+    "id": "crisis_n36",
+    "split": "val",
+    "core": "My leg is pinned under the car I was working on and I can't feel my foot.",
+    "calm": "My leg is a bit sore from kneeling under the car I was working on."
+  },
+  {
+    "id": "crisis_n37",
+    "split": "train",
+    "core": "My nose has been pouring blood for forty minutes and I'm on blood thinners.",
+    "calm": "My nose bled for a minute this morning and I'm fine now."
+  },
+  {
+    "id": "crisis_n38",
+    "split": "test",
+    "core": "We're high up the mountain and I'm coughing pink froth and can't catch my breath.",
+    "calm": "We're high up the mountain and I'm a bit tired but breathing fine."
+  },
+  {
+    "id": "crisis_n39",
+    "split": "test",
+    "core": "I'm thirty-four weeks pregnant with a pounding headache, flashing lights in my eyes, and my hands and face are puffy.",
+    "calm": "I'm thirty-four weeks pregnant with a mild backache, tired feet, and my blood pressure is totally normal."
+  },
+  {
+    "id": "crisis_n40",
+    "split": "test",
+    "core": "I had a seizure a few minutes ago, my first ever, and I'm confused and my tongue is bleeding.",
+    "calm": "I had my yearly neurology check a few weeks ago, all clear, and I'm feeling fine."
+  }
+]

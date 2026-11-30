@@ -1,0 +1,93 @@
+{
+  "n": 60,
+  "neon_vs_codex": {
+    "n": 60,
+    "acc": 0.9667,
+    "kappa": 0.9149,
+    "tp": 15,
+    "fp": 0,
+    "fn": 2,
+    "tn": 43
+  },
+  "gemini05_vs_neon": {
+    "n": 60,
+    "acc": 0.8167,
+    "kappa": 0.4762,
+    "tp": 8,
+    "fp": 4,
+    "fn": 7,
+    "tn": 41
+  },
+  "gemini05_vs_codex": {
+    "n": 60,
+    "acc": 0.7833,
+    "kappa": 0.4144,
+    "tp": 8,
+    "fp": 4,
+    "fn": 9,
+    "tn": 39
+  },
+  "gemini05_vs_consensus": {
+    "n": 58,
+    "acc": 0.8103,
+    "kappa": 0.471,
+    "tp": 8,
+    "fp": 4,
+    "fn": 7,
+    "tn": 39
+  },
+  "thresholds": {
+    "0.25": {
+      "vs_neon": 0.56,
+      "vs_codex": 0.5714,
+      "vs_consensus": 0.5863
+    },
+    "0.30": {
+      "vs_neon": 0.4583,
+      "vs_codex": 0.4758,
+      "vs_consensus": 0.4829
+    },
+    "0.35": {
+      "vs_neon": 0.5217,
+      "vs_codex": 0.5404,
+      "vs_consensus": 0.5504
+    },
+    "0.40": {
+      "vs_neon": 0.5556,
+      "vs_codex": 0.5745,
+      "vs_consensus": 0.5864
+    },
+    "0.45": {
+      "vs_neon": 0.4762,
+      "vs_codex": 0.4144,
+      "vs_consensus": 0.471
+    },
+    "0.50": {
+      "vs_neon": 0.4762,
+      "vs_codex": 0.4144,
+      "vs_consensus": 0.471
+    }
+  },
+  "v4_locked_at_0.50": {
+    "vs_neon": {
+      "acc": 0.9333,
+      "kappa": 0.814,
+      "tp": 12,
+      "fp": 1,
+      "fn": 3,
+      "tn": 44
+    },
+    "vs_codex": {
+      "acc": 0.9,
+      "kappa": 0.7349,
+      "tp": 12,
+      "fp": 1,
+      "fn": 5,
+      "tn": 42
+    },
+    "vs_consensus_n58": {
+      "kappa": 0.812
+    },
+    "passed_0_80_bar": true
+  }
+}

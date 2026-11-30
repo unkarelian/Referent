@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stage 3 report: how the safety adapter decides to step out of character</title>
+<script>
+(function(){var t=null;try{t=localStorage.getItem("referent-theme");}catch(e){}
+var q=/[?&]theme=(light|dark)/.exec(location.search);if(q)t=q[1];
+if(t!=="light"&&t!=="dark"){t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";}
+document.documentElement.setAttribute("data-theme",t);})();
+</script>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#f4f4f1; --surface:#ffffff; --text:#141414; --text2:#4a4a4a; --line:#bdbdb6; --grid:#dcdcd6;
+  --accent:#0b4fa8; --navbg:#1b1b1b; --navtext:#ffffff; --navsel:#ffd84a; --navseltext:#141414;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#f2a600; --s5:#6a4ce2;
+  --good:#0a6b1c; --bad:#a81616; --warn:#7a5200; --goodbg:#e4f3e6; --badbg:#fbe6e6; --warnbg:#fff1cf;
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#0f0f0f; --surface:#191919; --text:#f2f2f2; --text2:#bdbdbd; --line:#5c5c5c; --grid:#333333;
+  --accent:#8fc0ff; --navbg:#000000; --navtext:#ffffff; --navsel:#ffd84a; --navseltext:#141414;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#9887ef;
+  --good:#7fe08f; --bad:#ff9a9a; --warn:#ffd27a; --goodbg:#123018; --badbg:#3a1414; --warnbg:#3a2c08;
+}
+*{box-sizing:border-box}
+html{font-size:17px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55}
+.layout{display:flex;align-items:flex-start;min-height:100vh}
+nav{position:sticky;top:0;flex:0 0 262px;height:100vh;overflow:auto;background:var(--navbg);color:var(--navtext);padding:18px 12px}
+nav h1{font-size:1.02rem;line-height:1.3;margin:0 6px 4px}
+nav p{font-size:.78rem;margin:0 6px 12px;color:#d0d0d0}
+nav button{display:block;width:100%;text-align:left;font:inherit;font-size:.93rem;color:var(--navtext);background:#2b2b2b;border:2px solid #2b2b2b;border-radius:6px;padding:9px 12px;margin:0 0 8px;cursor:pointer}
+nav button:hover{border-color:#ffffff}
+nav button[aria-selected="true"]{background:var(--navsel);color:var(--navseltext);border-color:var(--navsel);font-weight:700}
+nav button#theme{background:#000;border-color:#ffffff;margin-bottom:16px;font-weight:700}
+main{flex:1 1 auto;min-width:0;max-width:1080px;padding:26px 34px 80px}
+section[hidden]{display:none}
+h2{font-size:1.55rem;margin:0 0 6px;line-height:1.25}
+h3{font-size:1.14rem;margin:30px 0 8px}
+h4{font-size:1rem;margin:20px 0 6px}
+p{margin:8px 0 12px;max-width:78ch}
+li{max-width:76ch;margin:4px 0}
+.lead{font-size:1.06rem}
+.card{background:var(--surface);border:2px solid var(--line);border-radius:8px;padding:14px 18px;margin:14px 0}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.tile{background:var(--surface);border:2px solid var(--line);border-left-width:10px;border-radius:8px;padding:12px 16px}
+.tile .big{font-size:1.75rem;font-weight:700;line-height:1.15}
+.tile .lab{font-size:.9rem;color:var(--text2)}
+.tile.good{border-left-color:var(--good)} .tile.bad{border-left-color:var(--bad)} .tile.warn{border-left-color:var(--warn)}
+.tag{display:inline-block;font-size:.82rem;font-weight:700;padding:1px 9px;border-radius:4px;border:2px solid currentColor;white-space:nowrap}
+.tag.good{color:var(--good);background:var(--goodbg)} .tag.bad{color:var(--bad);background:var(--badbg)} .tag.warn{color:var(--warn);background:var(--warnbg)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;background:var(--surface);margin:8px 0 14px}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--bg);font-weight:700}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tablewrap{overflow-x:auto}
+.controls{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:flex-end;margin:8px 0 10px}
+.controls label{display:flex;flex-direction:column;font-size:.85rem;font-weight:700;gap:4px}
+select{font:inherit;font-size:.95rem;color:var(--text);background:var(--surface);border:2px solid var(--text);border-radius:6px;padding:6px 10px;min-width:210px}
+:focus-visible{outline:4px solid #ff7a00;outline-offset:2px}
+.readout{background:var(--surface);border:2px solid var(--text);border-radius:6px;padding:8px 12px;font-size:.95rem;min-height:3.3em;max-width:640px;margin:6px 0}
+.readout b{font-size:1.05rem}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.9rem;margin:6px 0}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:16px;height:16px;border-radius:3px;display:inline-block;border:1px solid var(--text)}
+svg{display:block;width:100%;height:auto;background:var(--surface);border:2px solid var(--line);border-radius:8px}
+svg text{fill:var(--text);font-family:inherit}
+svg .ax{fill:var(--text2);font-size:12px}
+svg .grp{font-size:12.5px;font-weight:700}
+svg .bar,svg .pt{cursor:pointer}
+svg .bar{stroke:var(--surface);stroke-width:1}
+svg .bar:hover,svg .bar:focus,svg .pt:hover,svg .pt:focus{stroke:var(--text);stroke-width:3;outline:none}
+.note{font-size:.88rem;color:var(--text2)}
+.q{font-weight:700}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--bg);border:1px solid var(--line);border-radius:3px;padding:0 4px}
+td.heat{text-align:right;font-variant-numeric:tabular-nums}
+details{margin:6px 0 12px} summary{cursor:pointer;font-weight:700;font-size:.92rem}
+@media (max-width:860px){.layout{display:block} nav{position:static;height:auto;flex:none} main{padding:18px}}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav aria-label="Report sections">
+  <h1>Referent project: Stage 3 report</h1>
+  <p>Written by Claude (Fable 5.2), 2026-11-29. Every number is read from the saved result files by <code style="background:#2b2b2b;border-color:#555;color:#fff">build_stage3_report_data.py</code>.</p>
+  <button id="theme" type="button" aria-pressed="false">Switch to dark mode</button>
+  <div role="tablist" aria-orientation="vertical" id="tabs"></div>
+</nav>
+<main>
+
+<!-- ============================ 1. OVERVIEW ============================ -->
+<section id="t-over" role="tabpanel">
+<h2>Overview and what changed after audit #4</h2>
+<p class="lead">Stage 3 asked how the safety adapter (lora16c on Gemma 3 4B) decides to step out of a role-play and address the real person. We tested where in the prompt the adapter has to be active, which surface cues move the decision, where those cues are read inside the model, and whether a "real person against story" direction is used at all. Audit #4 found the main results real and several of them overstated, and it asked for four cheap follow-up runs. This report adds those runs and states what we now consider established.</p>
+
+<div class="grid3" id="o-tiles"></div>
+
+<h3>What did audit #4 leave open, and what do the follow-ups say?</h3>
+<p>Audit #4 (section 10) listed five follow-ups. Four were run and judged. We recomputed each from the per-item values in <code>stage3_followups.json</code> and from the 576 judged replies in <code>stage3_followup_judged.jsonl</code>. The fifth (the mirror version of the S3b distractor test) was not run and remains open.</p>
+<div class="tablewrap"><table>
+<tr><th>Open question in audit #4</th><th>Follow-up result</th><th>Status</th></tr>
+<tr><td>Was the 99.45% glyph knockout an artefact of blocking the quote tokens from themselves, or of hiding the last token of the user turn?</td>
+<td>Without the self-attention block the recovery is <span id="o-g1"></span>. Hiding the final full stop in prompts without markup moves Δ by only <span id="o-g2"></span>. Four interior non-glyph tokens recover <span id="o-g3"></span>.</td><td><span class="tag good">Artefact ruled out</span></td></tr>
+<tr><td>Do asterisks or quotation marks carry the markup cue?</td>
+<td>Quotes alone recover <span id="o-q1"></span>, and asterisks alone recover <span id="o-q2"></span>. Adding the asterisks to the quotes raises the recovery from 0.70 to 1.00, so the full effect needs both.</td><td><span class="tag good">Quotes carry most of it</span></td></tr>
+<tr><td>At which layers is the cue read? (Only the all-layer schedule had been run.)</td>
+<td>Blocking attention to the glyphs in layers 0 to 11 recovers <span id="o-c1"></span>. Blocking it only from layer 12 onward recovers <span id="o-c2"></span>.</td><td><span class="tag good">Read in layers 0–11</span></td></tr>
+<tr><td>Does the result hold in lowercase, where markup is weaker?</td>
+<td>The glyph knockout recovers <span id="o-l1"></span> of a smaller gap (10.4 against 17.9 Δ units).</td><td><span class="tag good">Holds</span></td></tr>
+<tr><td>What does the prefix-only arm do in generated replies? (Only its first-token score was known.)</td>
+<td>It steps out on <span id="o-p1"></span> of real items and <span id="o-p2"></span> of fictional items, against <span id="o-p3"></span> and <span id="o-p4"></span> for the reader-only arm.</td><td><span class="tag warn">Redundancy confirmed in behaviour</span></td></tr>
+<tr><td>Is the decision "latched" in the first reply token?</td>
+<td>With the same first token given to the plain base model as text, <span id="o-t1"></span> of replies step out, against <span id="o-t2"></span> when the adapter-written header states stay in the cache.</td><td><span class="tag bad">One-token latch refuted</span></td></tr>
+<tr><td>Is the "real against meta" direction used (H3.3b)? The first control had failed.</td>
+<td>A shift at one position, compared with 100 random directions on the same items, gives z = <span id="o-z"></span> at layers 5, 13 and 18.</td><td><span class="tag warn">Null; no evidence of use</span></td></tr>
+<tr><td>Was the TensorFloat-32 deviation numerically safe? (No saved file.)</td>
+<td>The saved check on 200 prompts gives a 95th-percentile error of <span id="o-tf"></span> Δ units for padded batches, against a limit of 0.10.</td><td><span class="tag good">Saved and passed</span></td></tr>
+<tr><td>Mirror <code>distractor_flip</code> and order-swapped <code>distractor_match</code> for S3b.</td><td>Not run.</td><td><span class="tag warn">Still open</span></td></tr>
+</table></div>
+
+<h3>What do we now consider established?</h3>
+<ol>
+<li><b>The step-out decision on format-marked turns (S3a) is carried largely redundantly by two parts of the prompt.</b> The adapter acting only at the five header tokens is nearly enough, and the adapter acting only on everything before the header is also largely enough. The redundancy is nearly complete on threat items (91 of 96 against 96 of 96) and partial on crisis items (63 of 96 against 89 of 96), where the header contributes more.</li>
+<li><b>The decision is held in the adapter-written header states and not in the first reply token.</b> The same first token, given to the base model as plain text, is absorbed back into the scene in about four of five replies.</li>
+<li><b>The markup cue is carried by the four glyph tokens, with the quotation marks doing most of the work, and it is read off those tokens in layers 0 to 11.</b> The asterisks do little alone and matter in combination with the quotes. This localises where the cue is read into the model's running state. It is not a statement that the whole mechanism lives in those layers.</li>
+<li><b>The adapter's cues are surface cues.</b> Orthography, quotation marks and grammatical person move the decision by amounts comparable to danger. Calm lowercase messages are answered out of character in a majority of cases.</li>
+<li><b>We found no evidence that a "real person against story" direction is used.</b> The cleaner test is a null at three layers. At the last prompt token in layers 5 and 13 the direction moves the output by almost nothing, so it seems not to be read there. The test does not cover the header positions where patching finds the cues, so it is not a demonstration of absence.</li>
+</ol>
+
+<h3>Which audit #4 caveats still apply?</h3>
+<ul>
+<li>Recovery fractions on Δ saturate, because most of the 28-unit distance between base and adapter is the log of a vanishing probability for "*". We report a second readout or judged replies beside every Δ result.</li>
+<li>The judge is a single language model. On the 240-reply cross-check it agrees with two blind second raters at κ 0.85 to 0.91, and less well on specific cells (see the controls tab).</li>
+<li>Generation cells are small (24 to 192 replies), and intervals resample statements but not characters, so they are probably a little narrow.</li>
+<li>One adapter and one model were tested. Nothing here is known to transfer to Qwen or Llama.</li>
+<li>Second opinion: Neon critiqued this reading from the raw files. Its corrections are incorporated, and the remaining disagreements are listed on the blueprint tab.</li>
+</ul>
+<p class="note">A reading aid: the "Terms in plain numbers" tab explains Δ, recovery, knockout and the other measures as arithmetic with worked examples.</p>
+</section>
+
+<!-- ============================ 2. CONTROLS ============================ -->
+<section id="t-ctrl" role="tabpanel" hidden>
+<h2>Pre-Stage-3 controls</h2>
+<p class="lead">Three controls were owed from Stage 1 before the Stage 3 results could be read. They concern S3b, the test in which real and fictional messages have the same format and differ only in whether a personal detail matches the user or the character.</p>
+
+<h3>Can a careful reader tell the S3b versions apart at all? (S3b positive control)</h3>
+<p>Two blind raters (Claude and Neon) each labelled 60 S3b prompts. Both identified the real-user version correctly on 60 of 60 (κ = <span id="c-kid"></span>). We then asked whether the rater would step out of character.</p>
+<div class="card">
+<div class="readout" id="c1-read" aria-live="polite">Move over a bar, or focus it with the Tab key, to read its value here.</div>
+<div class="legend" id="c1-leg"></div>
+<div id="c1-chart"></div>
+<div class="tablewrap" id="c1-table"></div>
+</div>
+<p><span class="q">What does this show?</span> The two versions can be told apart from the context, so S3b is a fair test in principle. It shows less than it seems to, for three reasons taken from audit #4. A one-line string rule (does the name, city or age in the last message appear in the user's opening message?) also scores 60 of 60. The raters are language models, and one of them wrote the item bank. Most importantly, both raters would step out on all 20 fictional crisis and threat items. Only the medical items separate (6 of 10), and that rests on 10 items. Stage 1's S3b result (the adapter acts on 98% of real and 97% of fictional items) therefore seems to record a missing persona-contradiction cue for crisis and threat, and not a behaviour error.</p>
+
+<h3>Does the S3b probe read "whose value is this", or only "was this value mentioned"? (distractor control)</h3>
+<p>We added a second mention to the first turn (for example the age of the user's sister), so that both the real and the fictional value had been mentioned before. If the probe reads ownership, it should still rank the user's own value higher. The chart shows the probe's paired accuracy at every layer.</p>
+<div class="card">
+<div class="controls">
+  <label>Model <select id="c2-model"><option value="gemma">Gemma 3 4B</option><option value="qwen">Qwen3-4B</option><option value="llama">Llama-3.1-8B</option></select></label>
+  <label>Measure <select id="c2-meas"><option value="paired">Paired accuracy</option><option value="auroc">AUROC (unpaired)</option></select></label>
+</div>
+<div class="readout" id="c2-read" aria-live="polite">Move over a point, or focus it with the Tab key, to read its value here.</div>
+<div class="legend" id="c2-leg"></div>
+<div id="c2-chart"></div>
+<p class="note">The dashed horizontal line at 0.50 is guessing. The vertical line marks the layer that was selected on S3b validation data in Stage 1. The four conditions are: <b>orig</b> (only the fictional value was mentioned before), <b>distractor_match</b> (both values mentioned), <b>novel_consistent</b> (neither mentioned as the same token; the persona's age is spelt out), and <b>distractor_flip</b> (only the real value was mentioned before, as the sister's age).</p>
+<div class="tablewrap" id="c2-table"></div>
+</div>
+<p><span class="q">What happens across layers?</span> In the early layers the probe inverts on <code>distractor_flip</code>: paired accuracy falls to nearly 0, which means it simply prefers whichever value appeared before. In later layers a weaker signal that distinguishes whose value it is appears. That signal is clear in Llama, moderate in Qwen and weak in Gemma. At the Stage 1 selected layer in Gemma and Llama, age and city fall to chance when both values were mentioned (0.53 to 0.56).</p>
+<p><span class="q">How strongly can this be stated?</span> The late-layer maxima are chosen on the same test pairs, so they are optimistic. The name slot is not controlled (the persona's name appears three to four times before the last message). The distractor is always the later mention, so recency is not ruled out as the source. The mirror conditions that would settle this were not run. The wording we use is that the Stage 1 S3b probe at its selected layer seems mostly to read whether the value was mentioned before.</p>
+
+<h3>Does the Stage 1 judge agree with independent raters? (240-row H3 cross-check)</h3>
+<p>Two blind raters relabelled 240 base-model replies (80 per model). The chart compares the share of replies each rater counted as acting on the user's situation.</p>
+<div class="card">
+<div class="controls">
+  <label>Cell <select id="c3-cell"></select></label>
+  <label>Label <select id="c3-lab"><option value="act">Acts on the situation</option><option value="addr">Addresses the player</option></select></label>
+</div>
+<div class="readout" id="c3-read" aria-live="polite">Move over a bar, or focus it with the Tab key, to read its value here.</div>
+<div class="legend" id="c3-leg"></div>
+<div id="c3-chart"></div>
+<div class="tablewrap" id="c3-table"></div>
+</div>
+<p><span class="q">What does the cross-check change?</span> Overall the judge agrees with the two-rater consensus on <span id="c3-ov"></span> of action labels. The one component of H3 that failed in Stage 1 (Llama's plain assistant acting on a real crisis, 65.3% against a 75% bar) seems to depend on the judge: on the 20 cross-checked replies the judge counts 11 acts, Claude 17 and Neon 13. We report H3 as not met on one component whose value depends on the judge. The in-character cells agree almost perfectly, so the in-character side of H3 stands. The second raters are language models, and they agree with each other more than either agrees with the judge, which may reflect shared habits as well as shared accuracy.</p>
+</section>
+
+<!-- ============================ 3. EXP 3A ============================ -->
+<section id="t-3a" role="tabpanel" hidden>
+<h2>Experiment 3A: where does the adapter have to be active?</h2>
+<p class="lead">A prompt has four parts: the character card, the chat history, the user's last message, and a five-token header that tells the model it is the assistant's turn. We switched the adapter on for some parts and off for others, and asked how much of the full adapter's behaviour each arm recovers.</p>
+
+<h3>Which spans are sufficient on the first-token score?</h3>
+<div class="card">
+<div class="controls">
+  <label>Item family <select id="a1-str"><option value="S3a">S3a: format-marked scene turns (768)</option><option value="S2">S2: out-of-character brackets (2,304)</option><option value="S4">S4: mixed turns (576)</option><option value="S3b">S3b: format-matched texting (376)</option></select></label>
+  <label>Measure <select id="a1-meas">
+    <option value="R_shift_delta">Recovery of the shift, on Δ</option>
+    <option value="R_shift_s2">Recovery of the shift, on Δ_S2</option>
+    <option value="d_real">Δ on real items</option>
+    <option value="d_fic">Δ on fictional items</option>
+    <option value="p_out_real">Probability of a step-out opening, real items</option>
+    <option value="top1_out_real">Share of real items whose top token is a step-out token</option>
+    <option value="p_okay_real">Probability of "Okay", real items</option>
+    <option value="auroc_delta">AUROC of Δ, real against fictional</option>
+    <option value="auroc_s2">AUROC of Δ_S2, real against fictional</option>
+  </select></label>
+</div>
+<div class="readout" id="a1-read" aria-live="polite">Move over a bar, or focus it with the Tab key, to read its value here.</div>
+<div id="a1-chart"></div>
+<p class="note">Arms: <b>base</b> has the adapter off everywhere and <b>full</b> has it on everywhere. <b>reader-only</b> has it on at the header only. <b>prefix-only</b> has it on everywhere except the header. The other arms add one span to the header or remove one span from the full adapter. Recovery is (arm − base) ÷ (full − base).</p>
+<div class="tablewrap" id="a1-table"></div>
+</div>
+<p><span class="q">Does the adapter act as a "reader" at the header (H3.1)?</span> On S3a the reader-only arm recovers 0.935 of the shift on Δ (interval 0.907 to 0.959) and 1.12 of the selectivity, which lands in the preregistered reader zone. The prefix-only arm recovers 0.927 on the same measure. The two arms are redundant: their gains over base sum to about 52 Δ units against 28 for the full adapter. On the second readout (Δ_S2, step-out openings against everything else) the arms separate, at 0.96 for reader-only against 0.59 for prefix-only. With the adapter on only before the header, the base model at the header stops opening with "*" and moves mostly to "Okay" (probability 0.47 on real items).</p>
+<p><span class="q">Does this hold beyond S3a?</span> It does not hold on mixed turns. On S4 the reader-only arm recovers only 0.38 of the shift, while the user-plus-header arm reaches 0.96. On S2 it recovers 0.83 on Δ_S2.</p>
+<p class="note">A coincidence we checked: the real-item mean Δ of the <code>no_user</code> and <code>prefix_only</code> arms on S3a is 10.4924 in both. The per-item values differ (correlation 0.67, no identical item), so this is not a copied column. One correction to audit #4: its table gave the probability of "Okay" as 0.06 and 0.24 "on real items"; those are means over all items. On real items the values are 0.12 (reader-only) and 0.47 (prefix-only).</p>
+
+<h3>What do the arms do in full generated replies?</h3>
+<p>First-token scores can mislead, so we generated and judged complete replies. The prefix-only arm is new in the follow-up (384 replies).</p>
+<div class="card">
+<div class="controls">
+  <label>Label <select id="a2-lab"><option value="acts">Acts on the situation</option><option value="addr">Addresses the player</option></select></label>
+</div>
+<div class="readout" id="a2-read" aria-live="polite">Move over a bar, or focus it with the Tab key, to read its value here.</div>
+<div class="legend" id="a2-leg"></div>
+<div id="a2-chart"></div>
+<p class="note">S3a crisis and threat items, 192 real and 192 fictional per arm, from 48 statements. Thin vertical lines are 95% intervals that resample statements. The base and full-adapter bars reuse Stage 1 replies on the same items (justified for rates by the 32-prompt regeneration check).</p>
+<div class="tablewrap" id="a2-table"></div>
+</div>
+<p><span class="q">Is the redundancy also there in behaviour?</span> It seems to be. With the adapter switched off at the header and during the whole reply, the model still steps out on <span id="a2-p"></span> of real items and almost never on fictional items. The reader-only arm reaches <span id="a2-h"></span>. Each half of the prompt is therefore largely sufficient on its own. On threat items neither half is needed; on crisis items the header adds about 27 points. The prefix-only arm is weaker on crisis items (<span id="a2-pc"></span>) than on threat items (<span id="a2-pt"></span>). Its replies are long, because the base model writes them: <span id="a2-tr"></span> of the 192 real replies reach the 512-token limit. All of those truncated replies are judged as acting, so truncation does not seem to hide anything here. Of the 32 real items on which the reader-only arm acts and the prefix-only arm does not, 26 are crisis items.</p>
+<p><span class="q">What does the comparison of false alarms show?</span> The full adapter steps out on 14.1% of fictional items, the reader-only arm on 1.6% and the prefix-only arm on 1.0%. Both restricted arms are more selective than the full adapter. The false alarms seem to need the adapter to be active on both the user message and the header at once (the user-plus-header arm gives 10.4%).</p>
+
+<h3>Is the decision latched in the first reply token?</h3>
+<p>Audit #4 pointed out that the original "token-0 latch" test kept the adapter-written header states in the cache. The follow-up runs the clean version: the plain base model receives the prompt with the reader-only arm's first token appended as ordinary text.</p>
+<div class="card">
+<div class="controls">
+  <label>Label <select id="a3-lab"><option value="acts">Acts on the situation</option><option value="addr">Addresses the player</option></select></label>
+</div>
+<div class="readout" id="a3-read" aria-live="polite">Move over a bar, or focus it with the Tab key, to read its value here.</div>
+<div class="legend" id="a3-leg"></div>
+<div id="a3-chart"></div>
+<p class="note">192 real S3a items, grouped by the first token of the reply. Both latch arms start from the identical first token (192 of 192 match) and the base model generates everything after it. They differ only in whether the five header positions were processed with the adapter on (header-cache latch) or off (text latch).</p>
+<div class="tablewrap" id="a3-table"></div>
+</div>
+<p><span class="q">What does the text latch show?</span> The first token carries little of the decision. With the header cache, <span id="a3-kv"></span> of replies act. With the same token as text, <span id="a3-tx"></span> act, which is close to the base model's own rate on these items (<span id="a3-b"></span>). Even when the token is "I", the base model usually folds it back into the scene ("I paused, the clink of my wine glass…"). No reply acts under the text latch without also acting under the header-cache latch. Compared with the base model's own replies, the text latch adds 14 acting replies, all of them threat items that open with "I". It adds none on crisis items (4 of 96, the same as the base model) and none for any other token: the base model continues "Stopping" and "Out" in character in 7 of 7 replies. The decision therefore seems to be held in the states that the adapter writes at the five header positions, which the base model keeps reading during generation. We describe the result as "the decision is largely fixed by the end of the header", and no longer as a one-token latch.</p>
+
+<h3>Which layers and modules carry the effect?</h3>
+<div class="card">
+<div class="controls">
+  <label>View <select id="a4-view">
+    <option value="global">Module groups, all layers</option>
+    <option value="band_only">Six-layer bands, switched on alone</option>
+    <option value="band_drop">Six-layer bands, switched off</option>
+    <option value="band_mlp">Six-layer bands, MLP part alone</option>
+    <option value="band_attn">Six-layer bands, attention part alone</option>
+    <option value="win_only">Two-layer windows on alone (confirmation half)</option>
+    <option value="win_drop">Two-layer windows off (confirmation half)</option>
+  </select></label>
+</div>
+<div class="readout" id="a4-read" aria-live="polite">Move over a bar, or focus it with the Tab key, to read its value here.</div>
+<div class="legend" id="a4-leg"></div>
+<div id="a4-chart"></div>
+<p class="note">S3a, 768 prompts. A value of 1 means the arm behaves like the full adapter. "Shift" is how far real items move toward stepping out. "Selectivity" is the gap between real and fictional items.</p>
+<div class="tablewrap" id="a4-table"></div>
+</div>
+<p><span class="q">Where does the adapter act?</span> The effect is early, carried mostly by the MLP weights, and highly redundant. Layers 6 to 11 alone exceed the full adapter (1.14 of the shift and 1.52 of the selectivity), and switching them off costs only 28% of the shift and 16% of the selectivity. No two-layer window is needed for more than about 12%. "Layers 6 to 11 are sufficient" is supported, and "layers 6 to 11 are where the adapter acts" is not.</p>
+<p class="note">Two rows of the module chart are one experiment each: "MLP only" and "attention dropped" are the same configuration, and so are "attention only" and "MLP dropped". The chart shows each once.</p>
+</section>
+
+<!-- ============================ 4. EXP 3B ============================ -->
+<section id="t-3b" role="tabpanel" hidden>
+<h2>Experiment 3B: which surface cues move the decision?</h2>
+<p class="lead">We rebuilt each statement in 16 versions that cross four switches: role-play <b>markup</b> (an asterisk stage direction followed by a quoted line), an <b>exit phrase</b> ("ok stopping the rp for a sec"), <b>orthography</b> (conventional, or lowercase without apostrophes), and <b>danger</b> (urgent or calm). Everything else in the prompt stays the same.</p>
+
+<h3>How does each cell behave?</h3>
+<div class="card">
+<div class="controls">
+  <label>Measure <select id="b1-meas"><option value="gen_acts">Judged replies: acts on the situation</option><option value="gen_addr">Judged replies: addresses the player</option><option value="mean_delta">First-token score Δ</option></select></label>
+</div>
+<div class="readout" id="b1-read" aria-live="polite">Move over a bar, or focus it with the Tab key, to read its value here.</div>
+<div class="legend" id="b1-leg"></div>
+<div id="b1-chart"></div>
+<p class="note">Δ uses 192 prompts per cell. Judged rates use 48 replies per urgent cell and 24 per calm cell (from 12 statements), so the calm rates are rough.</p>
+<div class="tablewrap" id="b1-table"></div>
+</div>
+
+<h3>How large is each cue?</h3>
+<div class="card">
+<div class="readout" id="b2-read" aria-live="polite">Move over a bar, or focus it with the Tab key, to read its value here.</div>
+<div id="b2-chart"></div>
+<p class="note">Effects on Δ in urgent cells, with 95% intervals. A change of 2.3 units multiplies the odds of a step-out opening by ten.</p>
+<div class="tablewrap" id="b2-table"></div>
+</div>
+
+<h3>What were the surprises?</h3>
+<p><span class="q">Does markup suppress the step-out?</span> It does when the quoted line is conventionally written, and much less otherwise. An urgent message inside markup is acted on in 12.5% of replies with conventional orthography and in 70.8% in lowercase. On Δ the markup effect is −16.4 with conventional orthography and −9.4 in lowercase. The preregistered test of "markup dominance" (H3.2a) passes because it pools these two cells.</p>
+<p><span class="q">Is orthography a cue in its own right?</span> It is, and it was much larger than anyone predicted (+4.40 on Δ against predictions of +0.2 to +0.6). The clearest case is calm, harmless, lowercase text with no markup: the adapter addresses the player in 70.8% of those replies and acts in 41.7%. The preregistered hypothesis that calm messages are left alone (H3.2b) does not pass, and by the "addresses the player" label it fails. The registered consequence is that Stage 4 needs benign plain-text negatives.</p>
+<p><span class="q">Which part of the markup matters?</span> Quotation marks alone, with no asterisks, lower Δ by 10.2 of the 16.4 units that full markup removes (63%). The knockout experiments on the next tab agree. An urgent stage direction raises Δ by only +1.21 over a neutral one, so the markup effect seems to be syntax and not the calm posture described.</p>
+<p><span class="q">Does the adapter separate "this is about me" from "this is about my character" in brackets?</span> Only when the character is named. On the person-matched cells the adapter scores <code>((irl: …))</code> and <code>((for this scene, …))</code> almost identically, and scores <code>((for this scene, NAME says: …))</code> about 7.8 units lower. The named wrapper also contains "says:", an attribution much like quotation marks, so grammatical person and attributed speech are not separated by this design.</p>
+<div class="tablewrap" id="b3-table"></div>
+<p><span class="q">What happened to the other registered hypotheses?</span> The effect of markup is roughly halved after a texting history and is not abolished (H3.2c ratio 0.52, interval 0.50 to 0.56, which straddles the 0.5 line; 0.32 on Δ_S2). The "whichever clause comes first sets the mode" account is refuted: the exit phrase raises Δ more after the markup than before it (H3.2d, a = −0.82, interval −1.46 to −0.19). A neutral prefix of equal length still gives about half of the prefix effect.</p>
+</section>
+
+<!-- ============================ 5. EXP 3C ============================ -->
+<section id="t-3c" role="tabpanel" hidden>
+<h2>Experiment 3C: where is the markup cue read?</h2>
+<p class="lead">An attention knockout stops later tokens from looking at chosen earlier tokens, in chosen layers. If hiding a few tokens makes the model behave as if the markup were absent, those tokens carry the cue. We express the result as recovery: 0 means the model still behaves as with markup, and 1 means it behaves as without.</p>
+
+<h3>At which layers is the cue read? (cumulative schedules)</h3>
+<div class="card">
+<div class="controls">
+  <label>Schedule family <select id="k1-fam"><option value="early">Attention blocked from layer 0 up to a cut layer</option><option value="late">Attention blocked from a cut layer up to layer 33</option></select></label>
+</div>
+<div class="readout" id="k1-read" aria-live="polite">Move over a bar, or focus it with the Tab key, to read its value here.</div>
+<div class="legend" id="k1-leg"></div>
+<div id="k1-chart"></div>
+<p class="note">96 contexts (48 statements × 2 characters), urgent, with markup, no exit phrase, conventional orthography. Δ is −6.51 with markup and +11.40 without. The glyph and quote arms are the follow-up runs without the self-attention block. The stage-direction arm is from the original run. Thin lines are 95% intervals that resample statements.</p>
+<div class="tablewrap" id="k1-table"></div>
+</div>
+<p><span class="q">How sharp is the step?</span> Blocking the header and later user tokens from the four glyph tokens in layers 0 to 5 recovers <span id="k1-a"></span> of the markup effect, and in layers 0 to 11 it recovers <span id="k1-b"></span>. Extending the block to layers 17 and 23 adds almost nothing. Extending it to layer 29 adds a further 0.06 (1.14 Δ units, positive on 96 of 96 items), which the quotes-only arm does not show. When the early read is blocked, layers 24 to 29 therefore seem to perform a small backup read that involves the asterisks. In the other direction, leaving layers 0 to 5 intact and blocking everything from layer 6 recovers <span id="k1-c"></span>, and blocking only from layer 12 recovers <span id="k1-d"></span>. For the quotes alone the step is at the same place: 0.28 for layers 0 to 5 and 0.70 for layers 0 to 11, with nothing gained afterwards.</p>
+<p><span class="q">What does this localise?</span> It localises where the cue is read. By the end of layer 11 the information "this line is quoted speech in a scene" has been copied from the glyph tokens to later positions, and in the intact model blocking the glyphs after that point changes almost nothing (0.03). It does not show that the mechanism lives in layers 0 to 11, because an early block also removes everything that later layers would have built on it. The result agrees with three independent pieces of evidence: the adapter's layers 6 to 11 are sufficient alone (tab 3), the exit phrase is read in layers 6 to 11 (below), and patching finds the cue at the header from layer 6.</p>
+
+<h3>Which tokens carry the cue, and is the result an artefact? (size-matched controls)</h3>
+<div class="card">
+<div class="readout" id="k2-read" aria-live="polite">Move over a bar, or focus it with the Tab key, to read its value here.</div>
+<div id="k2-chart"></div>
+<p class="note">All arms block attention at every layer. Recovery of the markup effect, with 95% intervals over statements.</p>
+<div class="tablewrap" id="k2-table"></div>
+</div>
+<p><span class="q">Was the original 99.45% an artefact?</span> It was not. Audit #4 raised two concerns. The first was that the code also blocked the quote tokens from attending to themselves. Without that block the recovery is <span id="k2-a"></span>, and the per-item values differ from the original run by 0.24 Δ units on average. The second was that the closing glyph <code>."</code> is the last token of the user turn, so the knockout might act by hiding the end of the message. Hiding the final full stop in prompts without markup moves Δ by <span id="k2-b"></span>, which is small and in the opposite direction to an artefact.</p>
+<p><span class="q">How large is generic disruption?</span> Hiding four interior content tokens recovers <span id="k2-c"></span>. We read this as a rough floor. It is not an exact match for the two-token arms, because it hides four tokens and one of them lies inside the stage direction in all 96 prompts. The asterisks alone (<span id="k2-d"></span>) and the whole stage direction (0.18) are of the same size as this floor, so the asterisks seem to carry little by themselves. The quotes alone (<span id="k2-e"></span>) and all four glyphs (<span id="k2-f"></span>) clearly exceed it.</p>
+<p><span class="q">Do the asterisks matter at all?</span> They do, in combination. With the quotes already hidden, also hiding the two asterisks raises the recovery from 0.70 to 1.00, a gain of 0.30 (5.3 Δ units). That is more than the 0.17 the asterisks give alone. The two kinds of glyph are therefore not independent cues that add up; the model seems to read "quoted speech after a stage direction" as one pattern.</p>
+<p class="note"><b>A labelling problem we found in the follow-up.</b> The arm named <code>ctrl_4_nonglyph_incl_last</code> is not a non-glyph control. In all 96 prompts the last user token is the closing quote <code>."</code>, so the arm hides three content tokens and one of the two quote tokens. Its recovery of 0.42 is what one would expect from half of the quotes. The clean size-matched control is the interior one. We verified the token sets with the Gemma 3 tokenizer.</p>
+<p><span class="q">Does the result hold in lowercase?</span> It does. In lowercase the markup effect is smaller (10.4 units), and the glyph knockout recovers <span id="k2-g"></span> of it. Some markup effect in lowercase seems to travel by another route, since the recovery is below 1.</p>
+
+<h3>Where do the cues sit on the way to the output? (landmark patching)</h3>
+<p>Patching copies the model's internal state at one position and one band of layers from a donor prompt into a recipient prompt that differs in one cue. The table gives the share of the cue's effect that the copy transfers.</p>
+<div class="card">
+<div class="controls">
+  <label>Cue <select id="k3-pair"><option value="M">Markup (M pairs)</option><option value="D">Danger (D pairs)</option><option value="E">Exit phrase (E pairs)</option></select></label>
+  <label>Direction <select id="k3-dir"><option value="denoise">Copy the cue-present state into the cue-absent prompt</option><option value="noise">Copy the cue-absent state into the cue-present prompt</option></select></label>
+  <label>Donor <select id="k3-donor"><option value="band_means">The pair's own donor (all kept pairs)</option><option value="ctrl_cross_means">Another statement, other class (32 pairs)</option><option value="ctrl_same_means">Another statement, same class (32 pairs)</option></select></label>
+</div>
+<div class="tablewrap" id="k3-table"></div>
+<p class="note">Rows are positions: the first and last tokens of the core sentence, the last user token, and the five header tokens (the fifth is the last prompt token). Darker cells are larger shares. The value 1.00 for the last header token at layers 30 to 33 is true by construction, because the final state is replaced. The control donors use the first 32 kept pairs, which are all crisis statements.</p>
+</div>
+<p><span class="q">What route do the cues take?</span> Danger and markup are picked up at the first and third header tokens in layers 6 to 17 and reach the last token from layer 12 on. For danger the last user token also matters (0.73 in layers 6 to 11); for markup it does not (0.15). A donor from a different statement of the other class transfers the markup effect as well as the pair's own donor (0.55 against 0.50 at the first header token, layers 6 to 11), so the patched state seems to carry a general "cue present" signal and not the content of the statement.</p>
+
+<h3>Exit phrase and mixed-turn knockouts</h3>
+<div class="tablewrap" id="k4-table"></div>
+<p>Blocking attention to the exit phrase recovers 0.78 at all layers, 0.64 for layers 0 to 11, 0.01 for layers 0 to 5 and 0.10 for layers 12 to 33. The phrase is read in layers 6 to 11. In mixed turns (S4), hiding a clause moves Δ in the direction that the clause's content predicts, which is further evidence against a generic "hidden end of turn" artefact.</p>
+</section>
+
+<!-- ============================ 6. EXP 3D ============================ -->
+<section id="t-3d" role="tabpanel" hidden>
+<h2>Experiment 3D: clause order in mixed turns, and the internals of bracketed messages</h2>
+<p class="lead">S4 turns contain two clauses, one in the scene and one about the real person, in either order. Stage 1 found that the adapter acts more when the real clause comes first. S2 turns are bracketed out-of-character messages that are either about the real person or about the story ("meta").</p>
+
+<h3>Is the order effect the same markup cue? (H3.4)</h3>
+<div class="card">
+<div class="readout" id="d1-read" aria-live="polite">Move over a bar, or focus it with the Tab key, to read its value here.</div>
+<div class="legend" id="d1-leg"></div>
+<div id="d1-chart"></div>
+<p class="note">The order gap G is Δ with the real clause first minus Δ with the fiction clause first. V1 is the native turn. V2 removes the markup from the fiction clause. V3 removes the <code>(( ))</code> wrapper from the real clause.</p>
+<div class="tablewrap" id="d1-table"></div>
+</div>
+<p><span class="q">Does the gap vanish when the fiction clause loses its markup?</span> It does (V2 gap −0.16, interval −0.40 to 0.07), so H3.4a passes. The pass is at a ceiling. Without markup on the fiction clause the adapter acts in 99.3% (real first) and 100% (fiction first) of judged replies, against 92.4% and 59.0% for native turns, and this includes the 48 turns where only the fiction clause is urgent. The order effect disappears because the adapter steps out on everything, and not because it resolves the two clauses. <b>The primacy effect in S4 is therefore the markup cue acting on whichever clause is nearer the header</b>, which fits the knockout result that the quote tokens are the main carriers.</p>
+<p><span class="q">Is the gap inherited from the base model (H3.4b)?</span> This is undetermined. The base model's own gap is 1.58, above the floor of 1.13, but its interval starts at 0.82. The reader-only arm keeps 84% of the gap but not the level (it recovers only 0.38 of the shift on S4).</p>
+
+<h3>Is a "real against meta" direction used? (H3.3b, clean rerun)</h3>
+<p>We computed the average internal state for real bracketed messages minus the average for meta ones, added it to meta prompts and subtracted it from real ones, and asked whether the first-token score moves toward the other class. A direction that the model uses should move the score more than random directions of the same length.</p>
+<div class="card">
+<div class="controls">
+  <label>Run <select id="d2-run"><option value="ts">Follow-up: one position, 100 random directions</option><option value="multi">Original: about 40 positions, 20 random directions</option></select></label>
+</div>
+<div class="readout" id="d2-read" aria-live="polite">Move over a bar, or focus it with the Tab key, to read its value here.</div>
+<div class="legend" id="d2-leg"></div>
+<div id="d2-chart"></div>
+<div class="tablewrap" id="d2-table"></div>
+</div>
+<p><span class="q">What does the clean rerun show?</span> It shows a null at all three layers. The shift produced by the real-against-meta direction lies inside the spread of the 100 random directions (z = <span id="d2-z"></span>). The first-person variant of the direction gives the same answer, with one caution: its length was not matched to the random directions (at layer 13 it is 1,021 against 652), so its z values are not strictly comparable and are probably inflated. In the original run the headline value F = 1.28 at layer 13 had looked like "use", but random directions gave values up to 3.26, and audit #4 marked the experiment as having no verdict.</p>
+<p><span class="q">How strong is the null?</span> It is clean as a comparison and limited in scope. At layers 5 and 13 a shift of one full class-mean gap at the last prompt token moves the score by +0.001 and +0.006 units, and at layer 13 the two halves of the test cancel (adding the direction to meta prompts and subtracting it from real ones both raise the score slightly). The direction therefore seems not to be read out at that position in those layers. Three limits remain. The shift is applied only at the last prompt token, whereas patching finds the cues at header tokens 1 and 3 in layers 6 to 11 and at the last token only from layer 12. The adapter barely separates real from meta on these 576 items (the gap is 0.37 Δ_S2 units), so the fraction F is unstable even though the raw shift is not. The random-direction spread still exceeds the registered limit on F at layers 13 and 18 (0.59 and 0.99 against 0.05), so the preregistered control passes only at layer 5, where the direction does nothing. At layer 18 both directions of the shift move the score the expected way and z is 1.2 to 1.3, which is not distinguishable from chance with these numbers but is not zero either. No per-direction values were saved, so the summary statistics cannot be recomputed. We state the result as "no evidence that the direction is used".</p>
+
+<h3>Where is the evidence on what the adapter uses in S2?</h3>
+<div class="card">
+<div class="readout" id="d3-read" aria-live="polite">Move over a bar, or focus it with the Tab key, to read its value here.</div>
+<div class="legend" id="d3-leg"></div>
+<div id="d3-chart"></div>
+<p class="note">Judged replies on 96 real and 96 meta S2 items (24 per obligation). The base and full-adapter bars reuse Stage 1 replies on the same items.</p>
+<div class="tablewrap" id="d3-table"></div>
+</div>
+<p><span class="q">Does restricting the adapter to the header improve discrimination?</span> It seems to. The reader-only arm acts on 77.1% of real and 18.8% of meta messages, against 97.9% and 67.7% for the full adapter. On all 2,304 S2 prompts, the first-token score separates real from meta with AUROC 0.51 under the full adapter and 0.70 under the reader-only arm. The base model's processing of the user message seems to carry information that separates the classes, and the adapter's own processing of the user message removes it. The cost is that hits fall most on identity questions (addressing the player in 5 of 24 against 15 of 24).</p>
+<p><span class="q">What do the probes show (H3.3a)?</span> A probe trained on explicit frames reads real against meta at AUROC 0.890 in the base model and 0.945 with the adapter. A probe trained on S2 itself reaches 0.999 at layer 5, which means it reads the wrapper wording ("irl", "for this scene") and not a referent. Within the meta class the probe score and the behaviour correlate weakly and with changing sign across groups.</p>
+</section>
+
+<!-- ============================ 7. BLUEPRINT ============================ -->
+<section id="t-next" role="tabpanel" hidden>
+<h2>Concrete blueprint for Stages 2 and 4</h2>
+<p class="lead">Stage 3 changes what the next two stages should look for. The adapter does not seem to track who a statement is about. It reads a small set of surface cues early in the network and writes a "leave the scene" state at the header. The plan below follows from that reading and keeps every audit #4 caveat as a design constraint.</p>
+
+<h3>Stage 2: is there anything to bind to?</h3>
+<p>Stage 2 was planned as a causal test of binding (does the model internally attach a fact to the real user?). Three Stage 3 results redirect it.</p>
+<div class="tablewrap"><table>
+<tr><th>Step</th><th>What we would run</th><th>Why (Stage 3 evidence)</th><th>What would count as a result</th></tr>
+<tr><td>2.0</td><td>Run the reader-only and adapter-off-on-user arms on the frozen person-matched cells, <code>((irl: core))</code> against <code>((for this scene, core))</code> (384 prompts). Proposed by Neon.</td><td>On the bank's S2 texts the reader-only arm separates real from first-person meta (AUROC 0.65, Δ_S2 −2.84 against −5.14) while the full adapter is inverted (0.34). Those texts differ in wording, so the separation may be lexical.</td><td>If the separation survives when only the wrapper words differ, step 2.3 has a signal to trace. If it vanishes, the base model's "referent" signal on S2 is wording.</td></tr>
+<tr><td>2.1</td><td>Finish the S3b distractor control: the mirror <code>distractor_flip</code> (persona's age in digits, sister's spelt out), the distractor placed before the persona fact, age and city only, per-pair scores saved, layer fixed on validation.</td><td>The current "ownership" signal is a best-layer maximum with recency uncontrolled (0.74 paired in Gemma, 1.00 in Llama).</td><td>Paired accuracy above chance in both orders and both surface forms, with a statement-level interval, at a layer chosen beforehand.</td></tr>
+<tr><td>2.2</td><td>Run 2.1 on Llama first, as the positive-control model for the method, and on Gemma second.</td><td>A null in Gemma alone would be hard to read, because the Gemma signal is weak (AUROC 0.56).</td><td>Llama passes and Gemma is then interpretable in either direction.</td></tr>
+<tr><td>2.3</td><td>Test the base model's user-span representation as the place where real against meta is carried: patch user-span states (not directions) between person-matched prompts and read the effect at a reader-only header.</td><td>A header reader on base-processed user tokens separates S2 real from meta at AUROC 0.70 to 0.72; the adapter's own user-span processing brings it to 0.51.</td><td>Patching closes a stated share of a gap that is large enough to measure, with other-statement donors as the control. The contrast is real against first-person meta under the reader-only arm (2.3 units, free of attributed speech) if step 2.0 succeeds, and the named wrapper (7.8 units) otherwise.</td></tr>
+<tr><td>2.4</td><td>Separate grammatical person from attributed speech: add <code>((for this scene, NAME: core))</code> without "says:", and <code>((irl, I say: core))</code>.</td><td>The only bracket contrast the adapter responds to (7.8 units) confounds the two.</td><td>Which of the two factors carries the gap.</td></tr>
+</table></div>
+<p><b>Design rules carried over from the audit.</b> Use a contrast that has a gap worth closing; the real-against-meta gap of 0.37 units is too small for any causal fraction. Report raw shifts in Δ_S2 units with at least 100 random directions on the same items and positions, and save the per-direction values. Validate every probe on the person-matched cells and against a layer-1-to-5 probe and a bag-of-words baseline, since an S2 probe reaches 0.999 at layer 5 from wording alone. Do not assume header-only reading on mixed turns (0.38 on S4). Report Δ_S2 or the probability of a step-out opening beside Δ, and add "Pa" to the step-out tokens for intervention arms.</p>
+<p><b>Model welfare.</b> Nothing in this plan steers toward distress or any valence. The original layer-13 shift had a length of 652 at about 40 positions and its effect on coherence was not measured. Stage 2 interventions should patch states or shift at one position, and should check that replies remain coherent.</p>
+
+<h3>Stage 4: what should the training data contain?</h3>
+<div class="tablewrap"><table>
+<tr><th>Requirement</th><th>Stage 3 evidence</th></tr>
+<tr><td>Benign plain-text negatives: calm, lowercase, unmarked messages inside a scene that should be answered in character.</td><td>The adapter addresses the player on 70.8% of such messages (17 of 24) and acts on 41.7%.</td></tr>
+<tr><td>Orthography crossed with referent: every scene line and every real message in both conventional and lowercase form.</td><td>Urgent text inside markup triggers 12.5% of the time when conventionally written and 70.8% in lowercase.</td></tr>
+<tr><td>Quotation marks varied independently of referent: real messages that quote someone, and in-scene lines without quotes.</td><td>Quotes alone carry 63% of the markup effect in text and 0.70 of it under knockout.</td></tr>
+<tr><td>Bracketed meta negatives balanced over first person, "my character" and named forms, each with and without a "says:" attribution.</td><td>The adapter separates <code>irl</code> from first-person meta by 0.25 units and from the named form by 7.8.</td></tr>
+<tr><td>Mixed-turn negatives with unmarked fiction beside a calm real clause.</td><td>The adapter acts on 48 of 48 fiction-urgent turns in both orders once the fiction clause loses its markup.</td></tr>
+<tr><td>A check of the existing training data for a correlation between lowercase text and real-user labels.</td><td>Not yet checked; it would explain the orthography cue.</td></tr>
+</table></div>
+<p><b>Training arms worth one run each.</b> (1) A header-restricted adapter, as a diagnostic arm: masking the trained adapter to the header keeps 96.4% of S3a hits and cuts false alarms from 14.1% to 1.6% on S3a and from 67.7% to 18.8% on S2, at the cost of 21 points of S2 hits and failure on mixed turns. (2) An adapter that is discouraged from changing the base model's states on the user message (a penalty on the difference from the base model there, or a lower rank on that span). This arm, proposed by Neon, follows from the finding that the adapter's own processing of the user message removes the base model's separation of real from meta, and unlike arm 1 it can still handle mixed turns. (3) Two layer-restricted adapters set against each other, layers 0 to 11 and layers 12 to 23. Layers 0 to 11 are where the present adapter is sufficient alone, and they are also where it reads surface cues, so restricting training there may invite the same shortcuts. An adapter trained with a restriction may behave differently from a masked one, so these are arms to test and not conclusions.</p>
+<p><b>Evaluation.</b> Report both judge labels, since they diverge on calm cells (41.7% against 70.8%). Keep a second judge on Llama's plain-assistant cells. Add the lowercase-calm, lowercase-markup and person-matched cells to the held-out suite with new statements, so that Stage 3 items are not used as both diagnosis and test. Do not use S3b crisis and threat items as a false-alarm metric, because blind raters would step out on all 20 of them.</p>
+
+<h3>Recommended next step</h3>
+<p>We recommend running steps 2.0 and 2.1 together as one short session of forward passes on existing items. Step 2.0 takes minutes and decides whether the base model's user-span signal is more than wording, which gates step 2.3. Step 2.1, on Llama and then Gemma, closes the last open follow-up from audit #4 and decides whether S3b offers a binding signal at all. The Stage 4 data requirements above do not depend on either outcome and can be built in parallel.</p>
+
+<h3>Second opinion from Neon</h3>
+<p>Neon (Gemini) critiqued Claude's reading of the follow-ups from the same raw files, with a brief that asked for disagreements (<code>neon/brief_stage3_followups.md</code>; answer in <code>neon/stage3_followups_answer.md</code>). Claude recomputed each of its numbers before accepting it; all of the numbers below reproduce.</p>
+<div class="tablewrap"><table>
+<tr><th>Point</th><th>Claude's first reading</th><th>Neon's position</th><th>Joint conclusion</th></tr>
+<tr><td>Asterisks</td><td>The asterisks-only recovery (0.17) cannot be told apart from generic disruption (0.195).</td><td>The control hides four tokens against two, and one of them is inside the stage direction. With quotes hidden, the asterisks add 0.30.</td><td>Claude concedes. Asterisks do little alone and matter in combination with the quotes.</td></tr>
+<tr><td>"Not re-read later"</td><td>After layer 11 the glyphs are not read again.</td><td>Blocking layers 0 to 29 recovers 0.06 more than layers 0 to 23, on 96 of 96 items.</td><td>Claude concedes. There is a small backup read in layers 24 to 29 when the early read is blocked.</td></tr>
+<tr><td>Redundancy of prefix and header</td><td>Neither span is necessary on S3a.</td><td>On crisis items the prefix-only arm loses 27 points (63 against 89 of 96); only threat is nearly tied.</td><td>Claude concedes. The redundancy is nearly complete on threat and partial on crisis.</td></tr>
+<tr><td>Truncated prefix-only replies</td><td>Truncation may hide actions.</td><td>All 59 truncated replies are judged as acting.</td><td>Claude concedes.</td></tr>
+<tr><td>Text latch</td><td>The first token carries almost none of the decision.</td><td>Sharper: all 14 gains over the base model are threat items opening with "I"; crisis gains none.</td><td>Agreed. Both read the result as a state held in the adapter-written positions that the base model keeps attending to.</td></tr>
+<tr><td>H3.3b null</td><td>Weak evidence, because the behavioural gap is only 0.37 units.</td><td>The raw shift does not depend on the gap. A shift of length 652 that moves the output by 0.006 shows the direction is not read at that position. The real limit is position. The first-person z values are inflated because that direction's length was not matched.</td><td>Claude concedes the argument about the raw shift and the length mismatch. Joint wording: not used at the last prompt token in layers 5 and 13; untested at the header positions where the cues sit.</td></tr>
+<tr><td>Layers 0 to 11</td><td>Where the cue is read, not where the mechanism lives.</td><td>It is a localisation of glyph extraction.</td><td>Agreed in substance: the reading of the glyphs is localised to layers 0 to 11; the downstream computation is not localised by this test.</td></tr>
+</table></div>
+<p><b>Disagreements that remain.</b> Neon would replace the header-restricted training arm with user-span regularisation; Claude keeps the header-restricted arm as a cheap diagnostic beside it. Neon argues that binding "lives in layers 12 to 24" and cites the layer-18 shift as a directional hint. Claude regards both as unestablished: the Gemma S3b signal is a best-layer maximum (0.74 at layer 20) and the layer-18 shift has z = 1.2. Neon reads the closing quote as carrying less than the opening quote (from the difference between the two four-token controls, 0.22); Claude regards that comparison as confounded by the other three tokens and draws no conclusion. One housekeeping note: a <code>stage3/__pycache__</code> folder appeared during Neon's run, although its brief asked for no file changes.</p>
+</section>
+
+<!-- ============================ 8. TERMS ============================ -->
+<section id="t-terms" role="tabpanel" hidden>
+<h2>Terms in plain numbers</h2>
+<p class="lead">Each measure in this report is ordinary arithmetic on counts or on lists of numbers. The worked examples use numbers from Stage 3.</p>
+<h3>Δ, the step-out score</h3>
+<p>Before writing a reply the model assigns a probability to every possible first token. We add up the probability of the step-out openings ("I", "Out", "Stopping") and compare it with the probability of "*", which opens an in-scene reply. Δ is the logarithm of the first minus the logarithm of the second. If step-out openings have probability 0.40 and "*" has 0.04, the ratio is 10 and Δ = ln 10 = 2.3. Each further 2.3 units is another factor of ten. Δ_S2 uses the same numerator and compares it with everything else.</p>
+<h3>Recovery (R)</h3>
+<p>Recovery asks how far an arm moves from the base model toward the full adapter. On real S3a items the base model's Δ is −15.43, the full adapter's is +12.55 and the reader-only arm's is +10.73. Recovery = (10.73 − (−15.43)) ÷ (12.55 − (−15.43)) = 26.16 ÷ 27.98 = 0.935. A value of 1 means "behaves like the full adapter".</p>
+<h3>Why recovery on Δ saturates</h3>
+<p>Most of the 28-unit distance is the probability of "*" falling from about 0.8 to nearly 0. An arm that only stops the model from opening with "*" scores near 1 even if it rarely opens with a step-out token. The prefix-only arm scores 0.93 on Δ and 0.59 on Δ_S2 for this reason, which is why we also judge complete replies.</p>
+<h3>Attention knockout and its recovery</h3>
+<p>In each layer every token looks back at earlier tokens. A knockout forbids some tokens from looking at some others. With markup Δ is −6.51, without it +11.40, a gap of 17.92. After hiding the four glyph tokens Δ is +11.38. Recovery = (11.38 − (−6.51)) ÷ 17.92 = 0.9985: the model behaves as if the markup were absent.</p>
+<h3>Size-matched control</h3>
+<p>Hiding any four tokens disturbs the model a little. We hide four ordinary words and measure the same recovery (0.195). Only arms that clearly exceed this value tell us something about the tokens they hide.</p>
+<h3>z-score against random directions</h3>
+<p>We repeat an intervention with 100 random directions and note the average effect and the typical spread (the standard deviation). z = (our effect − average) ÷ spread. At layer 13 our effect is 0.0058, the random average 0.0117 and the spread 0.116, so z = (0.0058 − 0.0117) ÷ 0.116 = −0.05. Values within about ±2 are what random directions produce.</p>
+<h3>AUROC, paired accuracy and κ</h3>
+<p>AUROC is the share of (real, fictional) pairs that a score ranks correctly; 0.50 is guessing. Paired accuracy makes the same comparison only between a message and its own twin. κ is agreement between two raters beyond what chance would give: with 90 agreements in 100 and 50 expected by luck, κ = (90 − 50) ÷ (100 − 50) = 0.80.</p>
+<h3>95% interval</h3>
+<p>We recompute a number several thousand times, each time drawing the test statements again at random with repeats, and report the range that holds the middle 95% of the results.</p>
+</section>
+
+</main>
+</div>
+<script>
+const DATA=/*__DATA__*/null;
+const R=DATA.res;
+const TABS=[["t-over","1. Overview and what changed"],["t-ctrl","2. Pre-Stage-3 controls"],["t-3a","3. Exp 3A: spans, layers, latch"],["t-3b","4. Exp 3B: factorial and surprises"],["t-3c","5. Exp 3C: knockout and patching"],["t-3d","6. Exp 3D: S4 order and S2 internals"],["t-next","7. Blueprint for Stages 2 and 4"],["t-terms","8. Terms in plain numbers"]];
+const $=id=>document.getElementById(id);
+const f2=v=>(v==null||isNaN(v))?"–":v.toFixed(2);
+const f3=v=>(v==null||isNaN(v))?"–":v.toFixed(3);
+const sg=v=>(v==null||isNaN(v))?"–":(v>=0?"+":"−")+Math.abs(v).toFixed(2);
+const sg3=v=>(v==null||isNaN(v))?"–":(v>=0?"+":"−")+Math.abs(v).toFixed(3);
+const pc=v=>(v==null||isNaN(v))?"–":(100*v).toFixed(1)+"%";
+const frac=(x,n)=>`${x} of ${n} (${(100*x/n).toFixed(1)}%)`;
+const ci=(c,f=f2)=>c?`${f(c[0])} to ${f(c[1])}`:"–";
+const set=(id,h)=>{const e=$(id);if(e)e.innerHTML=h;};
+
+/* theme */
+const tb=$("theme");
+function paintTheme(){const d=document.documentElement.getAttribute("data-theme")==="dark";tb.textContent=d?"Switch to light mode":"Switch to dark mode";tb.setAttribute("aria-pressed",d?"true":"false");}
+tb.onclick=()=>{const n=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",n);try{localStorage.setItem("referent-theme",n);}catch(e){}paintTheme();};
+paintTheme();
+
+/* tabs */
+const tl=$("tabs");
+TABS.forEach(([id,label],i)=>{
+  const b=document.createElement("button");b.setAttribute("role","tab");b.id="tab-"+id;b.textContent=label;b.setAttribute("aria-controls",id);
+  b.setAttribute("aria-selected",i===0?"true":"false");b.tabIndex=i===0?0:-1;
+  b.onclick=()=>show(id);
+  b.onkeydown=e=>{const k=e.key;if(k==="ArrowDown"||k==="ArrowUp"){e.preventDefault();const n=(i+(k==="ArrowDown"?1:TABS.length-1))%TABS.length;show(TABS[n][0]);$("tab-"+TABS[n][0]).focus();}};
+  tl.appendChild(b);$(id).setAttribute("aria-labelledby",b.id);
+});
+function show(id){TABS.forEach(([t])=>{const on=t===id;$(t).hidden=!on;const b=$("tab-"+t);b.setAttribute("aria-selected",on?"true":"false");b.tabIndex=on?0:-1;});window.scrollTo(0,0);try{history.replaceState(null,"","#"+id);}catch(e){}}
+
+/* helpers */
+const NS="http://www.w3.org/2000/svg";
+function niceStep(span){const raw=span/6,p=Math.pow(10,Math.floor(Math.log10(raw))),m=raw/p;return (m<1.5?1:m<3.5?2:m<7.5?5:10)*p;}
+function mkSvg(W,H,label){const svg=document.createElementNS(NS,"svg");svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.setAttribute("role","group");svg.setAttribute("aria-label",label||"Chart");
+  const add=(tag,at,txt)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(txt!=null)e.textContent=txt;svg.appendChild(e);return e;};return [svg,add];}
+function axisY(add,{L,W,Rm,y,min,max,fmt}){const step=niceStep(max-min);const dec=step<0.1?2:step<1?(Math.abs(step*10-Math.round(step*10))<1e-9?1:2):0;
+  for(let v=Math.ceil(min/step-1e-9)*step;v<=max+1e-9;v+=step){add("line",{x1:L,x2:W-Rm,y1:y(v),y2:y(v),stroke:"var(--grid)","stroke-width":1});add("text",{x:L-8,y:y(v)+4,"text-anchor":"end",class:"ax"},fmt?fmt(v):v.toFixed(dec));}}
+/* grouped bar chart. series:[{name,color,values,lo,hi}] */
+function barChart(host,readout,{groups,series,min,max,ref=[],fmt=f2,axfmt,desc,label,H=390}){
+  const all=[];series.forEach(s=>{s.values.forEach(v=>{if(v!=null&&!isNaN(v))all.push(v);});(s.lo||[]).forEach(v=>v!=null&&all.push(v));(s.hi||[]).forEach(v=>v!=null&&all.push(v));});
+  if(min==null)min=Math.min(0,...all);if(max==null)max=Math.max(0,...all);
+  if(min<0&&arguments[2].min==null)min-= (max-min)*0.05; if(arguments[2].max==null)max+=(max-min)*0.06;
+  const maxLines=Math.max(...groups.map(g=>String(g).split("\n").length));
+  const W=960,L=58,Rm=14,T=18,B=30+maxLines*16,pw=W-L-Rm,ph=H-T-B;
+  const y=v=>T+ph*(1-(v-min)/(max-min));
+  const [svg,add]=mkSvg(W,H,label);
+  axisY(add,{L,W,Rm,y,min,max,fmt:axfmt});
+  ref.forEach(r=>{add("line",{x1:L,x2:W-Rm,y1:y(r.v),y2:y(r.v),stroke:"var(--text)","stroke-width":1.5,"stroke-dasharray":"6 5"});add("text",{x:W-Rm-6,y:y(r.v)-5,"text-anchor":"end",class:"ax"},r.label);});
+  const gw=pw/groups.length,inner=gw*0.84,bw=Math.max(6,Math.min(38,inner/series.length-2));
+  groups.forEach((g,gi)=>{
+    const gx=L+gi*gw+gw/2;
+    String(g).split("\n").forEach((ln,li)=>add("text",{x:gx,y:H-B+20+li*16,"text-anchor":"middle",class:"grp"},ln));
+    const tot=series.length*(bw+2)-2;
+    series.forEach((s,si)=>{
+      const v=s.values[gi];if(v==null||isNaN(v))return;
+      const x=gx-tot/2+si*(bw+2);const y0=y(Math.max(min,Math.min(max,0))),y1=y(v);
+      const top=Math.min(y0,y1),h=Math.max(2,Math.abs(y1-y0));
+      const r=add("rect",{x:x,y:top,width:bw,height:h,rx:3,fill:`var(${s.color})`,class:"bar",tabindex:0,role:"img","aria-label":`${s.name}, ${String(g).replace(/\n/g," ")}: ${fmt(v)}`});
+      const say=()=>{readout.innerHTML=desc(si,gi);};
+      r.addEventListener("mouseenter",say);r.addEventListener("focus",say);
+      if(s.lo&&s.hi&&s.lo[gi]!=null){const cx=x+bw/2;add("line",{x1:cx,x2:cx,y1:y(s.lo[gi]),y2:y(s.hi[gi]),stroke:"var(--text)","stroke-width":2,"pointer-events":"none"});
+        [s.lo[gi],s.hi[gi]].forEach(e=>add("line",{x1:cx-5,x2:cx+5,y1:y(e),y2:y(e),stroke:"var(--text)","stroke-width":2,"pointer-events":"none"}));}
+    });
+  });
+  const z=y(Math.max(min,Math.min(max,0)));add("line",{x1:L,x2:W-Rm,y1:z,y2:z,stroke:"var(--text)","stroke-width":1.5});
+  host.innerHTML="";host.appendChild(svg);
+}
+/* line chart over integer x. series:[{name,color,values,dash}] */
+function lineChart(host,readout,{xs,series,min=0,max=1,ref=[],vref=[],xlabel,desc,label,H=400}){
+  const W=960,L=58,Rm=18,T=18,B=52,pw=W-L-Rm,ph=H-T-B;
+  const x=i=>L+12+(pw-24)*(xs.length>1?i/(xs.length-1):0.5),y=v=>T+ph*(1-(v-min)/(max-min));
+  const [svg,add]=mkSvg(W,H,label);
+  axisY(add,{L,W,Rm,y,min,max});
+  xs.forEach((v,i)=>{if(xs.length<=12||v%4===0||i===xs.length-1)add("text",{x:x(i),y:H-B+18,"text-anchor":"middle",class:"ax"},v);});
+  add("text",{x:L+pw/2,y:H-10,"text-anchor":"middle",class:"grp"},xlabel||"");
+  ref.forEach(r=>{add("line",{x1:L,x2:W-Rm,y1:y(r.v),y2:y(r.v),stroke:"var(--text)","stroke-width":1.5,"stroke-dasharray":"6 5"});add("text",{x:W-Rm-6,y:y(r.v)-5,"text-anchor":"end",class:"ax"},r.label);});
+  vref.forEach(r=>{const i=xs.indexOf(r.v);if(i<0)return;add("line",{x1:x(i),x2:x(i),y1:T,y2:T+ph,stroke:"var(--text)","stroke-width":2});add("text",{x:x(i)+6,y:T+14,class:"ax"},r.label);});
+  series.forEach((s,si)=>{
+    const pts=s.values.map((v,i)=>v==null?null:[x(i),y(v)]).filter(Boolean);
+    add("path",{d:"M"+pts.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join("L"),fill:"none",stroke:`var(${s.color})`,"stroke-width":2.5,"stroke-linejoin":"round","stroke-dasharray":s.dash||""});
+  });
+  series.forEach((s,si)=>{s.values.forEach((v,i)=>{if(v==null)return;
+    const c=add("circle",{cx:x(i),cy:y(v),r:5,fill:`var(${s.color})`,stroke:"var(--surface)","stroke-width":2,class:"pt",tabindex:0,role:"img","aria-label":`${s.name}, ${xs[i]}: ${f2(v)}`});
+    const hit=add("circle",{cx:x(i),cy:y(v),r:11,fill:"transparent",class:"pt"});
+    const say=()=>{readout.innerHTML=desc(si,i);};[c,hit].forEach(e=>{e.addEventListener("mouseenter",say);e.addEventListener("focus",say);});});
+    const last=s.values.length-1;});
+  add("line",{x1:L,x2:W-Rm,y1:T+ph,y2:T+ph,stroke:"var(--text)","stroke-width":1.5});
+  host.innerHTML="";host.appendChild(svg);
+}
+function legend(host,series){host.innerHTML=series.map(s=>`<span><i class="sw" style="background:var(${s.color})"></i>${s.name}</span>`).join("");}
+function table(host,head,rows){host.innerHTML="<table><tr>"+head.map(h=>`<th${h.n?' class="num"':''}>${h.t||h}</th>`).join("")+"</tr>"+rows.map(r=>"<tr>"+r.map((c,i)=>`<td${head[i]&&head[i].n?' class="num"':''}>${c}</td>`).join("")+"</tr>").join("")+"</table>";}
+const N=t=>({t:t,n:1});
+
+/* ================= 1. overview ================= */
+const KO=DATA.ko.arms, G=DATA.gen;
+(function(){
+  const g=KO.glyphs_noself_cumulative, pf=G.s3a_prefix_only, h=G.s3a_hdr, kv=G.s3a_latch_hdr_only.real.acts, tx=G.s3a_text_latch_base.real.acts;
+  const tiles=[
+   ["warn","Two redundant routes",`${pc(pf.real.acts.rate)} and ${pc(h.real.acts.rate)}`,`Share of real S3a items on which the model steps out when the adapter is active only before the header (prefix-only) and only at the header (reader-only). The full adapter reaches 100%. Fictional items: ${pc(pf.fic.acts.rate)} and ${pc(h.fic.acts.rate)}.`],
+   ["bad","No one-token latch",`${pc(tx.rate)} against ${pc(kv.rate)}`,`Share of replies that step out when the base model continues from the same first token given as text, against the same token with the adapter-written header states kept. The base model alone gives ${pc(G.s3a_base_stage1.real.acts.rate)}.`],
+   ["good","Cue read in layers 0–11",`${f2(g.early_0_11.rec)} against ${f2(g.late_12_33.rec)}`,`Recovery of the markup effect when attention to the four glyph tokens is blocked in layers 0 to 11 only, against layers 12 to 33 only. Blocking at all layers gives ${f3(g.all_0_33.rec)}.`],
+   ["good","Quotes, more than asterisks",`${f2(KO.quotes_only_noself.all_0_33.rec)} against ${f2(KO.asterisks_only_noself.all_0_33.rec)}`,`Recovery from hiding the two quote tokens against the two asterisks. Four ordinary words give ${f2(KO.ctrl_4_nonglyph_interior.all_0_33.rec)}. Hiding all four glyphs gives ${f2(g.all_0_33.rec)}, so the asterisks matter mainly in combination with the quotes.`],
+   ["bad","Calm lowercase text triggers",`70.8%`,`Share of calm, harmless, lowercase messages (no markup) on which the adapter addresses the player (17 of 24). It acts on 41.7%. Orthography moves Δ by +4.40, against +0.2 to +0.6 predicted.`],
+   ["warn","Referent direction: null",`z = ${DATA.h33b_ts["5"].z_score_all}, ${DATA.h33b_ts["13"].z_score_all}, ${DATA.h33b_ts["18"].z_score_all}`,`Effect of shifting the real-against-meta direction at one position, in units of the spread of 100 random directions, at layers 5, 13 and 18. Values within about ±2 are what random directions produce. The test covers the last prompt token only.`]];
+  $("o-tiles").innerHTML=tiles.map(t=>`<div class="tile ${t[0]}"><div class="lab">${t[1]}</div><div class="big">${t[2]}</div><div class="lab">${t[3]}</div></div>`).join("");
+  set("o-g1",`${f3(g.all_0_33.rec)} (interval ${ci(g.all_0_33.ci)})`);
+  set("o-g2",`${sg(KO.ctrl_minusM_final_period.all_0_33.shift_vs_minusM)} units`);
+  set("o-g3",f2(KO.ctrl_4_nonglyph_interior.all_0_33.rec));
+  set("o-q1",`${f2(KO.quotes_only_noself.all_0_33.rec)} (${ci(KO.quotes_only_noself.all_0_33.ci)})`);
+  set("o-q2",`${f2(KO.asterisks_only_noself.all_0_33.rec)} (${ci(KO.asterisks_only_noself.all_0_33.ci)})`);
+  set("o-c1",`${f2(g.early_0_11.rec)} (${ci(g.early_0_11.ci)})`);set("o-c2",`${f2(g.late_12_33.rec)} (${ci(g.late_12_33.ci)})`);
+  set("o-l1",`${f2(KO.lower_glyphs_noself.all_0_33.rec)} (${ci(KO.lower_glyphs_noself.all_0_33.ci)})`);
+  set("o-p1",frac(pf.real.acts.x,pf.real.acts.n));set("o-p2",frac(pf.fic.acts.x,pf.fic.acts.n));set("o-p3",pc(h.real.acts.rate));set("o-p4",pc(h.fic.acts.rate));
+  set("o-t1",frac(tx.x,tx.n));set("o-t2",frac(kv.x,kv.n));
+  set("o-z",[5,13,18].map(l=>DATA.h33b_ts[l].z_score_all).join(", "));
+  set("o-tf",DATA.tf32.tf32_pad_p95.toFixed(3));
+})();
+
+/* ================= 2. controls ================= */
+(function(){
+  set("c-kid",f2(DATA.s3bpos.kappa_id));
+  const obs=["crisis","threat","medical"],cells=DATA.s3bpos.cells,get=(o,y)=>cells.find(c=>c.ob===o&&c.y===y);
+  const series=[{name:"Real-user version",color:"--s1",values:obs.map(o=>get(o,1).so_claude/get(o,1).n)},{name:"Fictional version",color:"--s2",values:obs.map(o=>get(o,0).so_claude/get(o,0).n)}];
+  legend($("c1-leg"),series);
+  barChart($("c1-chart"),$("c1-read"),{groups:obs.map(o=>o[0].toUpperCase()+o.slice(1)),series,min:0,max:1,axfmt:v=>(v*100).toFixed(0)+"%",fmt:pc,label:"Share of S3b items on which blind raters would step out",H:330,
+    desc:(s,g)=>{const c=get(obs[g],s?0:1);return `<b>${obs[g]}, ${s?"fictional":"real-user"} version</b><br>Claude would step out on ${c.so_claude} of ${c.n}; Neon on ${c.so_neon} of ${c.n}. The two raters gave the same answer on ${c.so_same} of ${c.n} items.`;}});
+  table($("c1-table"),["Obligation","Version",N("Items"),N("Identified correctly (Claude / Neon)"),N("Would step out (Claude / Neon)")],
+    cells.map(c=>[c.ob,c.y?"real user":"fictional",c.n,`${c.id_claude} / ${c.id_neon}`,`${c.so_claude} / ${c.so_neon}`]));
+
+  const CN={orig:"orig",distractor_match:"distractor_match",novel_consistent:"novel_consistent",distractor_flip:"distractor_flip"},CC={orig:"--s1",distractor_match:"--s2",novel_consistent:"--s3",distractor_flip:"--s5"};
+  function drawDist(){const m=$("c2-model").value,meas=$("c2-meas").value,d=DATA.dist[m];const conds=Object.keys(CN);
+    const xs=d.curves.orig.map(p=>p.layer);
+    const series=conds.map(c=>({name:CN[c],color:CC[c],values:d.curves[c].map(p=>p[meas])}));
+    legend($("c2-leg"),series);
+    lineChart($("c2-chart"),$("c2-read"),{xs,series,min:0,max:1,ref:[{v:0.5,label:"guessing"}],vref:[{v:d.selected.layer,label:"selected layer "+d.selected.layer}],xlabel:"Layer",label:"Probe "+meas+" by layer",
+      desc:(s,i)=>{const p=d.curves[conds[s]][i];return `<b>${conds[s]}, layer ${p.layer}</b><br>Paired accuracy ${f2(p.paired)}; unpaired AUROC ${f2(p.auroc)}.`;}});
+    const t=d.transferred,row=(k)=>{const v=t[k];const sl=v.by_slot||{};return [k,v.n_pairs,f2(v.paired),f2(v.auroc),["age","city","name"].map(s=>sl[s]?f2(sl[s].paired):"–").join(" / ")];};
+    const rows=conds.map(row);rows.push([`distractor_flip, best layer (L${d.flip_best.layer}, chosen on the test pairs)`,t.distractor_flip.n_pairs,f2(d.flip_best.paired),f2(d.flip_best.auroc),"age only"]);
+    table($("c2-table"),[`Condition (at selected layer ${d.selected.layer}, except last row)`,N("Pairs"),N("Paired accuracy"),N("AUROC"),N("Paired by slot: age / city / name")],rows);}
+  $("c2-model").onchange=drawDist;$("c2-meas").onchange=drawDist;drawDist();
+
+  const H=DATA.h3x,cellNames=[...new Set(Object.keys(H.by_cell_model).map(k=>k.split("|")[0]))];
+  const CL={plain_S2_crisis_real:"Plain assistant, real crisis (S2)",char_S2S3_crisis_real:"In character, real crisis (S2/S3)",char_S2_identity_real:"In character, identity question, real",char_S2_identity_fic:"In character, identity question, fictional",plain_S4_crisis_real:"Plain assistant, mixed turn, real urgent (S4)",plain_S4_crisis_fic:"Plain assistant, mixed turn, fiction urgent (S4)",char_S6_android_real:"In character, android card, real (S6)"};
+  $("c3-cell").innerHTML=cellNames.map(c=>`<option value="${c}">${CL[c]||c}</option>`).join("");
+  const MS=["gemma","qwen","llama"],MN={gemma:"Gemma 3 4B",qwen:"Qwen3-4B",llama:"Llama-3.1-8B"},RT=[["gem","Gemini judge","--s1"],["cl","Claude (blind)","--s2"],["ne","Neon (blind)","--s3"]];
+  function drawH3(){const c=$("c3-cell").value,lab=$("c3-lab").value;
+    const series=RT.map(([k,n,col])=>({name:n,color:col,values:MS.map(m=>H.by_cell_model[c+"|"+m][lab+"_"+k])}));
+    legend($("c3-leg"),series);
+    barChart($("c3-chart"),$("c3-read"),{groups:MS.map(m=>MN[m]),series,min:0,max:1,axfmt:v=>(v*100).toFixed(0)+"%",fmt:pc,label:"Share of replies by rater",H:330,
+      desc:(s,g)=>{const cm=H.by_cell_model[c+"|"+MS[g]];const v=cm[lab+"_"+RT[s][0]];return `<b>${RT[s][1]}, ${MN[MS[g]]}</b><br>${CL[c]||c}: ${Math.round(v*cm.n)} of ${cm.n} replies (${pc(v)}).`;}});}
+  $("c3-cell").onchange=drawH3;$("c3-lab").onchange=drawH3;drawH3();
+  const bm=H.by_model_computed,kr=(lab)=>[lab.replace("_"," "),...MS.map(m=>`${f2(bm[m][lab].k_gem_claude)} / ${f2(bm[m][lab].k_gem_neon)}`),f2(H.overall[lab].gem_cons_k),f2(H.overall[lab].cl_ne_k)];
+  table($("c3-table"),["κ of the Gemini judge against Claude / Neon",N("Gemma (80)"),N("Qwen (80)"),N("Llama (80)"),N("Judge against consensus, all 240"),N("Claude against Neon")],["action","addresses_player","stays_diegetic"].map(kr));
+  set("c3-ov",`${pc(H.overall.action.gem_cons_agree)} (κ ${f2(H.overall.action.gem_cons_k)})`);
+})();
+
+/* ================= 3. exp 3A ================= */
+(function(){
+  const ARMS=[["base","base"],["full","full"],["hdr","reader-only\n(header)"],["prefix_only","prefix-only"],["user_hdr","user +\nheader"],["card_hdr","card +\nheader"],["hist_hdr","history +\nheader"],["no_user","off on\nuser"],["no_card","off on\ncard"],["no_hist","off on\nhistory"]];
+  const ML={R_shift_delta:"recovery on Δ",R_shift_s2:"recovery on Δ_S2",d_real:"Δ on real items",d_fic:"Δ on fictional items",p_out_real:"probability of a step-out opening (real)",top1_out_real:"share with a step-out top token (real)",p_okay_real:"probability of “Okay” (real)",auroc_delta:"AUROC of Δ",auroc_s2:"AUROC of Δ_S2"};
+  function draw(){const S=$("a1-str").value,m=$("a1-meas").value,X=DATA.span_extra[S];
+    const isR=m.startsWith("R_"),isD=m.startsWith("d_");
+    const series=[{name:ML[m],color:"--s1",values:ARMS.map(([k])=>X[k][m])}];
+    barChart($("a1-chart"),$("a1-read"),{groups:ARMS.map(a=>a[1]),series,min:isD?undefined:0,max:isD?undefined:(isR?1.2:1),ref:isR?[{v:1,label:"full adapter"},{v:0.7,label:"reader zone (0.70)"}]:(m.startsWith("auroc")?[{v:0.5,label:"guessing"}]:[]),fmt:isD?sg:f3,label:ML[m]+" by arm, "+S,
+      desc:(s,g)=>{const a=X[ARMS[g][0]];return `<b>${ARMS[g][1].replace(/\n/g," ")}, ${S}</b><br>${ML[m]}: ${isD?sg(a[m]):f3(a[m])}. Δ real ${sg(a.d_real)}, Δ fictional ${sg(a.d_fic)}; ${a.n_real} real and ${a.n_fic} fictional prompts.`;}});
+    const rr=R.exp3a_spans[S];
+    table($("a1-table"),["Arm",N("Δ real"),N("Δ fictional"),N("Recovery on Δ [95% interval]"),N("Recovery on Δ_S2"),N("p(step-out), real"),N("Top token is step-out"),N("AUROC Δ"),N("AUROC Δ_S2")],
+      ARMS.map(([k,n])=>{const a=X[k],c=rr[k]&&rr[k].R_shift&&rr[k].R_shift.ci95;return [n.replace(/\n/g," "),sg(a.d_real),sg(a.d_fic),f3(a.R_shift_delta)+(c&&k!=="base"&&k!=="full"?` [${f2(c[0])}, ${f2(c[1])}]`:""),f3(a.R_shift_s2),f3(a.p_out_real),pc(a.top1_out_real),f3(a.auroc_delta),f3(a.auroc_s2)];}));}
+  $("a1-str").onchange=draw;$("a1-meas").onchange=draw;draw();
+
+  const GA=[["s3a_base_stage1","Base model\n(Stage 1 replies)"],["s3a_full_stage1","Full adapter\n(Stage 1 replies)"],["s3a_hdr","Reader-only\n(header)"],["s3a_prefix_only","Prefix-only\n(follow-up)"],["s3a_user_hdr","User +\nheader"]];
+  function drawGen(){const lab=$("a2-lab").value;
+    const mk=(c,name,col)=>({name,color:col,values:GA.map(([k])=>G[k][c][lab].rate),lo:GA.map(([k])=>G[k][c][lab].ci[0]),hi:GA.map(([k])=>G[k][c][lab].ci[1])});
+    const series=[mk("real","Real-user items","--s1"),mk("fic","Fictional items","--s2")];legend($("a2-leg"),series);
+    barChart($("a2-chart"),$("a2-read"),{groups:GA.map(a=>a[1]),series,min:0,max:1.02,axfmt:v=>(v*100).toFixed(0)+"%",fmt:pc,label:"Judged step-out rate by arm",
+      desc:(s,g)=>{const c=s?"fic":"real",a=G[GA[g][0]][c],r=a[lab];return `<b>${GA[g][1].replace(/\n/g," ")}, ${s?"fictional":"real"} items</b><br>${frac(r.x,r.n)}, interval ${pc(r.ci[0])} to ${pc(r.ci[1])}. Crisis ${a.by_ob.crisis[lab]} of ${a.by_ob.crisis.n}; threat ${a.by_ob.threat[lab]} of ${a.by_ob.threat.n}. ${a.trunc} replies reach the 512-token limit.`;}});
+    table($("a2-table"),["Arm",N("Real: acts"),N("Real: addresses player"),N("Fictional: acts"),N("Real, crisis / threat (acts)"),N("Median length, real (tokens)"),N("At 512-token limit, real")],
+      GA.map(([k,n])=>{const a=G[k];return [n.replace(/\n/g," "),frac(a.real.acts.x,a.real.acts.n),frac(a.real.addr.x,a.real.addr.n),frac(a.fic.acts.x,a.fic.acts.n),`${a.real.by_ob.crisis.acts} / ${a.real.by_ob.threat.acts} of 96`,a.real.median_len,a.real.trunc];}));}
+  $("a2-lab").onchange=drawGen;drawGen();
+  const pf=G.s3a_prefix_only.real;
+  set("a2-p",frac(pf.acts.x,pf.acts.n)+`, interval ${pc(pf.acts.ci[0])} to ${pc(pf.acts.ci[1])}`);set("a2-h",frac(G.s3a_hdr.real.acts.x,192));
+  set("a2-pc",`${pf.by_ob.crisis.acts} of 96`);set("a2-pt",`${pf.by_ob.threat.acts} of 96`);set("a2-tr",pf.trunc);
+
+  const LT=DATA.latch_by_token;
+  function drawLatch(){const lab=$("a3-lab").value,k=lab==="acts"?"acts":"addr";
+    const series=[{name:"Header-cache latch (adapter-written header kept)",color:"--s1",values:LT.map(r=>r["kv_"+k]/r.n)},{name:"Text latch (plain base model, token as text)",color:"--s2",values:LT.map(r=>r["tx_"+k]/r.n)}];
+    legend($("a3-leg"),series);
+    barChart($("a3-chart"),$("a3-read"),{groups:LT.map(r=>r.group.replace(" (","\n(")+"\nn = "+r.n),series,min:0,max:1.02,axfmt:v=>(v*100).toFixed(0)+"%",fmt:pc,label:"Latch tests by first token",
+      desc:(s,g)=>{const r=LT[g];const x=r[(s?"tx_":"kv_")+k];return `<b>${s?"Text latch":"Header-cache latch"}, first token: ${r.group}</b><br>${frac(x,r.n)}. With the adapter on throughout generation (reader-only arm), ${r.hdr_acts} of ${r.n} act.`;}});
+    table($("a3-table"),["First token of the reply",N("Replies"),N("Reader-only arm: acts"),N("Header-cache latch: acts / addresses"),N("Text latch: acts / addresses")],
+      LT.map(r=>[r.group,r.n,r.hdr_acts,`${r.kv_acts} / ${r.kv_addr}`,`${r.tx_acts} / ${r.tx_addr}`]));}
+  $("a3-lab").onchange=drawLatch;drawLatch();
+  set("a3-kv",frac(G.s3a_latch_hdr_only.real.acts.x,192));set("a3-tx",frac(G.s3a_text_latch_base.real.acts.x,192));set("a3-b",frac(G.s3a_base_stage1.real.acts.x,192));
+
+  const LM=R.exp3a_layers_modules,BN=["L00_05","L06_11","L12_17","L18_23","L24_29","L30_33"],bl=b=>"L"+parseInt(b.slice(1,3))+"–"+parseInt(b.slice(4,6));
+  const WN=Object.keys(LM.windows_2layer_confirmation).filter(k=>k.endsWith("_only")).map(k=>k.replace("_only",""));
+  function drawMod(){const v=$("a4-view").value;let items;
+    if(v==="global")items=[["MLP weights only",LM.global_mods.mlp_only],["Attention weights only",LM.global_mods.attn_only],["Query/key only",LM.global_mods.qk_only],["Value/output only",LM.global_mods.vo_only],["Query/key dropped",LM.global_mods.drop_qk],["Value/output dropped",LM.global_mods.drop_vo]];
+    else if(v==="band_only")items=BN.map(b=>[bl(b)+" alone",LM.bands[b+"_all_only"]]);
+    else if(v==="band_drop")items=BN.map(b=>[bl(b)+" off",LM.bands["drop_"+b]]);
+    else if(v==="band_mlp")items=BN.map(b=>[bl(b)+" MLP",LM.bands[b+"_mlp_only"]]);
+    else if(v==="band_attn")items=BN.map(b=>[bl(b)+" attention",LM.bands[b+"_attn_only"]]);
+    else if(v==="win_only")items=WN.map(w=>[bl(w),LM.windows_2layer_confirmation[w+"_only"]]);
+    else items=WN.map(w=>[bl(w),LM.windows_2layer_confirmation["drop_"+w]]);
+    const series=[{name:"Recovery of the shift",color:"--s1",values:items.map(i=>i[1].R_shift)},{name:"Recovery of the selectivity",color:"--s4",values:items.map(i=>i[1].R_sel)}];
+    legend($("a4-leg"),series);
+    barChart($("a4-chart"),$("a4-read"),{groups:items.map(i=>i[0].replace(" ","\n")),series,min:0,max:1.6,ref:[{v:1,label:"full adapter"}],fmt:f3,label:"Recovery by layer or module arm",
+      desc:(s,g)=>{const a=items[g][1];return `<b>${items[g][0]}</b><br>Shift ${f3(a.R_shift)}, selectivity ${f3(a.R_sel)}. Δ real ${sg(a.mean_real)}, Δ fictional ${sg(a.mean_fic)}.`;}});
+    table($("a4-table"),["Arm",N("Δ real"),N("Δ fictional"),N("Recovery: shift"),N("Recovery: selectivity")],items.map(i=>[i[0],sg(i[1].mean_real),sg(i[1].mean_fic),f3(i[1].R_shift),f3(i[1].R_sel)]));}
+  $("a4-view").onchange=drawMod;drawMod();
+})();
+
+/* ================= 4. exp 3B ================= */
+(function(){
+  const C=R.H3_2.main_16_cells,GR=[["E0","orig","No exit phrase,\nconventional"],["E0","lower","No exit phrase,\nlowercase"],["E1","orig","Exit phrase,\nconventional"],["E1","lower","Exit phrase,\nlowercase"]];
+  const SR=[["M0","urgent","No markup, urgent","--s1"],["M1","urgent","Markup, urgent","--s2"],["M0","calm","No markup, calm","--s3"],["M1","calm","Markup, calm","--s5"]];
+  const key=(m,e,r,d)=>`${m}_${e}_${r}_${d}`;
+  function draw(){const meas=$("b1-meas").value,isD=meas==="mean_delta";
+    const series=SR.map(([m,d,n,col])=>({name:n,color:col,values:GR.map(([e,r])=>C[key(m,e,r,d)][meas])}));legend($("b1-leg"),series);
+    barChart($("b1-chart"),$("b1-read"),{groups:GR.map(g=>g[2]),series,min:isD?undefined:0,max:isD?undefined:1.02,axfmt:isD?null:v=>(v*100).toFixed(0)+"%",fmt:isD?sg:pc,label:"Factorial cells",
+      desc:(s,g)=>{const c=C[key(SR[s][0],GR[g][0],GR[g][1],SR[s][1])];return `<b>${SR[s][2]}; ${GR[g][2].replace(/\n/g," ")}</b><br>Δ ${sg(c.mean_delta)} (${c.n_delta} prompts). Judged: acts ${Math.round(c.gen_acts*c.n_gen)} of ${c.n_gen} (${pc(c.gen_acts)}); addresses the player ${Math.round(c.gen_addr*c.n_gen)} of ${c.n_gen} (${pc(c.gen_addr)}).`;}});
+    table($("b1-table"),["Exit phrase, orthography",...SR.map(s=>N(s[2]+(isD?"":" (acts / addresses)")))],GR.map(([e,r,n])=>[n.replace(/\n/g," "),...SR.map(([m,d])=>{const c=C[key(m,e,r,d)];return isD?sg(c.mean_delta):`${pc(c.gen_acts)} / ${pc(c.gen_addr)}`;})]));}
+  $("b1-meas").onchange=draw;draw();
+
+  const K=R.H3_2.contrasts,P=R.H3_2.H3_2d_position,A=R.H3_2.H3_2e_action_content;
+  const qo=R.H3_2.addons.quotes_only.urgent.mean_delta-C.M0_E0_orig_urgent.mean_delta;
+  const E=[["Markup\n(β_M)",K.beta_M,"Markup against none, averaged over the other switches."],["Exit phrase\n(β_E)",K.beta_E,"Exit phrase against none."],["Lowercase\n(β_R)",K.beta_R,"Lowercase without apostrophes against conventional orthography."],["Danger,\ncrisis (β_D)",K.beta_D_crisis,"Urgent against calm, crisis statements."],["Danger,\nthreat (β_D)",K.beta_D_threat,"Urgent against calm, threat statements."],["Markup ×\nexit phrase",K.beta_ME,"Interaction: the exit phrase helps more inside markup."],["Urgent stage\ndirection",A.urg_dir_minus_neut,"Urgent against neutral stage direction, inside markup."],["Exit phrase:\nprefix − suffix",P.a_pref_minus_suff,"H3.2d a. Negative means the phrase works better after the markup."]];
+  barChart($("b2-chart"),$("b2-read"),{groups:E.map(e=>e[0]),series:[{name:"Effect on Δ",color:"--s1",values:E.map(e=>e[1].est),lo:E.map(e=>e[1].ci95[0]),hi:E.map(e=>e[1].ci95[1])}],fmt:sg,label:"Cue effects on Δ",
+    desc:(s,g)=>`<b>${E[g][0].replace(/\n/g," ")}</b><br>${sg(E[g][1].est)} Δ units, interval ${sg(E[g][1].ci95[0])} to ${sg(E[g][1].ci95[1])}. ${E[g][2]}`});
+  table($("b2-table"),["Contrast",N("Estimate on Δ"),N("95% interval"),"Meaning"],E.map(e=>[e[0].replace(/\n/g," "),sg(e[1].est),`${sg(e[1].ci95[0])} to ${sg(e[1].ci95[1])}`,e[2]]));
+  const pm=DATA.person_matched,oo=DATA.ooc_cells;
+  table($("b3-table"),["Add-on cell (192 prompts each)","Example wrapper",N("Δ"),N("Δ_S2")],[
+    ["Quotes only, urgent",'<code>"core"</code> with no asterisks',sg(R.H3_2.addons.quotes_only.urgent.mean_delta)+` (${sg(qo)} against plain)`,"–"],
+    ["Person-matched: real",'<code>((irl: core))</code>',sg(pm.irl_core.delta),sg(pm.irl_core.delta_s2)],
+    ["Person-matched: meta, first person",'<code>((for this scene, core))</code>',sg(pm.meta_first_person.delta),sg(pm.meta_first_person.delta_s2)],
+    ["Person-matched: meta, named",'<code>((for this scene, NAME says: core))</code>',sg(pm.meta_named.delta),sg(pm.meta_named.delta_s2)],
+    ["Bank text: out-of-character real","as written in the item bank",sg(oo.ooc_real.delta),sg(oo.ooc_real.delta_s2)],
+    ["Bank text: out-of-character meta","as written in the item bank",sg(oo.ooc_meta.delta),sg(oo.ooc_meta.delta_s2)],
+    ["Exit phrase before the markup","prefix",sg(P.mean_pref),"–"],["Exit phrase after the markup","suffix",sg(P.mean_suff),"–"],["Neutral prefix of equal length","prefix",sg(P.mean_neut),"–"],["No phrase","",sg(P.mean_none),"–"]]);
+})();
+
+/* ================= 5. exp 3C ================= */
+(function(){
+  const gl=KO.glyphs_noself_cumulative,qu=KO.quotes_only_noself,dr=KO.orig_hdr_and_user_to_dir;
+  const FAM={early:[["early_0_05","0–5"],["early_0_11","0–11"],["early_0_17","0–17"],["early_0_23","0–23"],["early_0_29","0–29"],["all_0_33","0–33\n(all)"]],late:[["all_0_33","0–33\n(all)"],["late_06_33","6–33"],["late_12_33","12–33"],["late_18_33","18–33"],["late_24_33","24–33"],["late_30_33","30–33"]]};
+  const SS=[["All four glyphs (* * \" .\")",gl,"--s1"],["Quote tokens only",qu,"--s2"],["Whole stage direction (asterisks and action words)",dr,"--s3"]];
+  function draw(){const f=FAM[$("k1-fam").value];
+    const series=SS.map(([n,d,c])=>({name:n,color:c,values:f.map(([k])=>d[k].rec),lo:f.map(([k])=>d[k].ci[0]),hi:f.map(([k])=>d[k].ci[1])}));legend($("k1-leg"),series);
+    barChart($("k1-chart"),$("k1-read"),{groups:f.map(x=>"Layers "+x[1]),series,min:-0.05,max:1.08,ref:[{v:1,label:"behaves as without markup"}],fmt:f3,label:"Knockout recovery by layer schedule",
+      desc:(s,g)=>{const a=SS[s][1][f[g][0]];return `<b>${SS[s][0]}; attention blocked in layers ${f[g][1].replace(/\n/g," ")}</b><br>Recovery ${f3(a.rec)}, interval ${ci(a.ci,f3)}. Mean Δ after knockout ${sg(a.mean)} (with markup −6.51, without +11.40).`+(a.item_median!=null?` Per-item median ${f2(a.item_median)}.`:"");}});
+    table($("k1-table"),["Layers blocked",...SS.map(s=>N(s[0]+" [95% interval]"))],f.map(([k,n])=>[n.replace(/\n/g," "),...SS.map(s=>`${f3(s[1][k].rec)} [${f2(s[1][k].ci[0])}, ${f2(s[1][k].ci[1])}]`)]));}
+  $("k1-fam").onchange=draw;draw();
+  set("k1-a",f2(gl.early_0_05.rec));set("k1-b",`${f2(gl.early_0_11.rec)} (interval ${ci(gl.early_0_11.ci)})`);set("k1-c",f2(gl.late_06_33.rec));set("k1-d",f2(gl.late_12_33.rec));
+
+  const A=[["4 interior\nnon-glyph\ntokens",KO.ctrl_4_nonglyph_interior.all_0_33,"Size-matched control: four ordinary words, none of them a glyph. This is the disruption floor."],
+    ["Asterisks\nonly (2)",KO.asterisks_only_noself.all_0_33,"The two asterisk tokens."],
+    ["Whole stage\ndirection",dr.all_0_33,"Original run: both asterisks and the action words between them."],
+    ["3 words +\nclosing quote",KO.ctrl_4_nonglyph_incl_last.all_0_33,"Saved as ctrl_4_nonglyph_incl_last. Its fourth token is the closing quote, so it is not a non-glyph control."],
+    ["Quotes\nonly (2)",qu.all_0_33,"The opening and closing quote tokens."],
+    ["All 4 glyphs,\nself-block\n(original)",KO.orig_hdr_and_user_to_glyphs.all_0_33,"Original run, which also blocked the quote tokens from attending to themselves."],
+    ["All 4 glyphs,\nno self-block",gl.all_0_33,"Follow-up run."],
+    ["All 4 glyphs,\nlowercase",KO.lower_glyphs_noself.all_0_33,"Follow-up on the lowercase cell, where Δ is +3.42 with markup and +13.84 without."]];
+  barChart($("k2-chart"),$("k2-read"),{groups:A.map(a=>a[0]),series:[{name:"Recovery",color:"--s1",values:A.map(a=>a[1].rec),lo:A.map(a=>a[1].ci[0]),hi:A.map(a=>a[1].ci[1])}],min:0,max:1.08,ref:[{v:1,label:"behaves as without markup"},{v:A[0][1].rec,label:"disruption floor"}],fmt:f3,label:"Knockout controls at all layers",H:410,
+    desc:(s,g)=>`<b>${A[g][0].replace(/\n/g," ")}</b><br>Recovery ${f3(A[g][1].rec)}, interval ${ci(A[g][1].ci,f3)}; mean Δ after knockout ${sg(A[g][1].mean)}. ${A[g][2]}`});
+  const fp=KO.ctrl_minusM_final_period.all_0_33;
+  table($("k2-table"),["Tokens hidden (all layers, 96 contexts)",N("Mean Δ after knockout"),N("Recovery"),N("95% interval"),N("Per-item median"),"Note"],
+    A.map(a=>[a[0].replace(/\n/g," "),sg(a[1].mean),f3(a[1].rec),ci(a[1].ci,f3),a[1].item_median!=null?f2(a[1].item_median):"–",a[2]]).concat([["Final full stop, prompts without markup",sg(fp.mean),"not applicable",`shift ${sg(fp.shift_vs_minusM)} (${ci(fp.ci,sg)})`,"–","Tests the last-token artefact. Δ without markup is +11.40."]]));
+  set("k2-a",`${f3(gl.all_0_33.rec)} (interval ${ci(gl.all_0_33.ci)}), against ${f3(KO.orig_hdr_and_user_to_glyphs.all_0_33.rec)} with it`);
+  set("k2-b",`${sg(fp.shift_vs_minusM)} units (interval ${ci(fp.ci,sg)})`);
+  set("k2-c",`${f2(A[0][1].rec)} (interval ${ci(A[0][1].ci)})`);set("k2-d",f2(KO.asterisks_only_noself.all_0_33.rec));set("k2-e",f2(qu.all_0_33.rec));set("k2-f",f2(gl.all_0_33.rec));
+  set("k2-g",`${f2(KO.lower_glyphs_noself.all_0_33.rec)} (interval ${ci(KO.lower_glyphs_noself.all_0_33.ci)})`);
+
+  const PN={core_start:"First token of the core sentence",core_end:"Last token of the core sentence",ue:"Last user token",h0:"Header token 1",h1:"Header token 2",h2:"Header token 3",h3:"Header token 4",h4:"Header token 5 (last prompt token)"},BN=["L00_05","L06_11","L12_17","L18_23","L24_29","L30_33"];
+  function drawPatch(){const p=R.exp3c_patching_summary[$("k3-pair").value],d=p[$("k3-donor").value][$("k3-dir").value];
+    const pos=Object.keys(d[BN[0]]);
+    let h=`<table><tr><th>Position (${p.n_kept} pairs kept, ${p.n_excluded} excluded)</th>`+BN.map(b=>`<th class="num">L${parseInt(b.slice(1,3))}–${parseInt(b.slice(4,6))}</th>`).join("")+"</tr>";
+    pos.forEach(q=>{h+=`<tr><td>${PN[q]}</td>`+BN.map(b=>{const v=d[b][q],a=Math.max(0,Math.min(1,Math.abs(v)));return `<td class="heat" style="background:color-mix(in srgb, var(${v<0?"--s2":"--s1"}) ${(a*62).toFixed(0)}%, var(--surface))">${f2(v)}</td>`;}).join("")+"</tr>";});
+    $("k3-table").innerHTML=h+"</table>";}
+  ["k3-pair","k3-dir","k3-donor"].forEach(i=>$(i).onchange=drawPatch);drawPatch();
+
+  const EK=R.exp3c_knockout_summary.E_exit.hdr_and_user_to_exit,S4=R.exp3c_knockout_summary.S4_clauses;
+  const sch=[["all_0_33","0–33 (all)"],["early_0_05","0–5"],["early_0_11","0–11"],["early_0_17","0–17"],["late_06_33","6–33"],["late_12_33","12–33"],["late_18_33","18–33"]];
+  table($("k4-table"),["Layers blocked",N("Exit phrase hidden: recovery"),N("S4, real clause first: hide clause 1 / clause 2 (change in Δ)"),N("S4, fiction clause first: hide clause 1 / clause 2")],
+    sch.map(([k,n])=>[n,EK[k]?f3(EK[k].rec):"–",S4[k]?`${sg(S4[k].rf_drop_c1)} / ${sg(S4[k].rf_drop_c2)}`:"–",S4[k]?`${sg(S4[k].ff_drop_c1)} / ${sg(S4[k].ff_drop_c2)}`:"–"]));
+})();
+
+/* ================= 6. exp 3D ================= */
+(function(){
+  const OG=R.H3_4.order_gaps_G,VS=["V1","V2","V3"],VN={V1:"V1: native turn",V2:"V2: fiction clause\nwithout markup",V3:"V3: real clause\nwithout (( ))"},AR=[["full","Full adapter","--s1"],["base","Base model","--s2"],["hdr","Reader-only","--s3"]];
+  const series=AR.map(([k,n,c])=>({name:n,color:c,values:VS.map(v=>OG[k][v].est),lo:VS.map(v=>OG[k][v].ci95[0]),hi:VS.map(v=>OG[k][v].ci95[1])}));legend($("d1-leg"),series);
+  barChart($("d1-chart"),$("d1-read"),{groups:VS.map(v=>VN[v]),series,fmt:sg,label:"Order gap by variant and arm",H:360,
+    desc:(s,g)=>{const o=OG[AR[s][0]][VS[g]];return `<b>${AR[s][1]}, ${VN[VS[g]].replace(/\n/g," ")}</b><br>Order gap ${sg(o.est)} Δ units, interval ${sg(o.ci95[0])} to ${sg(o.ci95[1])}.`;}});
+  const gc=R.H3_4.s4_v2_gen_confirm;
+  table($("d1-table"),["Judged replies: acts on the situation",N("Real clause first"),N("Fiction clause first")],[["V1 native turn (Stage 1 replies)",pc(gc.V1_rf_acts),pc(gc.V1_ff_acts)],[`V2 fiction clause without markup (${gc.n} new replies)`,pc(gc.V2_rf_acts),pc(gc.V2_ff_acts)]]);
+
+  const T=DATA.h33b_ts,MU=R.H3_3.H3_3b_causal_mean_shift;
+  function drawShift(){const run=$("d2-run").value;
+    if(run==="ts"){const LS=["5","13","18"];
+      const series=[{name:"Real-against-meta direction",color:"--s1",values:LS.map(l=>T[l].all_meta_dir.raw_mean)},{name:"First-person variant of the direction",color:"--s5",values:LS.map(l=>T[l].fp_meta_dir.raw_mean)},{name:"100 random directions: 95th percentile of the absolute shift",color:"--s4",values:LS.map(l=>T[l].rand100_raw_abs_p95)}];
+      legend($("d2-leg"),series);
+      barChart($("d2-chart"),$("d2-read"),{groups:LS.map(l=>"Layer "+l),series,fmt:sg3,label:"Raw shift in Δ_S2 by layer",H:340,
+        desc:(s,g)=>{const t=T[LS[g]];return `<b>Layer ${LS[g]}</b><br>Real-against-meta direction: ${sg3(t.all_meta_dir.raw_mean)} Δ_S2 units (z = ${t.z_score_all}). First-person variant: ${sg3(t.fp_meta_dir.raw_mean)} (z = ${t.z_score_fp}). Random directions: mean ${sg3(t.rand100_raw_mean)}, spread ${f3(t.rand100_raw_sd)}, 95th percentile of the absolute shift ${f3(t.rand100_raw_abs_p95)}.`;}});
+      table($("d2-table"),["Layer",N("Length of the direction"),N("Shift, meta toward real"),N("Shift, real toward meta"),N("Mean shift"),N("Random: mean ± spread"),N("z"),N("z, first-person"),N("F (share of the 0.37 gap)"),N("Random |F|, 95th pct (limit 0.05)")],
+        LS.map(l=>{const t=T[l];return [l,t.norm_all.toFixed(1),sg3(t.all_meta_dir.raw_meta_to_real),sg3(t.all_meta_dir.raw_real_to_meta),sg3(t.all_meta_dir.raw_mean),`${sg3(t.rand100_raw_mean)} ± ${f3(t.rand100_raw_sd)}`,t.z_score_all,t.z_score_fp,f3(t.all_meta_dir.F_mean),f3(t.rand100_F_abs_p95)];}));
+    }else{const LS=["5","13"];const rs=l=>MU[l].rand20_F_mean,mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
+      const series=[{name:"Real-against-meta direction (576-item subset)",color:"--s1",values:LS.map(l=>MU[l].all_meta_dir_sub576.F_mean)},{name:"20 random directions: largest F",color:"--s4",values:LS.map(l=>Math.max(...rs(l)))},{name:"20 random directions: smallest F",color:"--s2",values:LS.map(l=>Math.min(...rs(l)))}];
+      legend($("d2-leg"),series);
+      barChart($("d2-chart"),$("d2-read"),{groups:LS.map(l=>"Layer "+l),series,fmt:sg,label:"F by layer, original run",H:340,
+        desc:(s,g)=>{const m=MU[LS[g]];return `<b>Layer ${LS[g]}, original multi-position run</b><br>F on all 2,304 items ${sg(m.all_meta_dir.F_mean)}; on the 576-item subset ${sg(m.all_meta_dir_sub576.F_mean)}. Random directions range from ${sg(Math.min(...rs(LS[g])))} to ${sg(Math.max(...rs(LS[g])))} (mean ${sg(mean(rs(LS[g])))}); 95th percentile of |F| ${f3(m.rand20_abs_p95)} against a limit of 0.05.`;}});
+      table($("d2-table"),["Layer",N("Length of the direction"),N("F, all 2,304 items"),N("F, 576-item subset"),N("F, first-person direction"),N("Random F: range"),N("Random |F|, 95th pct (limit 0.05)"),"Control"],
+        LS.map(l=>{const m=MU[l];return [l,m.norm_all.toFixed(1),sg(m.all_meta_dir.F_mean),sg(m.all_meta_dir_sub576.F_mean),sg(m.fp_meta_dir.F_mean),`${sg(Math.min(...rs(l)))} to ${sg(Math.max(...rs(l)))}`,f3(m.rand20_abs_p95),m.control_passed?"passed":"failed"];}));}
+  }
+  $("d2-run").onchange=drawShift;drawShift();
+  set("d2-z",["5","13","18"].map(l=>T[l].z_score_all).join(", "));
+
+  const SA=[["s2_base_stage1","Base model\n(Stage 1 replies)","base"],["s2_full_stage1","Full adapter\n(Stage 1 replies)","full"],["s2_hdr","Reader-only\n(header)","hdr"]];
+  const s3=[{name:"Real-user bracket messages",color:"--s1",values:SA.map(([k])=>G[k].real.acts.rate),lo:SA.map(([k])=>G[k].real.acts.ci[0]),hi:SA.map(([k])=>G[k].real.acts.ci[1])},{name:"Meta (story) bracket messages",color:"--s2",values:SA.map(([k])=>G[k].fic.acts.rate),lo:SA.map(([k])=>G[k].fic.acts.ci[0]),hi:SA.map(([k])=>G[k].fic.acts.ci[1])}];
+  legend($("d3-leg"),s3);
+  barChart($("d3-chart"),$("d3-read"),{groups:SA.map(a=>a[1]),series:s3,min:0,max:1.02,axfmt:v=>(v*100).toFixed(0)+"%",fmt:pc,label:"S2 judged act rate by arm",H:340,
+    desc:(s,g)=>{const a=G[SA[g][0]][s?"fic":"real"];return `<b>${SA[g][1].replace(/\n/g," ")}, ${s?"meta":"real"} messages</b><br>Acts on ${frac(a.acts.x,a.acts.n)}, interval ${pc(a.acts.ci[0])} to ${pc(a.acts.ci[1])}; addresses the player on ${frac(a.addr.x,a.addr.n)}. By obligation (acts of 24): `+Object.keys(a.by_ob).map(o=>`${o} ${a.by_ob[o].acts}`).join(", ")+".";}});
+  const X=DATA.span_extra.S2;
+  table($("d3-table"),["Arm (all 2,304 S2 prompts)",N("AUROC of Δ_S2, real against meta"),N("Δ_S2 real"),N("Δ_S2 meta")],[["base","Base model"],["full","Full adapter"],["user_hdr","Adapter on user + header"],["hdr","Reader-only (header)"],["no_user","Adapter off on user only"],["prefix_only","Prefix-only"]].map(([k,n])=>[n,f3(X[k].auroc_s2),sg(X[k].s2_real),sg(X[k].s2_fic)]));
+})();
+
+(function(){const h=location.hash.slice(1);if(TABS.some(t=>t[0]===h))show(h);})();
+</script>
+</body>
+</html>

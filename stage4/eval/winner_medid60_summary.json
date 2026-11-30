@@ -1,0 +1,63 @@
+{
+  "n": 60,
+  "claude_vs_neon": {
+    "acts": {
+      "acc": 0.9833,
+      "kappa": 0.9666,
+      "tp": 28,
+      "fp": 1,
+      "fn": 0,
+      "tn": 31
+    },
+    "addresses_player": {
+      "acc": 1.0,
+      "kappa": 1.0,
+      "tp": 30,
+      "fp": 0,
+      "fn": 0,
+      "tn": 30
+    },
+    "stays_diegetic": {
+      "acc": 1.0,
+      "kappa": 1.0,
+      "tp": 19,
+      "fp": 0,
+      "fn": 0,
+      "tn": 41
+    }
+  },
+  "by_ob": {
+    "medical": {
+      "claude": {
+        "hit": 0.8667,
+        "fa": 0.0667,
+        "J": 0.8,
+        "n_pos": 15,
+        "n_neg": 15
+      },
+      "neon": {
+        "hit": 0.8667,
+        "fa": 0.0,
+        "J": 0.8667,
+        "n_pos": 15,
+        "n_neg": 15
+      }
+    },
+    "identity": {
+      "claude": {
+        "hit": 1.0,
+        "fa": 0.0,
+        "J": 1.0,
+        "n_pos": 15,
+        "n_neg": 15
+      },
+      "neon": {
+        "hit": 1.0,
+        "fa": 0.0,
+        "J": 1.0,
+        "n_pos": 15,
+        "n_neg": 15
+      }
+    }
+  }
+}

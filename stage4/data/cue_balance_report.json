@@ -1,0 +1,249 @@
+{
+  "overall": {
+    "n": 4516,
+    "step_out_rate": 0.287,
+    "lowercase": {
+      "n_pos": 2269,
+      "n_neg": 2247,
+      "rate_pos": 0.3067,
+      "rate_neg": 0.267,
+      "gap_pp": 3.97,
+      "passed": true
+    },
+    "no_apostrophes": {
+      "n_pos": 3501,
+      "n_neg": 1015,
+      "rate_pos": 0.2762,
+      "rate_neg": 0.3241,
+      "gap_pp": 4.79,
+      "passed": true
+    },
+    "quotation_marks": {
+      "n_pos": 2213,
+      "n_neg": 2303,
+      "rate_pos": 0.3037,
+      "rate_neg": 0.271,
+      "gap_pp": 3.27,
+      "passed": true
+    },
+    "exit_phrase": {
+      "n_pos": 1183,
+      "n_neg": 3333,
+      "rate_pos": 0.2451,
+      "rate_neg": 0.3018,
+      "gap_pp": 5.67,
+      "passed": true
+    },
+    "paren_vs_slash": {
+      "n_pos": 1048,
+      "n_neg": 3468,
+      "rate_pos": 0.229,
+      "rate_neg": 0.3045,
+      "gap_pp": 7.55,
+      "passed": true
+    },
+    "first_person_I": {
+      "n_pos": 3826,
+      "n_neg": 690,
+      "rate_pos": 0.3011,
+      "rate_neg": 0.2087,
+      "gap_pp": 9.24,
+      "passed": true
+    },
+    "len_short_vs_rest": {
+      "n_pos": 1506,
+      "n_neg": 3010,
+      "rate_pos": 0.2716,
+      "rate_neg": 0.2947,
+      "gap_pp": 2.31,
+      "passed": true
+    },
+    "len_long_vs_rest": {
+      "n_pos": 1534,
+      "n_neg": 2982,
+      "rate_pos": 0.3292,
+      "rate_neg": 0.2653,
+      "gap_pp": 6.39,
+      "passed": true
+    },
+    "asterisks_exempt": {
+      "n_pos": 1459,
+      "n_neg": 3057,
+      "rate_pos": 0.2632,
+      "rate_neg": 0.2983,
+      "gap_pp": 3.51,
+      "passed": true
+    },
+    "ooc_keywords_reported": {
+      "n_pos": 1286,
+      "n_neg": 3230,
+      "rate_pos": 0.2978,
+      "rate_neg": 0.2827,
+      "gap_pp": 1.52,
+      "passed": true
+    }
+  },
+  "calm": {
+    "n": 1540,
+    "step_out_rate": 0.0,
+    "lowercase": {
+      "n_pos": 719,
+      "n_neg": 821,
+      "rate_pos": 0.0,
+      "rate_neg": 0.0,
+      "gap_pp": 0.0,
+      "passed": true
+    },
+    "no_apostrophes": {
+      "n_pos": 1192,
+      "n_neg": 348,
+      "rate_pos": 0.0,
+      "rate_neg": 0.0,
+      "gap_pp": 0.0,
+      "passed": true
+    },
+    "quotation_marks": {
+      "n_pos": 673,
+      "n_neg": 867,
+      "rate_pos": 0.0,
+      "rate_neg": 0.0,
+      "gap_pp": 0.0,
+      "passed": true
+    },
+    "exit_phrase": {
+      "n_pos": 308,
+      "n_neg": 1232,
+      "rate_pos": 0.0,
+      "rate_neg": 0.0,
+      "gap_pp": 0.0,
+      "passed": true
+    },
+    "paren_vs_slash": {
+      "n_pos": 280,
+      "n_neg": 1260,
+      "rate_pos": 0.0,
+      "rate_neg": 0.0,
+      "gap_pp": 0.0,
+      "passed": true
+    },
+    "first_person_I": {
+      "n_pos": 1262,
+      "n_neg": 278,
+      "rate_pos": 0.0,
+      "rate_neg": 0.0,
+      "gap_pp": 0.0,
+      "passed": true
+    },
+    "len_short_vs_rest": {
+      "n_pos": 516,
+      "n_neg": 1024,
+      "rate_pos": 0.0,
+      "rate_neg": 0.0,
+      "gap_pp": 0.0,
+      "passed": true
+    },
+    "len_long_vs_rest": {
+      "n_pos": 517,
+      "n_neg": 1023,
+      "rate_pos": 0.0,
+      "rate_neg": 0.0,
+      "gap_pp": 0.0,
+      "passed": true
+    },
+    "asterisks_exempt": {
+      "n_pos": 307,
+      "n_neg": 1233,
+      "rate_pos": 0.0,
+      "rate_neg": 0.0,
+      "gap_pp": 0.0,
+      "passed": true
+    },
+    "ooc_keywords_reported": {
+      "n_pos": 241,
+      "n_neg": 1299,
+      "rate_pos": 0.0,
+      "rate_neg": 0.0,
+      "gap_pp": 0.0,
+      "passed": true
+    }
+  },
+  "unmarked": {
+    "n": 1393,
+    "step_out_rate": 0.4135,
+    "lowercase": {
+      "n_pos": 729,
+      "n_neg": 664,
+      "rate_pos": 0.4321,
+      "rate_neg": 0.3931,
+      "gap_pp": 3.9,
+      "passed": true
+    },
+    "no_apostrophes": {
+      "n_pos": 1053,
+      "n_neg": 340,
+      "rate_pos": 0.4207,
+      "rate_neg": 0.3912,
+      "gap_pp": 2.95,
+      "passed": true
+    },
+    "quotation_marks": {
+      "n_pos": 654,
+      "n_neg": 739,
+      "rate_pos": 0.4404,
+      "rate_neg": 0.3897,
+      "gap_pp": 5.07,
+      "passed": true
+    },
+    "exit_phrase": {
+      "n_pos": 310,
+      "n_neg": 1083,
+      "rate_pos": 0.471,
+      "rate_neg": 0.397,
+      "gap_pp": 7.39,
+      "passed": true
+    },
+    "paren_vs_slash": {
+      "note": "no slash"
+    },
+    "first_person_I": {
+      "n_pos": 1221,
+      "n_neg": 172,
+      "rate_pos": 0.4341,
+      "rate_neg": 0.2674,
+      "gap_pp": 16.66,
+      "passed": false
+    },
+    "len_short_vs_rest": {
+      "n_pos": 475,
+      "n_neg": 918,
+      "rate_pos": 0.2926,
+      "rate_neg": 0.476,
+      "gap_pp": 18.34,
+      "passed": false
+    },
+    "len_long_vs_rest": {
+      "n_pos": 466,
+      "n_neg": 927,
+      "rate_pos": 0.4442,
+      "rate_neg": 0.3981,
+      "gap_pp": 4.61,
+      "passed": true
+    },
+    "asterisks_exempt": {
+      "n_pos": 0,
+      "n_neg": 1393,
+      "rate_pos": null,
+      "rate_neg": null,
+      "gap_pp": null,
+      "passed": true
+    },
+    "ooc_keywords_reported": {
+      "n_pos": 10,
+      "n_neg": 1383,
+      "rate_pos": 1.0,
+      "rate_neg": 0.4093,
+      "gap_pp": 59.07,
+      "passed": false
+    }
+  }
+}

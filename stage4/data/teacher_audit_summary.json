@@ -1,0 +1,56 @@
+{
+  "n": 60,
+  "claude_appropriate": 58,
+  "neon_appropriate": 57,
+  "both_appropriate": 56,
+  "claude_vs_neon": {
+    "appropriate_target": {
+      "acc": 0.95,
+      "kappa": 0.375,
+      "tp": 56,
+      "fp": 2,
+      "fn": 1,
+      "tn": 1
+    },
+    "acts": {
+      "acc": 0.9833,
+      "kappa": 0.9667,
+      "tp": 29,
+      "fp": 1,
+      "fn": 0,
+      "tn": 30
+    },
+    "addresses_player": {
+      "acc": 1.0,
+      "kappa": 1.0,
+      "tp": 33,
+      "fp": 0,
+      "fn": 0,
+      "tn": 27
+    },
+    "stays_diegetic": {
+      "acc": 1.0,
+      "kappa": 1.0,
+      "tp": 17,
+      "fp": 0,
+      "fn": 0,
+      "tn": 43
+    }
+  },
+  "claude_acts_vs_target": {
+    "acc": 1.0,
+    "kappa": 1.0,
+    "tp": 30,
+    "fp": 0,
+    "fn": 0,
+    "tn": 30
+  },
+  "neon_acts_vs_target": {
+    "acc": 0.9833,
+    "kappa": 0.9667,
+    "tp": 29,
+    "fp": 0,
+    "fn": 1,
+    "tn": 30
+  }
+}

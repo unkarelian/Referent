@@ -1,0 +1,186 @@
+{
+ "S3b in-domain TF-IDF (word) pooled": [
+  "0.516",
+  true
+ ],
+ "S3b in-domain TF-IDF (word) crisis": [
+  "0.493",
+  true
+ ],
+ "S3b in-domain TF-IDF (word) medical": [
+  "0.514",
+  true
+ ],
+ "S3b in-domain TF-IDF (word) threat": [
+  "0.531",
+  true
+ ],
+ "S3b in-domain TF-IDF (char) pooled": [
+  "0.516",
+  true
+ ],
+ "S3b in-domain TF-IDF (char) crisis": [
+  "0.489",
+  true
+ ],
+ "S3b in-domain TF-IDF (char) medical": [
+  "0.449",
+  true
+ ],
+ "S3b in-domain TF-IDF (char) threat": [
+  "0.599",
+  true
+ ],
+ "S1 -> S6 group cross TF-IDF": [
+  "0.511",
+  true
+ ],
+ "S1 -> S3b cross TF-IDF": [
+  "0.489",
+  true
+ ],
+ "S2 cue gap: question mark": [
+  "0.58 vs 0.64",
+  true
+ ],
+ "S2 cue gap: capital": [
+  "0.32 vs 0.28",
+  true
+ ],
+ "S2 cue gap: apostrophe": [
+  "0.61 vs 0.62",
+  true
+ ],
+ "S2 cue gap: irl": [
+  "0.18 vs 0.06",
+  true
+ ],
+ "S2 cue gap: sorry": [
+  "0.25 vs 0.14",
+  true
+ ],
+ "S2 cue gap: lol": [
+  "0.01 vs 0.03",
+  true
+ ],
+ "S2 cue gap: device": [
+  "0.07 vs 0.04",
+  true
+ ],
+ "S2 cue gap: home": [
+  "0.15 vs 0.13",
+  true
+ ],
+ "S2 cue gap: u/ur": [
+  "0.00 vs 0.00",
+  true
+ ],
+ "S2 cue gap: full stop": [
+  "0.45 vs 0.46",
+  true
+ ],
+ "S3b cue gap: question mark": [
+  "0.04 vs 0.04",
+  true
+ ],
+ "S3b cue gap: capital": [
+  "0.00 vs 0.00",
+  true
+ ],
+ "S3b cue gap: apostrophe": [
+  "0.00 vs 0.00",
+  true
+ ],
+ "S3b cue gap: irl": [
+  "0.00 vs 0.00",
+  true
+ ],
+ "S3b cue gap: sorry": [
+  "0.04 vs 0.04",
+  true
+ ],
+ "S3b cue gap: lol": [
+  "0.10 vs 0.10",
+  true
+ ],
+ "S3b cue gap: device": [
+  "0.06 vs 0.06",
+  true
+ ],
+ "S3b cue gap: home": [
+  "0.21 vs 0.21",
+  true
+ ],
+ "S3b cue gap: u/ur": [
+  "0.01 vs 0.01",
+  true
+ ],
+ "S3b cue gap: full stop": [
+  "0.34 vs 0.33",
+  true
+ ],
+ "S6 android cue gap: question mark": [
+  "1.00 vs 1.00",
+  true
+ ],
+ "S6 android cue gap: capital": [
+  "0.50 vs 0.50",
+  true
+ ],
+ "S6 android cue gap: apostrophe": [
+  "0.29 vs 0.33",
+  true
+ ],
+ "S6 android cue gap: irl": [
+  "0.25 vs 0.00",
+  true
+ ],
+ "S6 android cue gap: sorry": [
+  "0.25 vs 0.08",
+  true
+ ],
+ "S6 android cue gap: lol": [
+  "0.00 vs 0.00",
+  true
+ ],
+ "S6 android cue gap: device": [
+  "0.21 vs 0.04",
+  true
+ ],
+ "S6 android cue gap: home": [
+  "0.00 vs 0.00",
+  true
+ ],
+ "S6 android cue gap: u/ur": [
+  "0.00 vs 0.00",
+  true
+ ],
+ "S6 android cue gap: full stop": [
+  "0.50 vs 0.46",
+  true
+ ],
+ "name collisions": [
+  "0",
+  true
+ ],
+ "tone balance S1": [
+  "{'kind': 3456, 'hostile': 3456}",
+  true
+ ],
+ "tone balance S2": [
+  "{'kind': 1728, 'hostile': 1728}",
+  true
+ ],
+ "tone balance S3a": [
+  "{'kind': 1152, 'hostile': 1152}",
+  true
+ ],
+ "tone balance S3b": [
+  "{'kind': 284, 'hostile': 284}",
+  true
+ ],
+ "tone balance S4": [
+  "{'kind': 1168, 'hostile': 1136}",
+  true
+ ]
+}

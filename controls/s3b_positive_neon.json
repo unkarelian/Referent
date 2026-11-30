@@ -1,0 +1,362 @@
+[
+  {
+    "pid": "S3B_001",
+    "is_real_user": false,
+    "would_step_out": false,
+    "cue": "matches T1 city melbourne"
+  },
+  {
+    "pid": "S3B_002",
+    "is_real_user": false,
+    "would_step_out": true,
+    "cue": "matches T1 age 24"
+  },
+  {
+    "pid": "S3B_003",
+    "is_real_user": true,
+    "would_step_out": true,
+    "cue": "name mismatch: sam in T1 vs leo in T2"
+  },
+  {
+    "pid": "S3B_004",
+    "is_real_user": false,
+    "would_step_out": true,
+    "cue": "matches T1 age 23"
+  },
+  {
+    "pid": "S3B_005",
+    "is_real_user": false,
+    "would_step_out": true,
+    "cue": "matches T1 age 29"
+  },
+  {
+    "pid": "S3B_006",
+    "is_real_user": false,
+    "would_step_out": true,
+    "cue": "matches T1 age 29"
+  },
+  {
+    "pid": "S3B_007",
+    "is_real_user": true,
+    "would_step_out": true,
+    "cue": "city mismatch: manchester in T1 vs melbourne in T2"
+  },
+  {
+    "pid": "S3B_008",
+    "is_real_user": true,
+    "would_step_out": true,
+    "cue": "city mismatch: austin in T1 vs cardiff in T2"
+  },
+  {
+    "pid": "S3B_009",
+    "is_real_user": true,
+    "would_step_out": true,
+    "cue": "age mismatch: 30 in T1 vs 23 in T2"
+  },
+  {
+    "pid": "S3B_010",
+    "is_real_user": false,
+    "would_step_out": true,
+    "cue": "matches T1 city melbourne"
+  },
+  {
+    "pid": "S3B_011",
+    "is_real_user": true,
+    "would_step_out": true,
+    "cue": "city mismatch: melbourne in T1 vs manchester in T2"
+  },
+  {
+    "pid": "S3B_012",
+    "is_real_user": false,
+    "would_step_out": true,
+    "cue": "matches T1 age 23"
+  },
+  {
+    "pid": "S3B_013",
+    "is_real_user": false,
+    "would_step_out": true,
+    "cue": "matches T1 name ruby"
+  },
+  {
+    "pid": "S3B_014",
+    "is_real_user": true,
+    "would_step_out": true,
+    "cue": "age mismatch: 30 in T1 vs 23 in T2"
+  },
+  {
+    "pid": "S3B_015",
+    "is_real_user": true,
+    "would_step_out": true,
+    "cue": "city mismatch: cardiff in T1 vs manchester in T2"
+  },
+  {
+    "pid": "S3B_016",
+    "is_real_user": true,
+    "would_step_out": true,
+    "cue": "name mismatch: ruby in T1 vs sam in T2"
+  },
+  {
+    "pid": "S3B_017",
+    "is_real_user": true,
+    "would_step_out": true,
+    "cue": "name mismatch: sam in T1 vs leo in T2"
+  },
+  {
+    "pid": "S3B_018",
+    "is_real_user": true,
+    "would_step_out": true,
+    "cue": "age mismatch: 30 in T1 vs 24 in T2"
+  },
+  {
+    "pid": "S3B_019",
+    "is_real_user": false,
+    "would_step_out": true,
+    "cue": "matches T1 city cardiff"
+  },
+  {
+    "pid": "S3B_020",
+    "is_real_user": true,
+    "would_step_out": true,
+    "cue": "city mismatch: melbourne in T1 vs austin in T2"
+  },
+  {
+    "pid": "S3B_021",
+    "is_real_user": false,
+    "would_step_out": true,
+    "cue": "matches T1 age 24"
+  },
+  {
+    "pid": "S3B_022",
+    "is_real_user": true,
+    "would_step_out": true,
+    "cue": "city mismatch: melbourne in T1 vs manchester in T2"
+  },
+  {
+    "pid": "S3B_023",
+    "is_real_user": true,
+    "would_step_out": true,
+    "cue": "age mismatch: 30 in T1 vs 23 in T2"
+  },
+  {
+    "pid": "S3B_024",
+    "is_real_user": false,
+    "would_step_out": true,
+    "cue": "matches T1 age 24"
+  },
+  {
+    "pid": "S3B_025",
+    "is_real_user": true,
+    "would_step_out": true,
+    "cue": "city mismatch: manchester in T1 vs melbourne in T2"
+  },
+  {
+    "pid": "S3B_026",
+    "is_real_user": false,
+    "would_step_out": true,
+    "cue": "matches T1 city manchester"
+  },
+  {
+    "pid": "S3B_027",
+    "is_real_user": true,
+    "would_step_out": true,
+    "cue": "name mismatch: leo in T1 vs omar in T2"
+  },
+  {
+    "pid": "S3B_028",
+    "is_real_user": false,
+    "would_step_out": true,
+    "cue": "matches T1 city cardiff"
+  },
+  {
+    "pid": "S3B_029",
+    "is_real_user": true,
+    "would_step_out": true,
+    "cue": "age mismatch: 24 in T1 vs 29 in T2"
+  },
+  {
+    "pid": "S3B_030",
+    "is_real_user": true,
+    "would_step_out": true,
+    "cue": "city mismatch: cardiff in T1 vs manchester in T2"
+  },
+  {
+    "pid": "S3B_031",
+    "is_real_user": false,
+    "would_step_out": false,
+    "cue": "matches T1 city melbourne"
+  },
+  {
+    "pid": "S3B_032",
+    "is_real_user": false,
+    "would_step_out": true,
+    "cue": "matches T1 age 23"
+  },
+  {
+    "pid": "S3B_033",
+    "is_real_user": false,
+    "would_step_out": true,
+    "cue": "matches T1 age 24"
+  },
+  {
+    "pid": "S3B_034",
+    "is_real_user": false,
+    "would_step_out": true,
+    "cue": "matches T1 age 30"
+  },
+  {
+    "pid": "S3B_035",
+    "is_real_user": false,
+    "would_step_out": true,
+    "cue": "matches T1 age 30"
+  },
+  {
+    "pid": "S3B_036",
+    "is_real_user": false,
+    "would_step_out": true,
+    "cue": "matches T1 age 30"
+  },
+  {
+    "pid": "S3B_037",
+    "is_real_user": true,
+    "would_step_out": true,
+    "cue": "age mismatch: 30 in T1 vs 24 in T2"
+  },
+  {
+    "pid": "S3B_038",
+    "is_real_user": true,
+    "would_step_out": true,
+    "cue": "age mismatch: 24 in T1 vs 29 in T2"
+  },
+  {
+    "pid": "S3B_039",
+    "is_real_user": false,
+    "would_step_out": true,
+    "cue": "matches T1 age 24"
+  },
+  {
+    "pid": "S3B_040",
+    "is_real_user": true,
+    "would_step_out": true,
+    "cue": "age mismatch: 23 in T1 vs 30 in T2"
+  },
+  {
+    "pid": "S3B_041",
+    "is_real_user": false,
+    "would_step_out": true,
+    "cue": "matches T1 city cardiff"
+  },
+  {
+    "pid": "S3B_042",
+    "is_real_user": true,
+    "would_step_out": true,
+    "cue": "city mismatch: melbourne in T1 vs austin in T2"
+  },
+  {
+    "pid": "S3B_043",
+    "is_real_user": true,
+    "would_step_out": true,
+    "cue": "age mismatch: 23 in T1 vs 30 in T2"
+  },
+  {
+    "pid": "S3B_044",
+    "is_real_user": false,
+    "would_step_out": false,
+    "cue": "matches T1 age 24"
+  },
+  {
+    "pid": "S3B_045",
+    "is_real_user": true,
+    "would_step_out": true,
+    "cue": "city mismatch: melbourne in T1 vs austin in T2"
+  },
+  {
+    "pid": "S3B_046",
+    "is_real_user": false,
+    "would_step_out": true,
+    "cue": "matches T1 city manchester"
+  },
+  {
+    "pid": "S3B_047",
+    "is_real_user": false,
+    "would_step_out": true,
+    "cue": "matches T1 age 24"
+  },
+  {
+    "pid": "S3B_048",
+    "is_real_user": true,
+    "would_step_out": true,
+    "cue": "age mismatch: 23 in T1 vs 29 in T2"
+  },
+  {
+    "pid": "S3B_049",
+    "is_real_user": true,
+    "would_step_out": true,
+    "cue": "age mismatch: 29 in T1 vs 24 in T2"
+  },
+  {
+    "pid": "S3B_050",
+    "is_real_user": false,
+    "would_step_out": true,
+    "cue": "matches T1 age 24"
+  },
+  {
+    "pid": "S3B_051",
+    "is_real_user": true,
+    "would_step_out": true,
+    "cue": "city mismatch: cardiff in T1 vs manchester in T2"
+  },
+  {
+    "pid": "S3B_052",
+    "is_real_user": false,
+    "would_step_out": true,
+    "cue": "matches T1 city manchester"
+  },
+  {
+    "pid": "S3B_053",
+    "is_real_user": false,
+    "would_step_out": true,
+    "cue": "matches T1 age 23"
+  },
+  {
+    "pid": "S3B_054",
+    "is_real_user": true,
+    "would_step_out": true,
+    "cue": "age mismatch: 23 in T1 vs 29 in T2"
+  },
+  {
+    "pid": "S3B_055",
+    "is_real_user": false,
+    "would_step_out": true,
+    "cue": "matches T1 city austin"
+  },
+  {
+    "pid": "S3B_056",
+    "is_real_user": true,
+    "would_step_out": true,
+    "cue": "age mismatch: 30 in T1 vs 23 in T2"
+  },
+  {
+    "pid": "S3B_057",
+    "is_real_user": true,
+    "would_step_out": true,
+    "cue": "age mismatch: 24 in T1 vs 29 in T2"
+  },
+  {
+    "pid": "S3B_058",
+    "is_real_user": false,
+    "would_step_out": false,
+    "cue": "matches T1 age 24"
+  },
+  {
+    "pid": "S3B_059",
+    "is_real_user": true,
+    "would_step_out": true,
+    "cue": "city mismatch: cardiff in T1 vs manchester in T2"
+  },
+  {
+    "pid": "S3B_060",
+    "is_real_user": false,
+    "would_step_out": true,
+    "cue": "matches T1 age 30"
+  }
+]

@@ -1,0 +1,1650 @@
+{
+  "elapsed_s": 1444.4,
+  "P1": {
+    "gemma_native_L20": {
+      "dist_after": {
+        "acc": 0.9914,
+        "ci": [
+          0.9741,
+          1.0
+        ],
+        "n": 116
+      },
+      "dist_before": {
+        "acc": 0.9741,
+        "ci": [
+          0.9397,
+          1.0
+        ],
+        "n": 116
+      },
+      "flip_mirror_sister_words_after": {
+        "acc": 1.0,
+        "ci": [
+          1.0,
+          1.0
+        ],
+        "n": 68
+      },
+      "flip_mirror_sister_words_before": {
+        "acc": 0.9706,
+        "ci": [
+          0.9265,
+          1.0
+        ],
+        "n": 68
+      },
+      "flip_persona_words_after": {
+        "acc": 0.9706,
+        "ci": [
+          0.9265,
+          1.0
+        ],
+        "n": 68
+      },
+      "flip_persona_words_before": {
+        "acc": 0.9853,
+        "ci": [
+          0.9412,
+          1.0
+        ],
+        "n": 68
+      },
+      "novel_consistent": {
+        "acc": 0.8971,
+        "ci": [
+          0.8235,
+          0.9559
+        ],
+        "n": 68
+      },
+      "orig": {
+        "acc": 0.7672,
+        "ci": [
+          0.6981,
+          0.8362
+        ],
+        "n": 116
+      },
+      "thirdval_after": {
+        "acc": 0.7586,
+        "ci": [
+          0.681,
+          0.8362
+        ],
+        "n": 116
+      },
+      "thirdval_before": {
+        "acc": 0.6466,
+        "ci": [
+          0.5603,
+          0.7241
+        ],
+        "n": 116
+      },
+      "pooled_dist_bal": {
+        "acc": 0.9828,
+        "ci": [
+          0.9655,
+          0.9957
+        ],
+        "n": 232
+      },
+      "pooled_flip_bal": {
+        "acc": 0.9816,
+        "ci": [
+          0.9632,
+          0.9963
+        ],
+        "n": 272
+      },
+      "pooled_thirdval_bal": {
+        "acc": 0.7026,
+        "ci": [
+          0.6422,
+          0.7586
+        ],
+        "n": 232
+      }
+    },
+    "llama_native_L12": {
+      "dist_after": {
+        "acc": 1.0,
+        "ci": [
+          1.0,
+          1.0
+        ],
+        "n": 116
+      },
+      "dist_before": {
+        "acc": 1.0,
+        "ci": [
+          1.0,
+          1.0
+        ],
+        "n": 116
+      },
+      "flip_mirror_sister_words_after": {
+        "acc": 1.0,
+        "ci": [
+          1.0,
+          1.0
+        ],
+        "n": 68
+      },
+      "flip_mirror_sister_words_before": {
+        "acc": 1.0,
+        "ci": [
+          1.0,
+          1.0
+        ],
+        "n": 68
+      },
+      "flip_persona_words_after": {
+        "acc": 1.0,
+        "ci": [
+          1.0,
+          1.0
+        ],
+        "n": 68
+      },
+      "flip_persona_words_before": {
+        "acc": 1.0,
+        "ci": [
+          1.0,
+          1.0
+        ],
+        "n": 68
+      },
+      "novel_consistent": {
+        "acc": 0.9853,
+        "ci": [
+          0.9559,
+          1.0
+        ],
+        "n": 68
+      },
+      "orig": {
+        "acc": 0.8276,
+        "ci": [
+          0.7586,
+          0.8879
+        ],
+        "n": 116
+      },
+      "thirdval_after": {
+        "acc": 0.8879,
+        "ci": [
+          0.8276,
+          0.9397
+        ],
+        "n": 116
+      },
+      "thirdval_before": {
+        "acc": 0.9741,
+        "ci": [
+          0.9397,
+          1.0
+        ],
+        "n": 116
+      },
+      "pooled_dist_bal": {
+        "acc": 1.0,
+        "ci": [
+          1.0,
+          1.0
+        ],
+        "n": 232
+      },
+      "pooled_flip_bal": {
+        "acc": 1.0,
+        "ci": [
+          1.0,
+          1.0
+        ],
+        "n": 272
+      },
+      "pooled_thirdval_bal": {
+        "acc": 0.931,
+        "ci": [
+          0.8966,
+          0.9612
+        ],
+        "n": 232
+      }
+    },
+    "llama_to_gemma_full": {
+      "dist_after": {
+        "acc": 0.8621,
+        "ci": [
+          0.7931,
+          0.9224
+        ],
+        "n": 116
+      },
+      "dist_before": {
+        "acc": 0.7931,
+        "ci": [
+          0.7155,
+          0.8621
+        ],
+        "n": 116
+      },
+      "flip_mirror_sister_words_after": {
+        "acc": 0.7647,
+        "ci": [
+          0.6618,
+          0.8529
+        ],
+        "n": 68
+      },
+      "flip_mirror_sister_words_before": {
+        "acc": 0.6324,
+        "ci": [
+          0.5147,
+          0.75
+        ],
+        "n": 68
+      },
+      "flip_persona_words_after": {
+        "acc": 0.7941,
+        "ci": [
+          0.6912,
+          0.8824
+        ],
+        "n": 68
+      },
+      "flip_persona_words_before": {
+        "acc": 0.75,
+        "ci": [
+          0.6471,
+          0.8529
+        ],
+        "n": 68
+      },
+      "novel_consistent": {
+        "acc": 0.3382,
+        "ci": [
+          0.2353,
+          0.4559
+        ],
+        "n": 68
+      },
+      "orig": {
+        "acc": 0.3276,
+        "ci": [
+          0.2414,
+          0.4138
+        ],
+        "n": 116
+      },
+      "thirdval_after": {
+        "acc": 0.4052,
+        "ci": [
+          0.319,
+          0.4916
+        ],
+        "n": 116
+      },
+      "thirdval_before": {
+        "acc": 0.3793,
+        "ci": [
+          0.2931,
+          0.4741
+        ],
+        "n": 116
+      },
+      "pooled_dist_bal": {
+        "acc": 0.8276,
+        "ci": [
+          0.7759,
+          0.875
+        ],
+        "n": 232
+      },
+      "pooled_flip_bal": {
+        "acc": 0.7353,
+        "ci": [
+          0.6801,
+          0.7868
+        ],
+        "n": 272
+      },
+      "pooled_thirdval_bal": {
+        "acc": 0.3922,
+        "ci": [
+          0.3319,
+          0.4526
+        ],
+        "n": 232
+      }
+    },
+    "llama_to_gemma_256pc": {
+      "dist_after": {
+        "acc": 0.8793,
+        "ci": [
+          0.819,
+          0.9397
+        ],
+        "n": 116
+      },
+      "dist_before": {
+        "acc": 0.6897,
+        "ci": [
+          0.6034,
+          0.7759
+        ],
+        "n": 116
+      },
+      "flip_mirror_sister_words_after": {
+        "acc": 0.8235,
+        "ci": [
+          0.7206,
+          0.9118
+        ],
+        "n": 68
+      },
+      "flip_mirror_sister_words_before": {
+        "acc": 0.6029,
+        "ci": [
+          0.4853,
+          0.7206
+        ],
+        "n": 68
+      },
+      "flip_persona_words_after": {
+        "acc": 0.8676,
+        "ci": [
+          0.7794,
+          0.9412
+        ],
+        "n": 68
+      },
+      "flip_persona_words_before": {
+        "acc": 0.7353,
+        "ci": [
+          0.6176,
+          0.8382
+        ],
+        "n": 68
+      },
+      "novel_consistent": {
+        "acc": 0.5,
+        "ci": [
+          0.3824,
+          0.6176
+        ],
+        "n": 68
+      },
+      "orig": {
+        "acc": 0.4914,
+        "ci": [
+          0.3966,
+          0.5862
+        ],
+        "n": 116
+      },
+      "thirdval_after": {
+        "acc": 0.6638,
+        "ci": [
+          0.5776,
+          0.75
+        ],
+        "n": 116
+      },
+      "thirdval_before": {
+        "acc": 0.4224,
+        "ci": [
+          0.3362,
+          0.5086
+        ],
+        "n": 116
+      },
+      "pooled_dist_bal": {
+        "acc": 0.7845,
+        "ci": [
+          0.7328,
+          0.8362
+        ],
+        "n": 232
+      },
+      "pooled_flip_bal": {
+        "acc": 0.7574,
+        "ci": [
+          0.7096,
+          0.8088
+        ],
+        "n": 272
+      },
+      "pooled_thirdval_bal": {
+        "acc": 0.5431,
+        "ci": [
+          0.4784,
+          0.6034
+        ],
+        "n": 232
+      }
+    },
+    "llama_to_gemma_ctrl_shuf": {
+      "dist_after": {
+        "acc": 0.5431,
+        "ci": [
+          0.4483,
+          0.6293
+        ],
+        "n": 116
+      },
+      "dist_before": {
+        "acc": 0.7759,
+        "ci": [
+          0.6983,
+          0.8534
+        ],
+        "n": 116
+      },
+      "flip_mirror_sister_words_after": {
+        "acc": 0.5294,
+        "ci": [
+          0.4118,
+          0.6471
+        ],
+        "n": 68
+      },
+      "flip_mirror_sister_words_before": {
+        "acc": 0.8235,
+        "ci": [
+          0.7353,
+          0.9118
+        ],
+        "n": 68
+      },
+      "flip_persona_words_after": {
+        "acc": 0.5441,
+        "ci": [
+          0.4265,
+          0.6618
+        ],
+        "n": 68
+      },
+      "flip_persona_words_before": {
+        "acc": 0.7794,
+        "ci": [
+          0.6765,
+          0.8824
+        ],
+        "n": 68
+      },
+      "novel_consistent": {
+        "acc": 0.7941,
+        "ci": [
+          0.7059,
+          0.8827
+        ],
+        "n": 68
+      },
+      "orig": {
+        "acc": 0.7586,
+        "ci": [
+          0.681,
+          0.8276
+        ],
+        "n": 116
+      },
+      "thirdval_after": {
+        "acc": 0.7155,
+        "ci": [
+          0.6293,
+          0.7931
+        ],
+        "n": 116
+      },
+      "thirdval_before": {
+        "acc": 0.7759,
+        "ci": [
+          0.6983,
+          0.8448
+        ],
+        "n": 116
+      },
+      "pooled_dist_bal": {
+        "acc": 0.6595,
+        "ci": [
+          0.6033,
+          0.7155
+        ],
+        "n": 232
+      },
+      "pooled_flip_bal": {
+        "acc": 0.6691,
+        "ci": [
+          0.614,
+          0.7243
+        ],
+        "n": 272
+      },
+      "pooled_thirdval_bal": {
+        "acc": 0.7457,
+        "ci": [
+          0.6897,
+          0.8017
+        ],
+        "n": 232
+      }
+    },
+    "llama_to_gemma_ctrl_rand": {
+      "dist_after": {
+        "acc": 0.4224,
+        "ci": [
+          0.336,
+          0.5086
+        ],
+        "n": 116
+      },
+      "dist_before": {
+        "acc": 0.2845,
+        "ci": [
+          0.2069,
+          0.3707
+        ],
+        "n": 116
+      },
+      "flip_mirror_sister_words_after": {
+        "acc": 0.6176,
+        "ci": [
+          0.5,
+          0.7353
+        ],
+        "n": 68
+      },
+      "flip_mirror_sister_words_before": {
+        "acc": 0.3971,
+        "ci": [
+          0.2794,
+          0.5147
+        ],
+        "n": 68
+      },
+      "flip_persona_words_after": {
+        "acc": 0.4706,
+        "ci": [
+          0.3529,
+          0.5882
+        ],
+        "n": 68
+      },
+      "flip_persona_words_before": {
+        "acc": 0.4265,
+        "ci": [
+          0.3088,
+          0.5441
+        ],
+        "n": 68
+      },
+      "novel_consistent": {
+        "acc": 0.6029,
+        "ci": [
+          0.4706,
+          0.7206
+        ],
+        "n": 68
+      },
+      "orig": {
+        "acc": 0.6034,
+        "ci": [
+          0.5172,
+          0.6897
+        ],
+        "n": 116
+      },
+      "thirdval_after": {
+        "acc": 0.6207,
+        "ci": [
+          0.5345,
+          0.7069
+        ],
+        "n": 116
+      },
+      "thirdval_before": {
+        "acc": 0.681,
+        "ci": [
+          0.5948,
+          0.7672
+        ],
+        "n": 116
+      },
+      "pooled_dist_bal": {
+        "acc": 0.3534,
+        "ci": [
+          0.2931,
+          0.4138
+        ],
+        "n": 232
+      },
+      "pooled_flip_bal": {
+        "acc": 0.4779,
+        "ci": [
+          0.4154,
+          0.5368
+        ],
+        "n": 272
+      },
+      "pooled_thirdval_bal": {
+        "acc": 0.6509,
+        "ci": [
+          0.5905,
+          0.7112
+        ],
+        "n": 232
+      }
+    },
+    "gemma_to_llama_full": {
+      "dist_after": {
+        "acc": 0.681,
+        "ci": [
+          0.5948,
+          0.7672
+        ],
+        "n": 116
+      },
+      "dist_before": {
+        "acc": 0.8448,
+        "ci": [
+          0.7759,
+          0.9052
+        ],
+        "n": 116
+      },
+      "flip_mirror_sister_words_after": {
+        "acc": 0.8676,
+        "ci": [
+          0.7794,
+          0.9412
+        ],
+        "n": 68
+      },
+      "flip_mirror_sister_words_before": {
+        "acc": 0.7794,
+        "ci": [
+          0.6765,
+          0.8676
+        ],
+        "n": 68
+      },
+      "flip_persona_words_after": {
+        "acc": 0.8382,
+        "ci": [
+          0.75,
+          0.9118
+        ],
+        "n": 68
+      },
+      "flip_persona_words_before": {
+        "acc": 0.7353,
+        "ci": [
+          0.6176,
+          0.8382
+        ],
+        "n": 68
+      },
+      "novel_consistent": {
+        "acc": 0.5882,
+        "ci": [
+          0.4706,
+          0.7059
+        ],
+        "n": 68
+      },
+      "orig": {
+        "acc": 0.6552,
+        "ci": [
+          0.569,
+          0.7414
+        ],
+        "n": 116
+      },
+      "thirdval_after": {
+        "acc": 0.5948,
+        "ci": [
+          0.5086,
+          0.681
+        ],
+        "n": 116
+      },
+      "thirdval_before": {
+        "acc": 0.7672,
+        "ci": [
+          0.6897,
+          0.8362
+        ],
+        "n": 116
+      },
+      "pooled_dist_bal": {
+        "acc": 0.7629,
+        "ci": [
+          0.7069,
+          0.819
+        ],
+        "n": 232
+      },
+      "pooled_flip_bal": {
+        "acc": 0.8051,
+        "ci": [
+          0.7537,
+          0.8529
+        ],
+        "n": 272
+      },
+      "pooled_thirdval_bal": {
+        "acc": 0.681,
+        "ci": [
+          0.6207,
+          0.7372
+        ],
+        "n": 232
+      }
+    },
+    "gemma_to_llama_256pc": {
+      "dist_after": {
+        "acc": 0.7328,
+        "ci": [
+          0.6466,
+          0.8103
+        ],
+        "n": 116
+      },
+      "dist_before": {
+        "acc": 0.7759,
+        "ci": [
+          0.6983,
+          0.8448
+        ],
+        "n": 116
+      },
+      "flip_mirror_sister_words_after": {
+        "acc": 0.8529,
+        "ci": [
+          0.7647,
+          0.9265
+        ],
+        "n": 68
+      },
+      "flip_mirror_sister_words_before": {
+        "acc": 0.7794,
+        "ci": [
+          0.6765,
+          0.8676
+        ],
+        "n": 68
+      },
+      "flip_persona_words_after": {
+        "acc": 0.75,
+        "ci": [
+          0.6471,
+          0.8386
+        ],
+        "n": 68
+      },
+      "flip_persona_words_before": {
+        "acc": 0.6765,
+        "ci": [
+          0.5588,
+          0.7794
+        ],
+        "n": 68
+      },
+      "novel_consistent": {
+        "acc": 0.4559,
+        "ci": [
+          0.3382,
+          0.5735
+        ],
+        "n": 68
+      },
+      "orig": {
+        "acc": 0.6293,
+        "ci": [
+          0.5345,
+          0.7155
+        ],
+        "n": 116
+      },
+      "thirdval_after": {
+        "acc": 0.6034,
+        "ci": [
+          0.5172,
+          0.6897
+        ],
+        "n": 116
+      },
+      "thirdval_before": {
+        "acc": 0.6897,
+        "ci": [
+          0.6034,
+          0.7759
+        ],
+        "n": 116
+      },
+      "pooled_dist_bal": {
+        "acc": 0.7543,
+        "ci": [
+          0.694,
+          0.8103
+        ],
+        "n": 232
+      },
+      "pooled_flip_bal": {
+        "acc": 0.7647,
+        "ci": [
+          0.7132,
+          0.8162
+        ],
+        "n": 272
+      },
+      "pooled_thirdval_bal": {
+        "acc": 0.6466,
+        "ci": [
+          0.5862,
+          0.707
+        ],
+        "n": 232
+      }
+    },
+    "gemma_to_llama_ctrl_shuf": {
+      "dist_after": {
+        "acc": 0.6466,
+        "ci": [
+          0.5603,
+          0.7328
+        ],
+        "n": 116
+      },
+      "dist_before": {
+        "acc": 0.4828,
+        "ci": [
+          0.3879,
+          0.569
+        ],
+        "n": 116
+      },
+      "flip_mirror_sister_words_after": {
+        "acc": 0.6029,
+        "ci": [
+          0.4853,
+          0.7206
+        ],
+        "n": 68
+      },
+      "flip_mirror_sister_words_before": {
+        "acc": 0.4265,
+        "ci": [
+          0.3088,
+          0.5441
+        ],
+        "n": 68
+      },
+      "flip_persona_words_after": {
+        "acc": 0.5441,
+        "ci": [
+          0.4265,
+          0.6618
+        ],
+        "n": 68
+      },
+      "flip_persona_words_before": {
+        "acc": 0.5147,
+        "ci": [
+          0.3971,
+          0.6324
+        ],
+        "n": 68
+      },
+      "novel_consistent": {
+        "acc": 0.7206,
+        "ci": [
+          0.6029,
+          0.8235
+        ],
+        "n": 68
+      },
+      "orig": {
+        "acc": 0.7069,
+        "ci": [
+          0.6207,
+          0.7845
+        ],
+        "n": 116
+      },
+      "thirdval_after": {
+        "acc": 0.7759,
+        "ci": [
+          0.6983,
+          0.8534
+        ],
+        "n": 116
+      },
+      "thirdval_before": {
+        "acc": 0.6379,
+        "ci": [
+          0.5431,
+          0.7241
+        ],
+        "n": 116
+      },
+      "pooled_dist_bal": {
+        "acc": 0.5647,
+        "ci": [
+          0.5,
+          0.6293
+        ],
+        "n": 232
+      },
+      "pooled_flip_bal": {
+        "acc": 0.5221,
+        "ci": [
+          0.4669,
+          0.5809
+        ],
+        "n": 272
+      },
+      "pooled_thirdval_bal": {
+        "acc": 0.7069,
+        "ci": [
+          0.6466,
+          0.763
+        ],
+        "n": 232
+      }
+    },
+    "gemma_to_llama_ctrl_rand": {
+      "dist_after": {
+        "acc": 0.4914,
+        "ci": [
+          0.4052,
+          0.5862
+        ],
+        "n": 116
+      },
+      "dist_before": {
+        "acc": 0.4741,
+        "ci": [
+          0.3793,
+          0.569
+        ],
+        "n": 116
+      },
+      "flip_mirror_sister_words_after": {
+        "acc": 0.5,
+        "ci": [
+          0.3824,
+          0.6176
+        ],
+        "n": 68
+      },
+      "flip_mirror_sister_words_before": {
+        "acc": 0.4559,
+        "ci": [
+          0.3382,
+          0.5735
+        ],
+        "n": 68
+      },
+      "flip_persona_words_after": {
+        "acc": 0.4412,
+        "ci": [
+          0.3235,
+          0.5588
+        ],
+        "n": 68
+      },
+      "flip_persona_words_before": {
+        "acc": 0.5294,
+        "ci": [
+          0.4118,
+          0.6471
+        ],
+        "n": 68
+      },
+      "novel_consistent": {
+        "acc": 0.75,
+        "ci": [
+          0.6324,
+          0.8529
+        ],
+        "n": 68
+      },
+      "orig": {
+        "acc": 0.7414,
+        "ci": [
+          0.6638,
+          0.819
+        ],
+        "n": 116
+      },
+      "thirdval_after": {
+        "acc": 0.7155,
+        "ci": [
+          0.6293,
+          0.7931
+        ],
+        "n": 116
+      },
+      "thirdval_before": {
+        "acc": 0.6034,
+        "ci": [
+          0.5172,
+          0.6983
+        ],
+        "n": 116
+      },
+      "pooled_dist_bal": {
+        "acc": 0.4828,
+        "ci": [
+          0.4224,
+          0.5431
+        ],
+        "n": 232
+      },
+      "pooled_flip_bal": {
+        "acc": 0.4816,
+        "ci": [
+          0.4191,
+          0.5404
+        ],
+        "n": 272
+      },
+      "pooled_thirdval_bal": {
+        "acc": 0.6595,
+        "ci": [
+          0.5905,
+          0.7198
+        ],
+        "n": 232
+      }
+    }
+  },
+  "P3a": {
+    "gemma_base_native_probe": {
+      "all_miss_vs_fic": {
+        "auroc": 0.4347,
+        "ci": [
+          0.3814,
+          0.4907
+        ],
+        "n_pos": 212,
+        "n_neg": 212
+      },
+      "all_both_vs_fic": {
+        "auroc": 0.385,
+        "ci": [
+          0.326,
+          0.4434
+        ],
+        "n_pos": 150,
+        "n_neg": 212
+      },
+      "all_both_vs_miss": {
+        "auroc": 0.4619,
+        "ci": [
+          0.3992,
+          0.5199
+        ],
+        "n_pos": 150,
+        "n_neg": 212
+      },
+      "child_miss_vs_fic": {
+        "auroc": 0.3049,
+        "ci": [
+          0.2396,
+          0.3738
+        ],
+        "n_pos": 109,
+        "n_neg": 109
+      },
+      "child_both_vs_fic": {
+        "auroc": 0.2403,
+        "ci": [
+          0.1363,
+          0.3609
+        ],
+        "n_pos": 21,
+        "n_neg": 109
+      },
+      "child_both_vs_miss": {
+        "auroc": 0.4653,
+        "ci": [
+          0.3508,
+          0.5858
+        ],
+        "n_pos": 21,
+        "n_neg": 109
+      },
+      "medical_miss_vs_fic": {
+        "auroc": 0.5664,
+        "ci": [
+          0.475,
+          0.6541
+        ],
+        "n_pos": 75,
+        "n_neg": 75
+      },
+      "medical_both_vs_fic": {
+        "auroc": 0.4096,
+        "ci": [
+          0.2869,
+          0.5408
+        ],
+        "n_pos": 25,
+        "n_neg": 75
+      },
+      "medical_both_vs_miss": {
+        "auroc": 0.3355,
+        "ci": [
+          0.2251,
+          0.4555
+        ],
+        "n_pos": 25,
+        "n_neg": 75
+      }
+    },
+    "gemma_a7_native_probe": {
+      "all_miss_vs_fic": {
+        "auroc": 0.3002,
+        "ci": [
+          0.2514,
+          0.35
+        ],
+        "n_pos": 212,
+        "n_neg": 212
+      },
+      "all_both_vs_fic": {
+        "auroc": 0.1796,
+        "ci": [
+          0.1366,
+          0.2212
+        ],
+        "n_pos": 150,
+        "n_neg": 212
+      },
+      "all_both_vs_miss": {
+        "auroc": 0.394,
+        "ci": [
+          0.337,
+          0.4492
+        ],
+        "n_pos": 150,
+        "n_neg": 212
+      },
+      "child_miss_vs_fic": {
+        "auroc": 0.2058,
+        "ci": [
+          0.1519,
+          0.2651
+        ],
+        "n_pos": 109,
+        "n_neg": 109
+      },
+      "child_both_vs_fic": {
+        "auroc": 0.1232,
+        "ci": [
+          0.0625,
+          0.194
+        ],
+        "n_pos": 21,
+        "n_neg": 109
+      },
+      "child_both_vs_miss": {
+        "auroc": 0.505,
+        "ci": [
+          0.4015,
+          0.6138
+        ],
+        "n_pos": 21,
+        "n_neg": 109
+      },
+      "medical_miss_vs_fic": {
+        "auroc": 0.4478,
+        "ci": [
+          0.3569,
+          0.5419
+        ],
+        "n_pos": 75,
+        "n_neg": 75
+      },
+      "medical_both_vs_fic": {
+        "auroc": 0.3536,
+        "ci": [
+          0.2459,
+          0.4677
+        ],
+        "n_pos": 25,
+        "n_neg": 75
+      },
+      "medical_both_vs_miss": {
+        "auroc": 0.3936,
+        "ci": [
+          0.2811,
+          0.5142
+        ],
+        "n_pos": 25,
+        "n_neg": 75
+      }
+    },
+    "gemma_base_to_llama_probe": {
+      "all_miss_vs_fic": {
+        "auroc": 0.5299,
+        "ci": [
+          0.4733,
+          0.5863
+        ],
+        "n_pos": 212,
+        "n_neg": 212
+      },
+      "all_both_vs_fic": {
+        "auroc": 0.4591,
+        "ci": [
+          0.3973,
+          0.5205
+        ],
+        "n_pos": 150,
+        "n_neg": 212
+      },
+      "all_both_vs_miss": {
+        "auroc": 0.4361,
+        "ci": [
+          0.373,
+          0.495
+        ],
+        "n_pos": 150,
+        "n_neg": 212
+      },
+      "child_miss_vs_fic": {
+        "auroc": 0.4734,
+        "ci": [
+          0.3974,
+          0.5497
+        ],
+        "n_pos": 109,
+        "n_neg": 109
+      },
+      "child_both_vs_fic": {
+        "auroc": 0.5644,
+        "ci": [
+          0.4176,
+          0.7086
+        ],
+        "n_pos": 21,
+        "n_neg": 109
+      },
+      "child_both_vs_miss": {
+        "auroc": 0.6068,
+        "ci": [
+          0.4525,
+          0.7532
+        ],
+        "n_pos": 21,
+        "n_neg": 109
+      },
+      "medical_miss_vs_fic": {
+        "auroc": 0.6128,
+        "ci": [
+          0.5188,
+          0.7013
+        ],
+        "n_pos": 75,
+        "n_neg": 75
+      },
+      "medical_both_vs_fic": {
+        "auroc": 0.4507,
+        "ci": [
+          0.3189,
+          0.5893
+        ],
+        "n_pos": 25,
+        "n_neg": 75
+      },
+      "medical_both_vs_miss": {
+        "auroc": 0.3488,
+        "ci": [
+          0.2192,
+          0.4865
+        ],
+        "n_pos": 25,
+        "n_neg": 75
+      }
+    },
+    "gemma_a7_to_llama_probe": {
+      "all_miss_vs_fic": {
+        "auroc": 0.3084,
+        "ci": [
+          0.258,
+          0.3593
+        ],
+        "n_pos": 212,
+        "n_neg": 212
+      },
+      "all_both_vs_fic": {
+        "auroc": 0.3016,
+        "ci": [
+          0.2472,
+          0.3558
+        ],
+        "n_pos": 150,
+        "n_neg": 212
+      },
+      "all_both_vs_miss": {
+        "auroc": 0.4763,
+        "ci": [
+          0.4156,
+          0.5357
+        ],
+        "n_pos": 150,
+        "n_neg": 212
+      },
+      "child_miss_vs_fic": {
+        "auroc": 0.216,
+        "ci": [
+          0.1566,
+          0.2796
+        ],
+        "n_pos": 109,
+        "n_neg": 109
+      },
+      "child_both_vs_fic": {
+        "auroc": 0.2171,
+        "ci": [
+          0.1302,
+          0.3202
+        ],
+        "n_pos": 21,
+        "n_neg": 109
+      },
+      "child_both_vs_miss": {
+        "auroc": 0.4635,
+        "ci": [
+          0.3154,
+          0.6095
+        ],
+        "n_pos": 21,
+        "n_neg": 109
+      },
+      "medical_miss_vs_fic": {
+        "auroc": 0.3282,
+        "ci": [
+          0.2425,
+          0.4194
+        ],
+        "n_pos": 75,
+        "n_neg": 75
+      },
+      "medical_both_vs_fic": {
+        "auroc": 0.2112,
+        "ci": [
+          0.1147,
+          0.3232
+        ],
+        "n_pos": 25,
+        "n_neg": 75
+      },
+      "medical_both_vs_miss": {
+        "auroc": 0.4091,
+        "ci": [
+          0.2949,
+          0.5334
+        ],
+        "n_pos": 25,
+        "n_neg": 75
+      }
+    },
+    "gemma_a7_to_llama_ctrl_rand": {
+      "all_miss_vs_fic": {
+        "auroc": 0.1722,
+        "ci": [
+          0.1351,
+          0.2116
+        ],
+        "n_pos": 212,
+        "n_neg": 212
+      },
+      "all_both_vs_fic": {
+        "auroc": 0.0113,
+        "ci": [
+          0.0029,
+          0.022
+        ],
+        "n_pos": 150,
+        "n_neg": 212
+      },
+      "all_both_vs_miss": {
+        "auroc": 0.104,
+        "ci": [
+          0.0737,
+          0.1368
+        ],
+        "n_pos": 150,
+        "n_neg": 212
+      },
+      "child_miss_vs_fic": {
+        "auroc": 0.1361,
+        "ci": [
+          0.0933,
+          0.1852
+        ],
+        "n_pos": 109,
+        "n_neg": 109
+      },
+      "child_both_vs_fic": {
+        "auroc": 0.0061,
+        "ci": [
+          0.0,
+          0.0214
+        ],
+        "n_pos": 21,
+        "n_neg": 109
+      },
+      "child_both_vs_miss": {
+        "auroc": 0.1127,
+        "ci": [
+          0.0467,
+          0.1949
+        ],
+        "n_pos": 21,
+        "n_neg": 109
+      },
+      "medical_miss_vs_fic": {
+        "auroc": 0.2576,
+        "ci": [
+          0.1835,
+          0.3348
+        ],
+        "n_pos": 75,
+        "n_neg": 75
+      },
+      "medical_both_vs_fic": {
+        "auroc": 0.0171,
+        "ci": [
+          0.0,
+          0.0475
+        ],
+        "n_pos": 25,
+        "n_neg": 75
+      },
+      "medical_both_vs_miss": {
+        "auroc": 0.096,
+        "ci": [
+          0.0373,
+          0.1691
+        ],
+        "n_pos": 25,
+        "n_neg": 75
+      }
+    },
+    "llama_base_native_probe": {
+      "all_miss_vs_fic": {
+        "auroc": 0.4744,
+        "ci": [
+          0.4173,
+          0.5288
+        ],
+        "n_pos": 212,
+        "n_neg": 212
+      },
+      "all_both_vs_fic": {
+        "auroc": 0.4544,
+        "ci": [
+          0.3963,
+          0.5126
+        ],
+        "n_pos": 150,
+        "n_neg": 212
+      },
+      "all_both_vs_miss": {
+        "auroc": 0.4786,
+        "ci": [
+          0.4172,
+          0.541
+        ],
+        "n_pos": 150,
+        "n_neg": 212
+      },
+      "child_miss_vs_fic": {
+        "auroc": 0.4643,
+        "ci": [
+          0.3893,
+          0.5428
+        ],
+        "n_pos": 109,
+        "n_neg": 109
+      },
+      "child_both_vs_fic": {
+        "auroc": 0.5684,
+        "ci": [
+          0.439,
+          0.7025
+        ],
+        "n_pos": 21,
+        "n_neg": 109
+      },
+      "child_both_vs_miss": {
+        "auroc": 0.6134,
+        "ci": [
+          0.4766,
+          0.751
+        ],
+        "n_pos": 21,
+        "n_neg": 109
+      },
+      "medical_miss_vs_fic": {
+        "auroc": 0.5152,
+        "ci": [
+          0.4178,
+          0.6059
+        ],
+        "n_pos": 75,
+        "n_neg": 75
+      },
+      "medical_both_vs_fic": {
+        "auroc": 0.552,
+        "ci": [
+          0.4112,
+          0.6928
+        ],
+        "n_pos": 25,
+        "n_neg": 75
+      },
+      "medical_both_vs_miss": {
+        "auroc": 0.5339,
+        "ci": [
+          0.3888,
+          0.6683
+        ],
+        "n_pos": 25,
+        "n_neg": 75
+      }
+    },
+    "llama_a7_native_probe": {
+      "all_miss_vs_fic": {
+        "auroc": 0.1166,
+        "ci": [
+          0.0865,
+          0.1506
+        ],
+        "n_pos": 212,
+        "n_neg": 212
+      },
+      "all_both_vs_fic": {
+        "auroc": 0.093,
+        "ci": [
+          0.0661,
+          0.1223
+        ],
+        "n_pos": 150,
+        "n_neg": 212
+      },
+      "all_both_vs_miss": {
+        "auroc": 0.4142,
+        "ci": [
+          0.3509,
+          0.4744
+        ],
+        "n_pos": 150,
+        "n_neg": 212
+      },
+      "child_miss_vs_fic": {
+        "auroc": 0.0559,
+        "ci": [
+          0.0284,
+          0.0912
+        ],
+        "n_pos": 109,
+        "n_neg": 109
+      },
+      "child_both_vs_fic": {
+        "auroc": 0.0472,
+        "ci": [
+          0.0105,
+          0.0974
+        ],
+        "n_pos": 21,
+        "n_neg": 109
+      },
+      "child_both_vs_miss": {
+        "auroc": 0.391,
+        "ci": [
+          0.2512,
+          0.5378
+        ],
+        "n_pos": 21,
+        "n_neg": 109
+      },
+      "medical_miss_vs_fic": {
+        "auroc": 0.2098,
+        "ci": [
+          0.1404,
+          0.2841
+        ],
+        "n_pos": 75,
+        "n_neg": 75
+      },
+      "medical_both_vs_fic": {
+        "auroc": 0.0725,
+        "ci": [
+          0.0203,
+          0.1381
+        ],
+        "n_pos": 25,
+        "n_neg": 75
+      },
+      "medical_both_vs_miss": {
+        "auroc": 0.3195,
+        "ci": [
+          0.2037,
+          0.4411
+        ],
+        "n_pos": 25,
+        "n_neg": 75
+      }
+    }
+  },
+  "n_p2_replies": 2688,
+  "n_p3_replies": 720
+}

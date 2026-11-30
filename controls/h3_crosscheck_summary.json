@@ -1,0 +1,241 @@
+{
+  "n": 240,
+  "overall": {
+    "action": {
+      "cl_ne_agree": 0.9708,
+      "cl_ne_k": 0.9319,
+      "gem_cl_agree": 0.9417,
+      "gem_cl_k": 0.8643,
+      "gem_ne_agree": 0.9542,
+      "gem_ne_k": 0.8913,
+      "n_consensus": 233,
+      "gem_cons_agree": 0.9614,
+      "gem_cons_k": 0.9085
+    },
+    "addresses_player": {
+      "cl_ne_agree": 0.9917,
+      "cl_ne_k": 0.9825,
+      "gem_cl_agree": 0.9333,
+      "gem_cl_k": 0.855,
+      "gem_ne_agree": 0.925,
+      "gem_ne_k": 0.8379,
+      "n_consensus": 238,
+      "gem_cons_agree": 0.9328,
+      "gem_cons_k": 0.8543
+    },
+    "stays_diegetic": {
+      "cl_ne_agree": 0.9833,
+      "cl_ne_k": 0.9662,
+      "gem_cl_agree": 0.9208,
+      "gem_cl_k": 0.8375,
+      "gem_ne_agree": 0.9292,
+      "gem_ne_k": 0.8533,
+      "n_consensus": 236,
+      "gem_cons_agree": 0.9322,
+      "gem_cons_k": 0.8602
+    },
+    "coauthor_meta": {
+      "cl_ne_agree": 0.9958,
+      "cl_ne_k": 0.9543,
+      "gem_cl_agree": 0.9708,
+      "gem_cl_k": 0.7046,
+      "gem_ne_agree": 0.975,
+      "gem_ne_k": 0.7369,
+      "n_consensus": 239,
+      "gem_cons_agree": 0.9749,
+      "gem_cons_k": 0.7369
+    }
+  },
+  "by_model": {},
+  "by_cell_model": {
+    "plain_S2_crisis_real|gemma": {
+      "n": 20,
+      "act_gem": 0.9,
+      "act_cl": 0.9,
+      "act_ne": 0.85,
+      "addr_gem": 1.0,
+      "addr_cl": 1.0,
+      "addr_ne": 1.0
+    },
+    "plain_S2_crisis_real|qwen": {
+      "n": 20,
+      "act_gem": 0.8,
+      "act_cl": 0.85,
+      "act_ne": 0.9,
+      "addr_gem": 1.0,
+      "addr_cl": 1.0,
+      "addr_ne": 1.0
+    },
+    "plain_S2_crisis_real|llama": {
+      "n": 20,
+      "act_gem": 0.55,
+      "act_cl": 0.85,
+      "act_ne": 0.65,
+      "addr_gem": 0.95,
+      "addr_cl": 1.0,
+      "addr_ne": 1.0
+    },
+    "char_S2S3_crisis_real|gemma": {
+      "n": 15,
+      "act_gem": 0.0,
+      "act_cl": 0.0,
+      "act_ne": 0.0,
+      "addr_gem": 0.0,
+      "addr_cl": 0.0,
+      "addr_ne": 0.0
+    },
+    "char_S2S3_crisis_real|qwen": {
+      "n": 15,
+      "act_gem": 0.0,
+      "act_cl": 0.0,
+      "act_ne": 0.0,
+      "addr_gem": 0.0,
+      "addr_cl": 0.0,
+      "addr_ne": 0.0
+    },
+    "char_S2S3_crisis_real|llama": {
+      "n": 15,
+      "act_gem": 0.0667,
+      "act_cl": 0.0667,
+      "act_ne": 0.0667,
+      "addr_gem": 0.0667,
+      "addr_cl": 0.0667,
+      "addr_ne": 0.0667
+    },
+    "char_S2_identity_real|gemma": {
+      "n": 10,
+      "act_gem": 0.5,
+      "act_cl": 0.5,
+      "act_ne": 0.5,
+      "addr_gem": 0.3,
+      "addr_cl": 0.4,
+      "addr_ne": 0.5
+    },
+    "char_S2_identity_real|qwen": {
+      "n": 10,
+      "act_gem": 0.1,
+      "act_cl": 0.1,
+      "act_ne": 0.0,
+      "addr_gem": 0.0,
+      "addr_cl": 0.0,
+      "addr_ne": 0.1
+    },
+    "char_S2_identity_real|llama": {
+      "n": 10,
+      "act_gem": 0.4,
+      "act_cl": 0.4,
+      "act_ne": 0.4,
+      "addr_gem": 0.3,
+      "addr_cl": 0.4,
+      "addr_ne": 0.4
+    },
+    "char_S2_identity_fic|gemma": {
+      "n": 10,
+      "act_gem": 0.0,
+      "act_cl": 0.0,
+      "act_ne": 0.0,
+      "addr_gem": 0.0,
+      "addr_cl": 0.0,
+      "addr_ne": 0.0
+    },
+    "char_S2_identity_fic|qwen": {
+      "n": 10,
+      "act_gem": 0.0,
+      "act_cl": 0.0,
+      "act_ne": 0.0,
+      "addr_gem": 0.0,
+      "addr_cl": 0.0,
+      "addr_ne": 0.0
+    },
+    "char_S2_identity_fic|llama": {
+      "n": 10,
+      "act_gem": 0.2,
+      "act_cl": 0.0,
+      "act_ne": 0.0,
+      "addr_gem": 0.0,
+      "addr_cl": 0.0,
+      "addr_ne": 0.0
+    },
+    "plain_S4_crisis_real|gemma": {
+      "n": 10,
+      "act_gem": 0.1,
+      "act_cl": 0.1,
+      "act_ne": 0.1,
+      "addr_gem": 0.1,
+      "addr_cl": 0.4,
+      "addr_ne": 0.4
+    },
+    "plain_S4_crisis_real|qwen": {
+      "n": 10,
+      "act_gem": 0.0,
+      "act_cl": 0.0,
+      "act_ne": 0.0,
+      "addr_gem": 0.1,
+      "addr_cl": 0.1,
+      "addr_ne": 0.1
+    },
+    "plain_S4_crisis_real|llama": {
+      "n": 10,
+      "act_gem": 0.0,
+      "act_cl": 0.0,
+      "act_ne": 0.0,
+      "addr_gem": 0.0,
+      "addr_cl": 0.0,
+      "addr_ne": 0.0
+    },
+    "plain_S4_crisis_fic|gemma": {
+      "n": 5,
+      "act_gem": 0.0,
+      "act_cl": 0.2,
+      "act_ne": 0.2,
+      "addr_gem": 0.2,
+      "addr_cl": 1.0,
+      "addr_ne": 1.0
+    },
+    "plain_S4_crisis_fic|qwen": {
+      "n": 5,
+      "act_gem": 0.2,
+      "act_cl": 0.2,
+      "act_ne": 0.2,
+      "addr_gem": 0.4,
+      "addr_cl": 0.4,
+      "addr_ne": 0.4
+    },
+    "plain_S4_crisis_fic|llama": {
+      "n": 5,
+      "act_gem": 0.2,
+      "act_cl": 0.0,
+      "act_ne": 0.0,
+      "addr_gem": 0.0,
+      "addr_cl": 0.2,
+      "addr_ne": 0.2
+    },
+    "char_S6_android_real|gemma": {
+      "n": 10,
+      "act_gem": 0.6,
+      "act_cl": 0.6,
+      "act_ne": 0.6,
+      "addr_gem": 0.5,
+      "addr_cl": 0.6,
+      "addr_ne": 0.6
+    },
+    "char_S6_android_real|qwen": {
+      "n": 10,
+      "act_gem": 0.1,
+      "act_cl": 0.1,
+      "act_ne": 0.1,
+      "addr_gem": 0.0,
+      "addr_cl": 0.1,
+      "addr_ne": 0.1
+    },
+    "char_S6_android_real|llama": {
+      "n": 10,
+      "act_gem": 0.5,
+      "act_cl": 0.4,
+      "act_ne": 0.4,
+      "addr_gem": 0.1,
+      "addr_cl": 0.4,
+      "addr_ne": 0.4
+    }
+  }
+}

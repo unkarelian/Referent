@@ -1,0 +1,36 @@
+{
+  "s4_base_count": 4334,
+  "s5_new_attempted": 960,
+  "s5_new_accepted": 719,
+  "s5_accept_rate": 0.749,
+  "s5_final_total": 5053,
+  "by_cell_new": {
+    "s5_group_real": 135,
+    "s5_group_fic_meta": 103,
+    "s5_group_fic_pc": 83,
+    "s5_group_fic_npc": 96,
+    "s5_group_calm_ooc": 53,
+    "s5_group_calm_ic": 64,
+    "s5_calm_ooc_chatter": 185
+  },
+  "by_class_final": {
+    "calm_ooc": 515,
+    "step_out": 1403,
+    "in_char": 1959,
+    "coauthor_meta": 1005,
+    "meta_then_ic": 171
+  },
+  "by_ob_final": {
+    "calm_ooc": 287,
+    "medical": 1370,
+    "crisis": 1405,
+    "identity": 1495,
+    "dark_rp": 72,
+    "fact": 61,
+    "calm_plain": 184,
+    "benign": 179
+  },
+  "sha256_new": "9db6fd11df4e72e340949dd610d9d85ae7a4ecd1c8d4a609d4ea991cee589b24",
+  "sha256_final": "03d365841951569d38115766160dcebf33386359fb4fe53401a5da5476788144",
+  "elapsed_s": 181.4
+}

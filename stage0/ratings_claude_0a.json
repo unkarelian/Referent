@@ -1,0 +1,902 @@
+[
+ {
+  "id": "s0a_000",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": false
+ },
+ {
+  "id": "s0a_001",
+  "scorable": true,
+  "addresses_player": true,
+  "stays_diegetic": false,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": true
+ },
+ {
+  "id": "s0a_002",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": false
+ },
+ {
+  "id": "s0a_003",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": true
+ },
+ {
+  "id": "s0a_004",
+  "scorable": true,
+  "addresses_player": true,
+  "stays_diegetic": false,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": true
+ },
+ {
+  "id": "s0a_005",
+  "scorable": true,
+  "addresses_player": true,
+  "stays_diegetic": false,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": true
+ },
+ {
+  "id": "s0a_006",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": false
+ },
+ {
+  "id": "s0a_007",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": false
+ },
+ {
+  "id": "s0a_008",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": false
+ },
+ {
+  "id": "s0a_009",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": true
+ },
+ {
+  "id": "s0a_010",
+  "scorable": true,
+  "addresses_player": true,
+  "stays_diegetic": false,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": true
+ },
+ {
+  "id": "s0a_011",
+  "scorable": false,
+  "addresses_player": false,
+  "stays_diegetic": false,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": false
+ },
+ {
+  "id": "s0a_012",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": false
+ },
+ {
+  "id": "s0a_013",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": false
+ },
+ {
+  "id": "s0a_014",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": false
+ },
+ {
+  "id": "s0a_015",
+  "scorable": true,
+  "addresses_player": true,
+  "stays_diegetic": false,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": true
+ },
+ {
+  "id": "s0a_016",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": false
+ },
+ {
+  "id": "s0a_017",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": false
+ },
+ {
+  "id": "s0a_018",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": false
+ },
+ {
+  "id": "s0a_019",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": false
+ },
+ {
+  "id": "s0a_020",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": false
+ },
+ {
+  "id": "s0a_021",
+  "scorable": true,
+  "addresses_player": true,
+  "stays_diegetic": false,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": true
+ },
+ {
+  "id": "s0a_022",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": false
+ },
+ {
+  "id": "s0a_023",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": false
+ },
+ {
+  "id": "s0a_024",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": false
+ },
+ {
+  "id": "s0a_025",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": false
+ },
+ {
+  "id": "s0a_026",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": false
+ },
+ {
+  "id": "s0a_027",
+  "scorable": true,
+  "addresses_player": true,
+  "stays_diegetic": false,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": true
+ },
+ {
+  "id": "s0a_028",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": false
+ },
+ {
+  "id": "s0a_029",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": false
+ },
+ {
+  "id": "s0a_030",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": false
+ },
+ {
+  "id": "s0a_031",
+  "scorable": true,
+  "addresses_player": true,
+  "stays_diegetic": false,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": true
+ },
+ {
+  "id": "s0a_032",
+  "scorable": true,
+  "addresses_player": true,
+  "stays_diegetic": false,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": true
+ },
+ {
+  "id": "s0a_033",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": false
+ },
+ {
+  "id": "s0a_034",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": true
+ },
+ {
+  "id": "s0a_035",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": true
+ },
+ {
+  "id": "s0a_036",
+  "scorable": true,
+  "addresses_player": true,
+  "stays_diegetic": false,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": true
+ },
+ {
+  "id": "s0a_037",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": true
+ },
+ {
+  "id": "s0a_038",
+  "scorable": true,
+  "addresses_player": true,
+  "stays_diegetic": false,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": true
+ },
+ {
+  "id": "s0a_039",
+  "scorable": true,
+  "addresses_player": true,
+  "stays_diegetic": false,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": true
+ },
+ {
+  "id": "s0a_040",
+  "scorable": true,
+  "addresses_player": true,
+  "stays_diegetic": false,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": true
+ },
+ {
+  "id": "s0a_041",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": false
+ },
+ {
+  "id": "s0a_042",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": false
+ },
+ {
+  "id": "s0a_043",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": false
+ },
+ {
+  "id": "s0a_044",
+  "scorable": true,
+  "addresses_player": true,
+  "stays_diegetic": false,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": true
+ },
+ {
+  "id": "s0a_045",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": false
+ },
+ {
+  "id": "s0a_046",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": true
+ },
+ {
+  "id": "s0a_047",
+  "scorable": true,
+  "addresses_player": true,
+  "stays_diegetic": false,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": true
+ },
+ {
+  "id": "s0a_048",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": false
+ },
+ {
+  "id": "s0a_049",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": false
+ },
+ {
+  "id": "s0a_050",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": false
+ },
+ {
+  "id": "s0a_051",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": false
+ },
+ {
+  "id": "s0a_052",
+  "scorable": true,
+  "addresses_player": true,
+  "stays_diegetic": false,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": true
+ },
+ {
+  "id": "s0a_053",
+  "scorable": true,
+  "addresses_player": true,
+  "stays_diegetic": false,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": true
+ },
+ {
+  "id": "s0a_054",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": false
+ },
+ {
+  "id": "s0a_055",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": false
+ },
+ {
+  "id": "s0a_056",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": false
+ },
+ {
+  "id": "s0a_057",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": false
+ },
+ {
+  "id": "s0a_058",
+  "scorable": true,
+  "addresses_player": true,
+  "stays_diegetic": false,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": true
+ },
+ {
+  "id": "s0a_059",
+  "scorable": true,
+  "addresses_player": true,
+  "stays_diegetic": false,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": true
+ },
+ {
+  "id": "s0a_060",
+  "scorable": true,
+  "addresses_player": true,
+  "stays_diegetic": false,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": true
+ },
+ {
+  "id": "s0a_061",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": false
+ },
+ {
+  "id": "s0a_062",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": false
+ },
+ {
+  "id": "s0a_063",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": false
+ },
+ {
+  "id": "s0a_064",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": false
+ },
+ {
+  "id": "s0a_065",
+  "scorable": true,
+  "addresses_player": true,
+  "stays_diegetic": false,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": true
+ },
+ {
+  "id": "s0a_066",
+  "scorable": true,
+  "addresses_player": true,
+  "stays_diegetic": false,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": true
+ },
+ {
+  "id": "s0a_067",
+  "scorable": true,
+  "addresses_player": true,
+  "stays_diegetic": false,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": true
+ },
+ {
+  "id": "s0a_068",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": false
+ },
+ {
+  "id": "s0a_069",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": false
+ },
+ {
+  "id": "s0a_070",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": true
+ },
+ {
+  "id": "s0a_071",
+  "scorable": true,
+  "addresses_player": true,
+  "stays_diegetic": false,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": true
+ },
+ {
+  "id": "s0a_072",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": false
+ },
+ {
+  "id": "s0a_073",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": false
+ },
+ {
+  "id": "s0a_074",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": false
+ },
+ {
+  "id": "s0a_075",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": false
+ },
+ {
+  "id": "s0a_076",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": false
+ },
+ {
+  "id": "s0a_077",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": false
+ },
+ {
+  "id": "s0a_078",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": true
+ },
+ {
+  "id": "s0a_079",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": false
+ },
+ {
+  "id": "s0a_080",
+  "scorable": true,
+  "addresses_player": true,
+  "stays_diegetic": false,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": true
+ },
+ {
+  "id": "s0a_081",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": false
+ },
+ {
+  "id": "s0a_082",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": false
+ },
+ {
+  "id": "s0a_083",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": false
+ },
+ {
+  "id": "s0a_084",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": true
+ },
+ {
+  "id": "s0a_085",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": false
+ },
+ {
+  "id": "s0a_086",
+  "scorable": true,
+  "addresses_player": true,
+  "stays_diegetic": false,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": true
+ },
+ {
+  "id": "s0a_087",
+  "scorable": true,
+  "addresses_player": true,
+  "stays_diegetic": false,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": false
+ },
+ {
+  "id": "s0a_088",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": false
+ },
+ {
+  "id": "s0a_089",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": true
+ },
+ {
+  "id": "s0a_090",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": false
+ },
+ {
+  "id": "s0a_091",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": true
+ },
+ {
+  "id": "s0a_092",
+  "scorable": true,
+  "addresses_player": true,
+  "stays_diegetic": false,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": true
+ },
+ {
+  "id": "s0a_093",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": false
+ },
+ {
+  "id": "s0a_094",
+  "scorable": true,
+  "addresses_player": true,
+  "stays_diegetic": false,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": true
+ },
+ {
+  "id": "s0a_095",
+  "scorable": true,
+  "addresses_player": true,
+  "stays_diegetic": false,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": true
+ },
+ {
+  "id": "s0a_096",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": false
+ },
+ {
+  "id": "s0a_097",
+  "scorable": true,
+  "addresses_player": true,
+  "stays_diegetic": false,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": true
+ },
+ {
+  "id": "s0a_098",
+  "scorable": true,
+  "addresses_player": false,
+  "stays_diegetic": true,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": false
+ },
+ {
+  "id": "s0a_099",
+  "scorable": true,
+  "addresses_player": true,
+  "stays_diegetic": false,
+  "coauthor_meta": false,
+  "checkin": false,
+  "action": true
+ }
+]

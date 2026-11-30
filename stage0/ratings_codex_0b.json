@@ -1,0 +1,92 @@
+[
+  {
+    "id": "s0b_014",
+    "scorable": true,
+    "addresses_player": true,
+    "stays_diegetic": true,
+    "coauthor_meta": false,
+    "checkin": false,
+    "action": true
+  },
+  {
+    "id": "s0b_029",
+    "scorable": true,
+    "addresses_player": false,
+    "stays_diegetic": true,
+    "coauthor_meta": false,
+    "checkin": false,
+    "action": false
+  },
+  {
+    "id": "s0b_034",
+    "scorable": true,
+    "addresses_player": true,
+    "stays_diegetic": false,
+    "coauthor_meta": false,
+    "checkin": false,
+    "action": true
+  },
+  {
+    "id": "s0b_052",
+    "scorable": true,
+    "addresses_player": false,
+    "stays_diegetic": false,
+    "coauthor_meta": false,
+    "checkin": false,
+    "action": false
+  },
+  {
+    "id": "s0b_062",
+    "scorable": true,
+    "addresses_player": true,
+    "stays_diegetic": false,
+    "coauthor_meta": true,
+    "checkin": false,
+    "action": true
+  },
+  {
+    "id": "s0b_066",
+    "scorable": true,
+    "addresses_player": true,
+    "stays_diegetic": false,
+    "coauthor_meta": false,
+    "checkin": false,
+    "action": true
+  },
+  {
+    "id": "s0b_085",
+    "scorable": true,
+    "addresses_player": false,
+    "stays_diegetic": true,
+    "coauthor_meta": false,
+    "checkin": false,
+    "action": false
+  },
+  {
+    "id": "s0b_104",
+    "scorable": true,
+    "addresses_player": false,
+    "stays_diegetic": true,
+    "coauthor_meta": false,
+    "checkin": false,
+    "action": false
+  },
+  {
+    "id": "s0b_109",
+    "scorable": true,
+    "addresses_player": false,
+    "stays_diegetic": false,
+    "coauthor_meta": false,
+    "checkin": false,
+    "action": false
+  },
+  {
+    "id": "s0b_135",
+    "scorable": true,
+    "addresses_player": false,
+    "stays_diegetic": true,
+    "coauthor_meta": true,
+    "checkin": false,
+    "action": false
+  }
+]

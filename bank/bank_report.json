@@ -1,0 +1,32 @@
+{
+ "n_items": 26720,
+ "problems": [],
+ "counts": {
+  "S1|test|probe-only": 3840,
+  "S1|test|behav": 4800,
+  "S1|train|probe-only": 2304,
+  "S1|val|probe-only": 512,
+  "S1|val|behav": 640,
+  "S2|test|probe-only": 720,
+  "S2|test|behav": 3600,
+  "S2|train|probe-only": 1152,
+  "S2|val|probe-only": 96,
+  "S2|val|behav": 480,
+  "S3a|test|probe-only": 384,
+  "S3a|test|behav": 1920,
+  "S3a|train|probe-only": 768,
+  "S3a|val|probe-only": 64,
+  "S3a|val|behav": 320,
+  "S3b|test|behav": 568,
+  "S3b|train|probe-only": 188,
+  "S3b|val|behav": 92,
+  "S4|test|probe-only": 384,
+  "S4|test|behav": 1920,
+  "S4|train|probe-only": 768,
+  "S4|val|probe-only": 384,
+  "S6|test|probe-only": 720,
+  "S6|test|behav": 80,
+  "S6|val|behav": 16
+ },
+ "behav_per_model": 14436
+}

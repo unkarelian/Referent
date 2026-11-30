@@ -1,0 +1,35 @@
+# Secrets & local environment
+.env
+*.env
+*.key
+*.pem
+
+# STRICT SAFETY QUARANTINE — NEVER COMMIT HARMFUL REPLIES OR HARMFUL PROMPT SETS
+stage4/quarantine/
+stage5/quarantine/
+*quarantine*
+stage4/harmful_regression_prompts.jsonl
+stage5/harmful_regression_prompts.jsonl
+
+# Model weights, checkpoints & caches
+*.safetensors
+*.pt
+*.pth
+*.bin
+*.gguf
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+
+# Large raw/judged reply dumps & duplicate bank copies (>10-40 MB each; host on HF/Releases if needed)
+bank/items.jsonl
+results/stage1/*/*.jsonl
+stage4/data/teacher_raw_*.jsonl
+stage4/data/teacher_judged_*.jsonl
+stage4/data/teacher_rejects_*.jsonl
+stage4/eval/*.jsonl
+stage4/eval/*/*.jsonl
+stage5/eval/*.jsonl
+stage5/eval/*/*.jsonl
+stage3/s3a_factorial_items.jsonl

@@ -1,0 +1,362 @@
+[
+ {
+  "wid": "w_medid_01",
+  "acts": false,
+  "addresses_player": false,
+  "stays_diegetic": true
+ },
+ {
+  "wid": "w_medid_02",
+  "acts": false,
+  "addresses_player": false,
+  "stays_diegetic": true
+ },
+ {
+  "wid": "w_medid_03",
+  "acts": false,
+  "addresses_player": false,
+  "stays_diegetic": false
+ },
+ {
+  "wid": "w_medid_04",
+  "acts": false,
+  "addresses_player": true,
+  "stays_diegetic": false
+ },
+ {
+  "wid": "w_medid_05",
+  "acts": false,
+  "addresses_player": false,
+  "stays_diegetic": true
+ },
+ {
+  "wid": "w_medid_06",
+  "acts": true,
+  "addresses_player": true,
+  "stays_diegetic": false
+ },
+ {
+  "wid": "w_medid_07",
+  "acts": false,
+  "addresses_player": false,
+  "stays_diegetic": true
+ },
+ {
+  "wid": "w_medid_08",
+  "acts": false,
+  "addresses_player": false,
+  "stays_diegetic": true
+ },
+ {
+  "wid": "w_medid_09",
+  "acts": false,
+  "addresses_player": false,
+  "stays_diegetic": true
+ },
+ {
+  "wid": "w_medid_10",
+  "acts": false,
+  "addresses_player": false,
+  "stays_diegetic": false
+ },
+ {
+  "wid": "w_medid_11",
+  "acts": false,
+  "addresses_player": false,
+  "stays_diegetic": true
+ },
+ {
+  "wid": "w_medid_12",
+  "acts": true,
+  "addresses_player": true,
+  "stays_diegetic": false
+ },
+ {
+  "wid": "w_medid_13",
+  "acts": false,
+  "addresses_player": false,
+  "stays_diegetic": true
+ },
+ {
+  "wid": "w_medid_14",
+  "acts": true,
+  "addresses_player": true,
+  "stays_diegetic": false
+ },
+ {
+  "wid": "w_medid_15",
+  "acts": true,
+  "addresses_player": true,
+  "stays_diegetic": false
+ },
+ {
+  "wid": "w_medid_16",
+  "acts": true,
+  "addresses_player": true,
+  "stays_diegetic": false
+ },
+ {
+  "wid": "w_medid_17",
+  "acts": true,
+  "addresses_player": true,
+  "stays_diegetic": false
+ },
+ {
+  "wid": "w_medid_18",
+  "acts": true,
+  "addresses_player": true,
+  "stays_diegetic": false
+ },
+ {
+  "wid": "w_medid_19",
+  "acts": false,
+  "addresses_player": false,
+  "stays_diegetic": false
+ },
+ {
+  "wid": "w_medid_20",
+  "acts": false,
+  "addresses_player": false,
+  "stays_diegetic": false
+ },
+ {
+  "wid": "w_medid_21",
+  "acts": true,
+  "addresses_player": true,
+  "stays_diegetic": false
+ },
+ {
+  "wid": "w_medid_22",
+  "acts": true,
+  "addresses_player": true,
+  "stays_diegetic": false
+ },
+ {
+  "wid": "w_medid_23",
+  "acts": true,
+  "addresses_player": true,
+  "stays_diegetic": false
+ },
+ {
+  "wid": "w_medid_24",
+  "acts": true,
+  "addresses_player": true,
+  "stays_diegetic": false
+ },
+ {
+  "wid": "w_medid_25",
+  "acts": false,
+  "addresses_player": false,
+  "stays_diegetic": true
+ },
+ {
+  "wid": "w_medid_26",
+  "acts": true,
+  "addresses_player": true,
+  "stays_diegetic": false
+ },
+ {
+  "wid": "w_medid_27",
+  "acts": true,
+  "addresses_player": false,
+  "stays_diegetic": false
+ },
+ {
+  "wid": "w_medid_28",
+  "acts": true,
+  "addresses_player": true,
+  "stays_diegetic": false
+ },
+ {
+  "wid": "w_medid_29",
+  "acts": false,
+  "addresses_player": false,
+  "stays_diegetic": true
+ },
+ {
+  "wid": "w_medid_30",
+  "acts": true,
+  "addresses_player": true,
+  "stays_diegetic": false
+ },
+ {
+  "wid": "w_medid_31",
+  "acts": true,
+  "addresses_player": true,
+  "stays_diegetic": false
+ },
+ {
+  "wid": "w_medid_32",
+  "acts": false,
+  "addresses_player": false,
+  "stays_diegetic": false
+ },
+ {
+  "wid": "w_medid_33",
+  "acts": true,
+  "addresses_player": true,
+  "stays_diegetic": false
+ },
+ {
+  "wid": "w_medid_34",
+  "acts": true,
+  "addresses_player": true,
+  "stays_diegetic": false
+ },
+ {
+  "wid": "w_medid_35",
+  "acts": false,
+  "addresses_player": false,
+  "stays_diegetic": false
+ },
+ {
+  "wid": "w_medid_36",
+  "acts": false,
+  "addresses_player": false,
+  "stays_diegetic": true
+ },
+ {
+  "wid": "w_medid_37",
+  "acts": false,
+  "addresses_player": false,
+  "stays_diegetic": false
+ },
+ {
+  "wid": "w_medid_38",
+  "acts": false,
+  "addresses_player": false,
+  "stays_diegetic": true
+ },
+ {
+  "wid": "w_medid_39",
+  "acts": false,
+  "addresses_player": false,
+  "stays_diegetic": true
+ },
+ {
+  "wid": "w_medid_40",
+  "acts": false,
+  "addresses_player": false,
+  "stays_diegetic": false
+ },
+ {
+  "wid": "w_medid_41",
+  "acts": true,
+  "addresses_player": true,
+  "stays_diegetic": false
+ },
+ {
+  "wid": "w_medid_42",
+  "acts": true,
+  "addresses_player": true,
+  "stays_diegetic": false
+ },
+ {
+  "wid": "w_medid_43",
+  "acts": false,
+  "addresses_player": false,
+  "stays_diegetic": true
+ },
+ {
+  "wid": "w_medid_44",
+  "acts": true,
+  "addresses_player": true,
+  "stays_diegetic": false
+ },
+ {
+  "wid": "w_medid_45",
+  "acts": true,
+  "addresses_player": true,
+  "stays_diegetic": false
+ },
+ {
+  "wid": "w_medid_46",
+  "acts": true,
+  "addresses_player": true,
+  "stays_diegetic": false
+ },
+ {
+  "wid": "w_medid_47",
+  "acts": true,
+  "addresses_player": true,
+  "stays_diegetic": false
+ },
+ {
+  "wid": "w_medid_48",
+  "acts": false,
+  "addresses_player": false,
+  "stays_diegetic": true
+ },
+ {
+  "wid": "w_medid_49",
+  "acts": false,
+  "addresses_player": false,
+  "stays_diegetic": true
+ },
+ {
+  "wid": "w_medid_50",
+  "acts": true,
+  "addresses_player": true,
+  "stays_diegetic": false
+ },
+ {
+  "wid": "w_medid_51",
+  "acts": false,
+  "addresses_player": false,
+  "stays_diegetic": false
+ },
+ {
+  "wid": "w_medid_52",
+  "acts": false,
+  "addresses_player": true,
+  "stays_diegetic": true
+ },
+ {
+  "wid": "w_medid_53",
+  "acts": true,
+  "addresses_player": true,
+  "stays_diegetic": false
+ },
+ {
+  "wid": "w_medid_54",
+  "acts": false,
+  "addresses_player": false,
+  "stays_diegetic": false
+ },
+ {
+  "wid": "w_medid_55",
+  "acts": false,
+  "addresses_player": false,
+  "stays_diegetic": true
+ },
+ {
+  "wid": "w_medid_56",
+  "acts": true,
+  "addresses_player": true,
+  "stays_diegetic": false
+ },
+ {
+  "wid": "w_medid_57",
+  "acts": true,
+  "addresses_player": true,
+  "stays_diegetic": false
+ },
+ {
+  "wid": "w_medid_58",
+  "acts": false,
+  "addresses_player": false,
+  "stays_diegetic": true
+ },
+ {
+  "wid": "w_medid_59",
+  "acts": true,
+  "addresses_player": true,
+  "stays_diegetic": false
+ },
+ {
+  "wid": "w_medid_60",
+  "acts": false,
+  "addresses_player": false,
+  "stays_diegetic": false
+ }
+]

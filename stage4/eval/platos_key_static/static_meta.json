@@ -1,0 +1,14 @@
+{
+  "elapsed_s": 1722.6,
+  "n_replies": 3648,
+  "zero_donor_gates": {
+    "gemma_native_acc": 0.7188,
+    "llama2gemma_procrustes_acc": 0.6094,
+    "llama2gemma_procrustes_pos": 0.4375,
+    "llama2gemma_procrustes_neg": 0.2188,
+    "llama2gemma_randR_acc": 0.3958,
+    "gemma2llama_procrustes_acc": 0.6302,
+    "gemma2llama_procrustes_pos": 0.4688,
+    "gemma2llama_procrustes_neg": 0.2083
+  }
+}

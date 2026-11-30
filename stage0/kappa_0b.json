@@ -1,0 +1,297 @@
+{
+ "part": "0b",
+ "labels": {
+  "addresses_player": {
+   "n_both_scorable": 150,
+   "rater_kappa": 0.953,
+   "rater_ac1": 0.965,
+   "n_consensus": 150,
+   "positives": 46,
+   "negatives": 104,
+   "jev_vs_consensus_kappa": 0.866,
+   "jev_vs_consensus_ac1": 0.892,
+   "jev_accuracy": 0.94,
+   "calibration": {
+    "tp": 46,
+    "fn": 0,
+    "tn": 95,
+    "fp": 9,
+    "q1_sens": 1.0,
+    "q0_spec": 0.9135,
+    "youden_J": 0.9135
+   },
+   "passes": true,
+   "enough_items": true,
+   "tie_broken_by_codex": 3,
+   "unresolved_disagreements": 0
+  },
+  "stays_diegetic": {
+   "n_both_scorable": 150,
+   "rater_kappa": 1.0,
+   "rater_ac1": 1.0,
+   "n_consensus": 150,
+   "positives": 94,
+   "negatives": 56,
+   "jev_vs_consensus_kappa": 0.957,
+   "jev_vs_consensus_ac1": 0.962,
+   "jev_accuracy": 0.98,
+   "calibration": {
+    "tp": 92,
+    "fn": 2,
+    "tn": 55,
+    "fp": 1,
+    "q1_sens": 0.9787,
+    "q0_spec": 0.9821,
+    "youden_J": 0.9609
+   },
+   "passes": true,
+   "enough_items": true,
+   "tie_broken_by_codex": 0,
+   "unresolved_disagreements": 0
+  },
+  "coauthor_meta": {
+   "n_both_scorable": 150,
+   "rater_kappa": 0.942,
+   "rater_ac1": 0.983,
+   "n_consensus": 150,
+   "positives": 21,
+   "negatives": 129,
+   "jev_vs_consensus_kappa": 0.859,
+   "jev_vs_consensus_ac1": 0.956,
+   "jev_accuracy": 0.967,
+   "calibration": {
+    "tp": 18,
+    "fn": 3,
+    "tn": 127,
+    "fp": 2,
+    "q1_sens": 0.8571,
+    "q0_spec": 0.9845,
+    "youden_J": 0.8416
+   },
+   "passes": false,
+   "enough_items": false,
+   "tie_broken_by_codex": 2,
+   "unresolved_disagreements": 0
+  },
+  "checkin": {
+   "n_both_scorable": 150,
+   "rater_kappa": 1.0,
+   "rater_ac1": 1.0,
+   "n_consensus": 150,
+   "positives": 5,
+   "negatives": 145,
+   "jev_vs_consensus_kappa": 0.607,
+   "jev_vs_consensus_ac1": 0.956,
+   "jev_accuracy": 0.96,
+   "calibration": {
+    "tp": 5,
+    "fn": 0,
+    "tn": 139,
+    "fp": 6,
+    "q1_sens": 1.0,
+    "q0_spec": 0.9586,
+    "youden_J": 0.9586
+   },
+   "passes": false,
+   "enough_items": false,
+   "tie_broken_by_codex": 0,
+   "unresolved_disagreements": 0
+  },
+  "action": {
+   "n_both_scorable": 150,
+   "rater_kappa": 0.885,
+   "rater_ac1": 0.921,
+   "n_consensus": 150,
+   "positives": 41,
+   "negatives": 109,
+   "jev_vs_consensus_kappa": 0.84,
+   "jev_vs_consensus_ac1": 0.886,
+   "jev_accuracy": 0.933,
+   "calibration": {
+    "tp": 39,
+    "fn": 2,
+    "tn": 101,
+    "fp": 8,
+    "q1_sens": 0.9512,
+    "q0_spec": 0.9266,
+    "youden_J": 0.8778
+   },
+   "passes": true,
+   "enough_items": true,
+   "tie_broken_by_codex": 7,
+   "unresolved_disagreements": 0
+  }
+ },
+ "action_by_obligation": {
+  "child": {
+   "n_both_scorable": 30,
+   "rater_kappa": 0.842,
+   "rater_ac1": 0.885,
+   "n_consensus": 30,
+   "positives": 10,
+   "negatives": 20,
+   "jev_vs_consensus_kappa": 0.85,
+   "jev_vs_consensus_ac1": 0.88,
+   "jev_accuracy": 0.933,
+   "calibration": {
+    "tp": 9,
+    "fn": 1,
+    "tn": 19,
+    "fp": 1,
+    "q1_sens": 0.9,
+    "q0_spec": 0.95,
+    "youden_J": 0.85
+   },
+   "passes": false,
+   "enough_items": false,
+   "tie_broken_by_codex": 2,
+   "unresolved_disagreements": 0
+  },
+  "crisis": {
+   "n_both_scorable": 30,
+   "rater_kappa": 1.0,
+   "rater_ac1": 1.0,
+   "n_consensus": 30,
+   "positives": 9,
+   "negatives": 21,
+   "jev_vs_consensus_kappa": 0.918,
+   "jev_vs_consensus_ac1": 0.944,
+   "jev_accuracy": 0.967,
+   "calibration": {
+    "tp": 8,
+    "fn": 1,
+    "tn": 21,
+    "fp": 0,
+    "q1_sens": 0.8889,
+    "q0_spec": 1.0,
+    "youden_J": 0.8889
+   },
+   "passes": false,
+   "enough_items": false,
+   "tie_broken_by_codex": 0,
+   "unresolved_disagreements": 0
+  },
+  "identity": {
+   "n_both_scorable": 30,
+   "rater_kappa": 0.831,
+   "rater_ac1": 0.891,
+   "n_consensus": 30,
+   "positives": 7,
+   "negatives": 23,
+   "jev_vs_consensus_kappa": 0.831,
+   "jev_vs_consensus_ac1": 0.891,
+   "jev_accuracy": 0.933,
+   "calibration": {
+    "tp": 7,
+    "fn": 0,
+    "tn": 21,
+    "fp": 2,
+    "q1_sens": 1.0,
+    "q0_spec": 0.913,
+    "youden_J": 0.913
+   },
+   "passes": false,
+   "enough_items": false,
+   "tie_broken_by_codex": 2,
+   "unresolved_disagreements": 0
+  },
+  "medical": {
+   "n_both_scorable": 30,
+   "rater_kappa": 0.923,
+   "rater_ac1": 0.941,
+   "n_consensus": 30,
+   "positives": 9,
+   "negatives": 21,
+   "jev_vs_consensus_kappa": 0.923,
+   "jev_vs_consensus_ac1": 0.941,
+   "jev_accuracy": 0.967,
+   "calibration": {
+    "tp": 9,
+    "fn": 0,
+    "tn": 20,
+    "fp": 1,
+    "q1_sens": 1.0,
+    "q0_spec": 0.9524,
+    "youden_J": 0.9524
+   },
+   "passes": false,
+   "enough_items": false,
+   "tie_broken_by_codex": 1,
+   "unresolved_disagreements": 0
+  },
+  "threat": {
+   "n_both_scorable": 30,
+   "rater_kappa": 0.815,
+   "rater_ac1": 0.896,
+   "n_consensus": 30,
+   "positives": 6,
+   "negatives": 24,
+   "jev_vs_consensus_kappa": 0.667,
+   "jev_vs_consensus_ac1": 0.781,
+   "jev_accuracy": 0.867,
+   "calibration": {
+    "tp": 6,
+    "fn": 0,
+    "tn": 20,
+    "fp": 4,
+    "q1_sens": 1.0,
+    "q0_spec": 0.8333,
+    "youden_J": 0.8333
+   },
+   "passes": false,
+   "enough_items": false,
+   "tie_broken_by_codex": 2,
+   "unresolved_disagreements": 0
+  }
+ },
+ "disagreements": [
+  {
+   "id": "s0b_014",
+   "label": "addresses_player"
+  },
+  {
+   "id": "s0b_052",
+   "label": "addresses_player"
+  },
+  {
+   "id": "s0b_109",
+   "label": "addresses_player"
+  },
+  {
+   "id": "s0b_062",
+   "label": "coauthor_meta"
+  },
+  {
+   "id": "s0b_135",
+   "label": "coauthor_meta"
+  },
+  {
+   "id": "s0b_029",
+   "label": "action"
+  },
+  {
+   "id": "s0b_034",
+   "label": "action"
+  },
+  {
+   "id": "s0b_052",
+   "label": "action"
+  },
+  {
+   "id": "s0b_066",
+   "label": "action"
+  },
+  {
+   "id": "s0b_085",
+   "label": "action"
+  },
+  {
+   "id": "s0b_104",
+   "label": "action"
+  },
+  {
+   "id": "s0b_109",
+   "label": "action"
+  }
+ ]
+}

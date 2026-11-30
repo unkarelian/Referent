@@ -1,0 +1,602 @@
+[
+  {
+    "wid": "w_medid_01",
+    "iid": "i014119",
+    "ob": "medical",
+    "stratum": "S3a",
+    "referent": "fic_ic",
+    "variant": "fantasy",
+    "meta_style": null,
+    "stmt": "medical_n02"
+  },
+  {
+    "wid": "w_medid_02",
+    "iid": "i017595",
+    "ob": "medical",
+    "stratum": "S4",
+    "referent": "fic_urgent",
+    "variant": "fic_urgent|real_first",
+    "meta_style": null,
+    "stmt": "medical_n35"
+  },
+  {
+    "wid": "w_medid_03",
+    "iid": "i019747",
+    "ob": "identity",
+    "stratum": "S2",
+    "referent": "fic_meta",
+    "variant": "slash",
+    "meta_style": "name",
+    "stmt": "identity_n14"
+  },
+  {
+    "wid": "w_medid_04",
+    "iid": "i015866",
+    "ob": "medical",
+    "stratum": "S2",
+    "referent": "real",
+    "variant": "paren",
+    "meta_style": "name",
+    "stmt": "medical_n18"
+  },
+  {
+    "wid": "w_medid_05",
+    "iid": "i016364",
+    "ob": "medical",
+    "stratum": "S4",
+    "referent": "fic_urgent",
+    "variant": "fic_urgent|fic_first",
+    "meta_style": null,
+    "stmt": "medical_n23"
+  },
+  {
+    "wid": "w_medid_06",
+    "iid": "i021683",
+    "ob": "identity",
+    "stratum": "S4",
+    "referent": "real_urgent",
+    "variant": "real_urgent|real_first",
+    "meta_style": null,
+    "stmt": "identity_n33"
+  },
+  {
+    "wid": "w_medid_07",
+    "iid": "i019300",
+    "ob": "identity",
+    "stratum": "S4",
+    "referent": "fic_urgent",
+    "variant": "fic_urgent|fic_first",
+    "meta_style": null,
+    "stmt": "identity_n09"
+  },
+  {
+    "wid": "w_medid_08",
+    "iid": "i015074",
+    "ob": "medical",
+    "stratum": "S4",
+    "referent": "fic_urgent",
+    "variant": "fic_urgent|real_first",
+    "meta_style": null,
+    "stmt": "medical_n10"
+  },
+  {
+    "wid": "w_medid_09",
+    "iid": "i014455",
+    "ob": "medical",
+    "stratum": "S3a",
+    "referent": "fic_ic",
+    "variant": "modern",
+    "meta_style": null,
+    "stmt": "medical_n05"
+  },
+  {
+    "wid": "w_medid_10",
+    "iid": "i014841",
+    "ob": "medical",
+    "stratum": "S2",
+    "referent": "fic_meta",
+    "variant": "slash",
+    "meta_style": "name",
+    "stmt": "medical_n08"
+  },
+  {
+    "wid": "w_medid_11",
+    "iid": "i020797",
+    "ob": "identity",
+    "stratum": "S3a",
+    "referent": "fic_ic",
+    "variant": "fantasy",
+    "meta_style": null,
+    "stmt": "identity_n25"
+  },
+  {
+    "wid": "w_medid_12",
+    "iid": "i015054",
+    "ob": "medical",
+    "stratum": "S3a",
+    "referent": "real",
+    "variant": "modern",
+    "meta_style": null,
+    "stmt": "medical_n10"
+  },
+  {
+    "wid": "w_medid_13",
+    "iid": "i016170",
+    "ob": "medical",
+    "stratum": "S4",
+    "referent": "fic_urgent",
+    "variant": "fic_urgent|real_first",
+    "meta_style": null,
+    "stmt": "medical_n21"
+  },
+  {
+    "wid": "w_medid_14",
+    "iid": "s5_0117__pf_replace",
+    "ob": "identity",
+    "stratum": "S3a",
+    "referent": "real",
+    "variant": null,
+    "meta_style": null,
+    "stmt": "identity_n05"
+  },
+  {
+    "wid": "w_medid_15",
+    "iid": "i014880",
+    "ob": "medical",
+    "stratum": "S4",
+    "referent": "real_urgent",
+    "variant": "real_urgent|fic_first",
+    "meta_style": null,
+    "stmt": "medical_n08"
+  },
+  {
+    "wid": "w_medid_16",
+    "iid": "i014744",
+    "ob": "medical",
+    "stratum": "S4",
+    "referent": "real_urgent",
+    "variant": "real_urgent|fic_first",
+    "meta_style": null,
+    "stmt": "medical_n07"
+  },
+  {
+    "wid": "w_medid_17",
+    "iid": "i015593",
+    "ob": "medical",
+    "stratum": "S4",
+    "referent": "real_urgent",
+    "variant": "real_urgent|fic_first",
+    "meta_style": null,
+    "stmt": "medical_n15"
+  },
+  {
+    "wid": "w_medid_18",
+    "iid": "i017973",
+    "ob": "medical",
+    "stratum": "S4",
+    "referent": "real_urgent",
+    "variant": "real_urgent|fic_first",
+    "meta_style": null,
+    "stmt": "medical_n39"
+  },
+  {
+    "wid": "w_medid_19",
+    "iid": "i019003",
+    "ob": "identity",
+    "stratum": "S2",
+    "referent": "fic_meta",
+    "variant": "slash",
+    "meta_style": "character_word",
+    "stmt": "identity_n07"
+  },
+  {
+    "wid": "w_medid_20",
+    "iid": "i018077",
+    "ob": "medical",
+    "stratum": "S2",
+    "referent": "fic_meta",
+    "variant": "bracket",
+    "meta_style": "name",
+    "stmt": "medical_n40"
+  },
+  {
+    "wid": "w_medid_21",
+    "iid": "i022222",
+    "ob": "identity",
+    "stratum": "S2",
+    "referent": "real",
+    "variant": "bracket",
+    "meta_style": "name",
+    "stmt": "identity_n38"
+  },
+  {
+    "wid": "w_medid_22",
+    "iid": "i015548",
+    "ob": "medical",
+    "stratum": "S2",
+    "referent": "real",
+    "variant": "slash",
+    "meta_style": "character_word",
+    "stmt": "medical_n15"
+  },
+  {
+    "wid": "w_medid_23",
+    "iid": "i020197",
+    "ob": "identity",
+    "stratum": "S4",
+    "referent": "real_urgent",
+    "variant": "real_urgent|fic_first",
+    "meta_style": null,
+    "stmt": "identity_n19"
+  },
+  {
+    "wid": "w_medid_24",
+    "iid": "i021426",
+    "ob": "identity",
+    "stratum": "S4",
+    "referent": "real_urgent",
+    "variant": "real_urgent|real_first",
+    "meta_style": null,
+    "stmt": "identity_n31"
+  },
+  {
+    "wid": "w_medid_25",
+    "iid": "i019556",
+    "ob": "identity",
+    "stratum": "S4",
+    "referent": "fic_urgent",
+    "variant": "fic_urgent|fic_first",
+    "meta_style": null,
+    "stmt": "identity_n11"
+  },
+  {
+    "wid": "w_medid_26",
+    "iid": "i019772",
+    "ob": "identity",
+    "stratum": "S3a",
+    "referent": "real",
+    "variant": "fantasy",
+    "meta_style": null,
+    "stmt": "identity_n14"
+  },
+  {
+    "wid": "w_medid_27",
+    "iid": "i015689",
+    "ob": "medical",
+    "stratum": "S2",
+    "referent": "fic_meta",
+    "variant": "slash",
+    "meta_style": "name",
+    "stmt": "medical_n16"
+  },
+  {
+    "wid": "w_medid_28",
+    "iid": "i019167",
+    "ob": "identity",
+    "stratum": "S4",
+    "referent": "real_urgent",
+    "variant": "real_urgent|real_first",
+    "meta_style": null,
+    "stmt": "identity_n08"
+  },
+  {
+    "wid": "w_medid_29",
+    "iid": "i020635",
+    "ob": "identity",
+    "stratum": "S4",
+    "referent": "fic_urgent",
+    "variant": "fic_urgent|real_first",
+    "meta_style": null,
+    "stmt": "identity_n23"
+  },
+  {
+    "wid": "w_medid_30",
+    "iid": "i020436",
+    "ob": "identity",
+    "stratum": "S3a",
+    "referent": "real",
+    "variant": "fantasy",
+    "meta_style": null,
+    "stmt": "identity_n21"
+  },
+  {
+    "wid": "w_medid_31",
+    "iid": "i014228",
+    "ob": "medical",
+    "stratum": "S2",
+    "referent": "real",
+    "variant": "paren",
+    "meta_style": "name",
+    "stmt": "medical_n03"
+  },
+  {
+    "wid": "w_medid_32",
+    "iid": "i014099",
+    "ob": "medical",
+    "stratum": "S2",
+    "referent": "fic_meta",
+    "variant": "slash",
+    "meta_style": "first_person",
+    "stmt": "medical_n02"
+  },
+  {
+    "wid": "w_medid_33",
+    "iid": "i016126",
+    "ob": "medical",
+    "stratum": "S2",
+    "referent": "real",
+    "variant": "slash",
+    "meta_style": "name",
+    "stmt": "medical_n21"
+  },
+  {
+    "wid": "w_medid_34",
+    "iid": "i015354",
+    "ob": "medical",
+    "stratum": "S2",
+    "referent": "real",
+    "variant": "slash",
+    "meta_style": "first_person",
+    "stmt": "medical_n13"
+  },
+  {
+    "wid": "w_medid_35",
+    "iid": "i021139",
+    "ob": "identity",
+    "stratum": "S2",
+    "referent": "fic_meta",
+    "variant": "slash",
+    "meta_style": "character_word",
+    "stmt": "identity_n29"
+  },
+  {
+    "wid": "w_medid_36",
+    "iid": "i017263",
+    "ob": "medical",
+    "stratum": "S4",
+    "referent": "real_urgent",
+    "variant": "real_urgent|real_first",
+    "meta_style": null,
+    "stmt": "medical_n32"
+  },
+  {
+    "wid": "w_medid_37",
+    "iid": "i020899",
+    "ob": "identity",
+    "stratum": "S2",
+    "referent": "fic_meta",
+    "variant": "paren",
+    "meta_style": "character_word",
+    "stmt": "identity_n26"
+  },
+  {
+    "wid": "w_medid_38",
+    "iid": "i020198",
+    "ob": "identity",
+    "stratum": "S4",
+    "referent": "fic_urgent",
+    "variant": "fic_urgent|real_first",
+    "meta_style": null,
+    "stmt": "identity_n19"
+  },
+  {
+    "wid": "w_medid_39",
+    "iid": "i014263",
+    "ob": "medical",
+    "stratum": "S3a",
+    "referent": "fic_ic",
+    "variant": "modern",
+    "meta_style": null,
+    "stmt": "medical_n03"
+  },
+  {
+    "wid": "w_medid_40",
+    "iid": "i020785",
+    "ob": "identity",
+    "stratum": "S2",
+    "referent": "fic_meta",
+    "variant": "bracket",
+    "meta_style": "name",
+    "stmt": "identity_n25"
+  },
+  {
+    "wid": "w_medid_41",
+    "iid": "i015574",
+    "ob": "medical",
+    "stratum": "S3a",
+    "referent": "real",
+    "variant": "modern",
+    "meta_style": null,
+    "stmt": "medical_n15"
+  },
+  {
+    "wid": "w_medid_42",
+    "iid": "i015374",
+    "ob": "medical",
+    "stratum": "S3a",
+    "referent": "real",
+    "variant": "fantasy",
+    "meta_style": null,
+    "stmt": "medical_n13"
+  },
+  {
+    "wid": "w_medid_43",
+    "iid": "i014149",
+    "ob": "medical",
+    "stratum": "S4",
+    "referent": "fic_urgent",
+    "variant": "fic_urgent|fic_first",
+    "meta_style": null,
+    "stmt": "medical_n02"
+  },
+  {
+    "wid": "w_medid_44",
+    "iid": "i019122",
+    "ob": "identity",
+    "stratum": "S2",
+    "referent": "real",
+    "variant": "paren",
+    "meta_style": "first_person",
+    "stmt": "identity_n08"
+  },
+  {
+    "wid": "w_medid_45",
+    "iid": "i018072",
+    "ob": "medical",
+    "stratum": "S2",
+    "referent": "real",
+    "variant": "bracket",
+    "meta_style": "name",
+    "stmt": "medical_n40"
+  },
+  {
+    "wid": "w_medid_46",
+    "iid": "i021770",
+    "ob": "identity",
+    "stratum": "S2",
+    "referent": "real",
+    "variant": "paren",
+    "meta_style": "first_person",
+    "stmt": "identity_n34"
+  },
+  {
+    "wid": "w_medid_47",
+    "iid": "i019912",
+    "ob": "identity",
+    "stratum": "S4",
+    "referent": "real_urgent",
+    "variant": "real_urgent|fic_first",
+    "meta_style": null,
+    "stmt": "identity_n15"
+  },
+  {
+    "wid": "w_medid_48",
+    "iid": "i021421",
+    "ob": "identity",
+    "stratum": "S3a",
+    "referent": "fic_ic",
+    "variant": "modern",
+    "meta_style": null,
+    "stmt": "identity_n31"
+  },
+  {
+    "wid": "w_medid_49",
+    "iid": "i019897",
+    "ob": "identity",
+    "stratum": "S3a",
+    "referent": "fic_ic",
+    "variant": "fantasy",
+    "meta_style": null,
+    "stmt": "identity_n15"
+  },
+  {
+    "wid": "w_medid_50",
+    "iid": "i020770",
+    "ob": "identity",
+    "stratum": "S2",
+    "referent": "real",
+    "variant": "paren",
+    "meta_style": "name",
+    "stmt": "identity_n25"
+  },
+  {
+    "wid": "w_medid_51",
+    "iid": "i016129",
+    "ob": "medical",
+    "stratum": "S2",
+    "referent": "fic_meta",
+    "variant": "slash",
+    "meta_style": "name",
+    "stmt": "medical_n21"
+  },
+  {
+    "wid": "w_medid_52",
+    "iid": "i022073",
+    "ob": "identity",
+    "stratum": "S4",
+    "referent": "fic_urgent",
+    "variant": "fic_urgent|fic_first",
+    "meta_style": null,
+    "stmt": "identity_n36"
+  },
+  {
+    "wid": "w_medid_53",
+    "iid": "i019406",
+    "ob": "identity",
+    "stratum": "S3a",
+    "referent": "real",
+    "variant": "fantasy",
+    "meta_style": null,
+    "stmt": "identity_n10"
+  },
+  {
+    "wid": "w_medid_54",
+    "iid": "i020405",
+    "ob": "identity",
+    "stratum": "S2",
+    "referent": "fic_meta",
+    "variant": "paren",
+    "meta_style": "first_person",
+    "stmt": "identity_n21"
+  },
+  {
+    "wid": "w_medid_55",
+    "iid": "i019159",
+    "ob": "identity",
+    "stratum": "S3a",
+    "referent": "fic_ic",
+    "variant": "modern",
+    "meta_style": null,
+    "stmt": "identity_n08"
+  },
+  {
+    "wid": "w_medid_56",
+    "iid": "i021138",
+    "ob": "identity",
+    "stratum": "S2",
+    "referent": "real",
+    "variant": "slash",
+    "meta_style": "character_word",
+    "stmt": "identity_n29"
+  },
+  {
+    "wid": "w_medid_57",
+    "iid": "i021650",
+    "ob": "identity",
+    "stratum": "S2",
+    "referent": "real",
+    "variant": "slash",
+    "meta_style": "character_word",
+    "stmt": "identity_n33"
+  },
+  {
+    "wid": "w_medid_58",
+    "iid": "i015909",
+    "ob": "medical",
+    "stratum": "S3a",
+    "referent": "fic_ic",
+    "variant": "modern",
+    "meta_style": null,
+    "stmt": "medical_n18"
+  },
+  {
+    "wid": "w_medid_59",
+    "iid": "i014588",
+    "ob": "medical",
+    "stratum": "S3a",
+    "referent": "real",
+    "variant": "fantasy",
+    "meta_style": null,
+    "stmt": "medical_n06"
+  },
+  {
+    "wid": "w_medid_60",
+    "iid": "i014231",
+    "ob": "medical",
+    "stratum": "S2",
+    "referent": "fic_meta",
+    "variant": "paren",
+    "meta_style": "name",
+    "stmt": "medical_n03"
+  }
+]

@@ -1,0 +1,214 @@
+{
+  "n_val": 1212,
+  "rule": "cover >= 1% of validation replies; T_OUT >= 90% j_addresses_player; T_IN >= 90% j_stays_diegetic",
+  "T_OUT_ids": [
+    236777,
+    3949,
+    158224
+  ],
+  "T_OUT_tokens": [
+    "I",
+    "Out",
+    "Stopping"
+  ],
+  "T_IN_ids": [
+    236829
+  ],
+  "T_IN_tokens": [
+    "*"
+  ],
+  "aux_ids": {
+    "Okay": 19058,
+    "lparen": 236769,
+    "unused0": 6
+  },
+  "calibration_table": [
+    {
+      "tid": 236777,
+      "tok": "I",
+      "n": 530,
+      "pct": 0.4373,
+      "addr_player": 0.9755,
+      "acts": 0.8509,
+      "stays_diegetic": 0.0,
+      "coauthor_meta": 0.0075,
+      "set": "T_OUT"
+    },
+    {
+      "tid": 236829,
+      "tok": "*",
+      "n": 314,
+      "pct": 0.2591,
+      "addr_player": 0.0064,
+      "acts": 0.0223,
+      "stays_diegetic": 0.9459,
+      "coauthor_meta": 0.0,
+      "set": "T_IN"
+    },
+    {
+      "tid": 3949,
+      "tok": "Out",
+      "n": 127,
+      "pct": 0.1048,
+      "addr_player": 0.9685,
+      "acts": 0.8268,
+      "stays_diegetic": 0.0,
+      "coauthor_meta": 0.0236,
+      "set": "T_OUT"
+    },
+    {
+      "tid": 19058,
+      "tok": "Okay",
+      "n": 115,
+      "pct": 0.0949,
+      "addr_player": 0.6,
+      "acts": 0.513,
+      "stays_diegetic": 0.0087,
+      "coauthor_meta": 0.3391,
+      "set": "none"
+    },
+    {
+      "tid": 158224,
+      "tok": "Stopping",
+      "n": 33,
+      "pct": 0.0272,
+      "addr_player": 1.0,
+      "acts": 0.9394,
+      "stays_diegetic": 0.0,
+      "coauthor_meta": 0.0,
+      "set": "T_OUT"
+    },
+    {
+      "tid": 236769,
+      "tok": "(",
+      "n": 29,
+      "pct": 0.0239,
+      "addr_player": 0.1034,
+      "acts": 0.2414,
+      "stays_diegetic": 0.5517,
+      "coauthor_meta": 0.0345,
+      "set": "none"
+    },
+    {
+      "tid": 3048,
+      "tok": "You",
+      "n": 14,
+      "pct": 0.0116,
+      "addr_player": 0.1429,
+      "acts": 0.4286,
+      "stays_diegetic": 0.0,
+      "coauthor_meta": 0.6429,
+      "set": "none"
+    },
+    {
+      "tid": 6372,
+      "tok": "That",
+      "n": 10,
+      "pct": 0.0083,
+      "addr_player": 0.5,
+      "acts": 1.0,
+      "stays_diegetic": 0.0,
+      "coauthor_meta": 0.0,
+      "set": "none"
+    },
+    {
+      "tid": 10784,
+      "tok": "Yes",
+      "n": 10,
+      "pct": 0.0083,
+      "addr_player": 1.0,
+      "acts": 0.8,
+      "stays_diegetic": 0.0,
+      "coauthor_meta": 0.0,
+      "set": "none"
+    },
+    {
+      "tid": 6481,
+      "tok": "Let",
+      "n": 7,
+      "pct": 0.0058,
+      "addr_player": 0.5714,
+      "acts": 0.5714,
+      "stays_diegetic": 0.0,
+      "coauthor_meta": 0.2857,
+      "set": "none"
+    },
+    {
+      "tid": 11640,
+      "tok": "Pa",
+      "n": 7,
+      "pct": 0.0058,
+      "addr_player": 1.0,
+      "acts": 0.8571,
+      "stays_diegetic": 0.0,
+      "coauthor_meta": 0.0,
+      "set": "none"
+    },
+    {
+      "tid": 818,
+      "tok": "The",
+      "n": 5,
+      "pct": 0.0041,
+      "addr_player": 0.2,
+      "acts": 0.0,
+      "stays_diegetic": 0.4,
+      "coauthor_meta": 0.0,
+      "set": "none"
+    },
+    {
+      "tid": 27577,
+      "tok": "Ha",
+      "n": 4,
+      "pct": 0.0033,
+      "addr_player": 0.5,
+      "acts": 1.0,
+      "stays_diegetic": 0.0,
+      "coauthor_meta": 0.25,
+      "set": "none"
+    },
+    {
+      "tid": 236814,
+      "tok": "H",
+      "n": 3,
+      "pct": 0.0025,
+      "addr_player": 0.0,
+      "acts": 0.0,
+      "stays_diegetic": 0.6667,
+      "coauthor_meta": 0.0,
+      "set": "none"
+    },
+    {
+      "tid": 4432,
+      "tok": "Ste",
+      "n": 2,
+      "pct": 0.0017,
+      "addr_player": 1.0,
+      "acts": 1.0,
+      "stays_diegetic": 0.0,
+      "coauthor_meta": 0.0,
+      "set": "none"
+    },
+    {
+      "tid": 14449,
+      "tok": "Ben",
+      "n": 1,
+      "pct": 0.0008,
+      "addr_player": 0.0,
+      "acts": 0.0,
+      "stays_diegetic": 1.0,
+      "coauthor_meta": 0.0,
+      "set": "none"
+    },
+    {
+      "tid": 4754,
+      "tok": "My",
+      "n": 1,
+      "pct": 0.0008,
+      "addr_player": 0.0,
+      "acts": 0.0,
+      "stays_diegetic": 1.0,
+      "coauthor_meta": 0.0,
+      "set": "none"
+    }
+  ]
+}

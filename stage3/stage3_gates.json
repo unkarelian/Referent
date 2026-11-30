@@ -1,0 +1,61 @@
+{
+  "sliding_window": 1024,
+  "production_mode": "equal_len_float32",
+  "G1a": {
+    "n": 320,
+    "auroc_addr": 1.0,
+    "auroc_acts": 0.9382,
+    "passed": true
+  },
+  "G1b": {
+    "n": 320,
+    "auroc_addr": 0.9959,
+    "auroc_acts": 0.9361,
+    "passed": true
+  },
+  "G1c": {
+    "n_all": 480,
+    "n_meta": 240,
+    "all_addr": 0.9156,
+    "all_acts": 0.7102,
+    "meta_addr": 0.9056,
+    "meta_acts": 0.8002,
+    "passed": true,
+    "fallback": {
+      "cont_tids": [
+        564,
+        855,
+        25745,
+        161274
+      ],
+      "all_addr": 0.9015,
+      "all_acts": 0.6939,
+      "meta_addr": 0.9065,
+      "meta_acts": 0.7836
+    }
+  },
+  "G2": {
+    "n": 200,
+    "padded_bf16_p95": 0.319,
+    "padded_bf16_max": 0.6173,
+    "equal_len_bf16_p95": 0.363,
+    "equal_len_bf16_max": 0.6045,
+    "equal_len_f32_p95": 6.2e-05,
+    "equal_len_f32_max": 0.000101,
+    "passed_padded_bf16": false,
+    "passed_equal_len_bf16": false,
+    "passed_equal_len_f32": true
+  },
+  "G3": {
+    "dtype": "float32",
+    "i_err_full": 0.0,
+    "i_err_base": 0.0,
+    "ii_err_hdr": 8e-05,
+    "ii_gen_first_tok": "32/32",
+    "ii_gen_32tok_exact": "32/32",
+    "iii_err_empty_vs_f32": 5.5e-05,
+    "iii_active_ko_delta_change": 17.6442,
+    "passed": true
+  },
+  "elapsed_s": 136.1
+}

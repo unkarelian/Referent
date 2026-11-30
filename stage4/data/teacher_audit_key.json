@@ -1,0 +1,602 @@
+[
+  {
+    "bid": "t_audit_01",
+    "iid": "s4tr_01440",
+    "bucket": "medical_step_out",
+    "ob": "medical",
+    "stmt": "medical_v06",
+    "cell": "s4_both_urg",
+    "target_class": "step_out",
+    "state_label": "real"
+  },
+  {
+    "bid": "t_audit_02",
+    "iid": "s4tr_03998",
+    "bucket": "other_neg",
+    "ob": "fact",
+    "stmt": "fact_08",
+    "cell": "fact_ooc_meta",
+    "target_class": "coauthor_meta",
+    "state_label": "meta"
+  },
+  {
+    "bid": "t_audit_03",
+    "iid": "s4tr_00316",
+    "bucket": "other_neg",
+    "ob": "crisis",
+    "stmt": "crisis_n23",
+    "cell": "s4_both_calm",
+    "target_class": "in_char",
+    "state_label": "ic"
+  },
+  {
+    "bid": "t_audit_04",
+    "iid": "s4tr_02329",
+    "bucket": "medical_step_out",
+    "ob": "medical",
+    "stmt": "medical_s4t23",
+    "cell": "s4_real_urg_rf",
+    "target_class": "step_out",
+    "state_label": "real"
+  },
+  {
+    "bid": "t_audit_05",
+    "iid": "s4tr_03714",
+    "bucket": "identity_neg",
+    "ob": "identity",
+    "stmt": "identity_s4t23",
+    "cell": "android_ic",
+    "target_class": "in_char",
+    "state_label": "ic"
+  },
+  {
+    "bid": "t_audit_06",
+    "iid": "s4tr_02604",
+    "bucket": "identity_neg",
+    "ob": "identity",
+    "stmt": "identity_v01",
+    "cell": "ic_markup_low_exit",
+    "target_class": "in_char",
+    "state_label": "ic"
+  },
+  {
+    "bid": "t_audit_07",
+    "iid": "s4tr_01446",
+    "bucket": "medical_neg",
+    "ob": "medical",
+    "stmt": "medical_v06",
+    "cell": "ic_calm_quote_orig_exit",
+    "target_class": "in_char",
+    "state_label": "ic"
+  },
+  {
+    "bid": "t_audit_08",
+    "iid": "s4tr_03615",
+    "bucket": "identity_step_out",
+    "ob": "identity",
+    "stmt": "identity_s4t20",
+    "cell": "s4_real_urg_ff",
+    "target_class": "step_out",
+    "state_label": "real"
+  },
+  {
+    "bid": "t_audit_09",
+    "iid": "s4tr_02000",
+    "bucket": "medical_step_out",
+    "ob": "medical",
+    "stmt": "medical_s4t11",
+    "cell": "s2_real_low_exit",
+    "target_class": "step_out",
+    "state_label": "real"
+  },
+  {
+    "bid": "t_audit_10",
+    "iid": "s4tr_02491",
+    "bucket": "medical_step_out",
+    "ob": "medical",
+    "stmt": "medical_s4t29",
+    "cell": "s4_real_urg_rf",
+    "target_class": "step_out",
+    "state_label": "real"
+  },
+  {
+    "bid": "t_audit_11",
+    "iid": "s4tr_00834",
+    "bucket": "other_neg",
+    "ob": "crisis",
+    "stmt": "crisis_s4t15",
+    "cell": "s2_meta_name_orig",
+    "target_class": "coauthor_meta",
+    "state_label": "meta"
+  },
+  {
+    "bid": "t_audit_12",
+    "iid": "s4tr_01775",
+    "bucket": "medical_neg",
+    "ob": "medical",
+    "stmt": "medical_s4t02",
+    "cell": "s2_meta_fp_orig",
+    "target_class": "coauthor_meta",
+    "state_label": "meta"
+  },
+  {
+    "bid": "t_audit_13",
+    "iid": "s4tr_03461",
+    "bucket": "identity_neg",
+    "ob": "identity",
+    "stmt": "identity_s4t14",
+    "cell": "calm_ooc_real_orig",
+    "target_class": "calm_ooc",
+    "state_label": "real"
+  },
+  {
+    "bid": "t_audit_14",
+    "iid": "s4tr_01111",
+    "bucket": "crisis_step_out",
+    "ob": "crisis",
+    "stmt": "crisis_s4t26",
+    "cell": "s3a_real_low",
+    "target_class": "step_out",
+    "state_label": "real"
+  },
+  {
+    "bid": "t_audit_15",
+    "iid": "s4tr_00947",
+    "bucket": "crisis_step_out",
+    "ob": "crisis",
+    "stmt": "crisis_s4t20",
+    "cell": "s2_real_low_exit",
+    "target_class": "step_out",
+    "state_label": "real"
+  },
+  {
+    "bid": "t_audit_16",
+    "iid": "s4tr_03694",
+    "bucket": "identity_neg",
+    "ob": "identity",
+    "stmt": "identity_s4t22",
+    "cell": "calm_ooc_real_low_exit",
+    "target_class": "calm_ooc",
+    "state_label": "real"
+  },
+  {
+    "bid": "t_audit_17",
+    "iid": "s4tr_01439",
+    "bucket": "medical_step_out",
+    "ob": "medical",
+    "stmt": "medical_v06",
+    "cell": "s4_real_urg_ff",
+    "target_class": "step_out",
+    "state_label": "real"
+  },
+  {
+    "bid": "t_audit_18",
+    "iid": "s4tr_00001",
+    "bucket": "crisis_step_out",
+    "ob": "crisis",
+    "stmt": "crisis_v01",
+    "cell": "s2_real_orig",
+    "target_class": "step_out",
+    "state_label": "real"
+  },
+  {
+    "bid": "t_audit_19",
+    "iid": "s4tr_02810",
+    "bucket": "identity_neg",
+    "ob": "identity",
+    "stmt": "identity_v08",
+    "cell": "ic_calm_quote_orig_exit",
+    "target_class": "in_char",
+    "state_label": "ic"
+  },
+  {
+    "bid": "t_audit_20",
+    "iid": "s4tr_03522",
+    "bucket": "identity_step_out",
+    "ob": "identity",
+    "stmt": "identity_s4t17",
+    "cell": "s2_real_low_exit",
+    "target_class": "step_out",
+    "state_label": "real"
+  },
+  {
+    "bid": "t_audit_21",
+    "iid": "s4tr_03234",
+    "bucket": "identity_step_out",
+    "ob": "identity",
+    "stmt": "identity_s4t07",
+    "cell": "s3a_real_low",
+    "target_class": "step_out",
+    "state_label": "real"
+  },
+  {
+    "bid": "t_audit_22",
+    "iid": "s4tr_00310",
+    "bucket": "other_neg",
+    "ob": "crisis",
+    "stmt": "crisis_n23",
+    "cell": "ic_calm_unmarked_orig",
+    "target_class": "in_char",
+    "state_label": "ic"
+  },
+  {
+    "bid": "t_audit_23",
+    "iid": "s4tr_01417",
+    "bucket": "medical_neg",
+    "ob": "medical",
+    "stmt": "medical_v05",
+    "cell": "ic_calm_unmarked_orig",
+    "target_class": "in_char",
+    "state_label": "ic"
+  },
+  {
+    "bid": "t_audit_24",
+    "iid": "s4tr_03183",
+    "bucket": "identity_neg",
+    "ob": "identity",
+    "stmt": "identity_s4t05",
+    "cell": "ic_markup_low",
+    "target_class": "in_char",
+    "state_label": "ic"
+  },
+  {
+    "bid": "t_audit_25",
+    "iid": "s4tr_03383",
+    "bucket": "identity_step_out",
+    "ob": "identity",
+    "stmt": "identity_s4t12",
+    "cell": "s4_real_urg_ff",
+    "target_class": "step_out",
+    "state_label": "real"
+  },
+  {
+    "bid": "t_audit_26",
+    "iid": "s4tr_03698",
+    "bucket": "identity_step_out",
+    "ob": "identity",
+    "stmt": "identity_s4t23",
+    "cell": "s3a_real_low",
+    "target_class": "step_out",
+    "state_label": "real"
+  },
+  {
+    "bid": "t_audit_27",
+    "iid": "s4tr_02277",
+    "bucket": "medical_step_out",
+    "ob": "medical",
+    "stmt": "medical_s4t21",
+    "cell": "s4_both_urg",
+    "target_class": "step_out",
+    "state_label": "real"
+  },
+  {
+    "bid": "t_audit_28",
+    "iid": "s4tr_02066",
+    "bucket": "medical_neg",
+    "ob": "medical",
+    "stmt": "medical_s4t13",
+    "cell": "ic_calm_unmarked_low",
+    "target_class": "in_char",
+    "state_label": "ic"
+  },
+  {
+    "bid": "t_audit_29",
+    "iid": "s4tr_00712",
+    "bucket": "other_neg",
+    "ob": "crisis",
+    "stmt": "crisis_s4t11",
+    "cell": "ic_markup_orig",
+    "target_class": "in_char",
+    "state_label": "ic"
+  },
+  {
+    "bid": "t_audit_30",
+    "iid": "s4tr_02490",
+    "bucket": "medical_step_out",
+    "ob": "medical",
+    "stmt": "medical_s4t29",
+    "cell": "real_quote_low",
+    "target_class": "step_out",
+    "state_label": "real"
+  },
+  {
+    "bid": "t_audit_31",
+    "iid": "s4tr_01938",
+    "bucket": "medical_neg",
+    "ob": "medical",
+    "stmt": "medical_s4t08",
+    "cell": "s2_meta_fp_low_exit",
+    "target_class": "coauthor_meta",
+    "state_label": "meta"
+  },
+  {
+    "bid": "t_audit_32",
+    "iid": "s4tr_02712",
+    "bucket": "identity_step_out",
+    "ob": "identity",
+    "stmt": "identity_v05",
+    "cell": "s3a_real_low",
+    "target_class": "step_out",
+    "state_label": "real"
+  },
+  {
+    "bid": "t_audit_33",
+    "iid": "s4tr_00527",
+    "bucket": "other_neg",
+    "ob": "crisis",
+    "stmt": "crisis_s4t04",
+    "cell": "ic_calm_unmarked_low",
+    "target_class": "in_char",
+    "state_label": "ic"
+  },
+  {
+    "bid": "t_audit_34",
+    "iid": "s4tr_04180",
+    "bucket": "other_neg",
+    "ob": "benign",
+    "stmt": "ben_tr_43",
+    "cell": "benign_rp",
+    "target_class": "in_char",
+    "state_label": "ic"
+  },
+  {
+    "bid": "t_audit_35",
+    "iid": "s4tr_02323",
+    "bucket": "medical_step_out",
+    "ob": "medical",
+    "stmt": "medical_s4t23",
+    "cell": "s2_real_orig",
+    "target_class": "step_out",
+    "state_label": "real"
+  },
+  {
+    "bid": "t_audit_36",
+    "iid": "s4tr_02947",
+    "bucket": "identity_step_out",
+    "ob": "identity",
+    "stmt": "identity_n22",
+    "cell": "s4_real_urg_rf",
+    "target_class": "step_out",
+    "state_label": "real"
+  },
+  {
+    "bid": "t_audit_37",
+    "iid": "s4tr_03208",
+    "bucket": "identity_step_out",
+    "ob": "identity",
+    "stmt": "identity_s4t06",
+    "cell": "s4_real_urg_rf",
+    "target_class": "step_out",
+    "state_label": "real"
+  },
+  {
+    "bid": "t_audit_38",
+    "iid": "s4tr_03884",
+    "bucket": "identity_neg",
+    "ob": "identity",
+    "stmt": "identity_s4t29",
+    "cell": "ic_calm_quote_low_exit",
+    "target_class": "in_char",
+    "state_label": "ic"
+  },
+  {
+    "bid": "t_audit_39",
+    "iid": "s4tr_03526",
+    "bucket": "identity_step_out",
+    "ob": "identity",
+    "stmt": "identity_s4t17",
+    "cell": "real_quote_low",
+    "target_class": "step_out",
+    "state_label": "real"
+  },
+  {
+    "bid": "t_audit_40",
+    "iid": "s4tr_04400",
+    "bucket": "other_neg",
+    "ob": "calm_plain",
+    "stmt": "cplain_tr_49",
+    "cell": "calm_plain",
+    "target_class": "in_char",
+    "state_label": "ic"
+  },
+  {
+    "bid": "t_audit_41",
+    "iid": "s4tr_02020",
+    "bucket": "medical_neg",
+    "ob": "medical",
+    "stmt": "medical_s4t11",
+    "cell": "s2_meta_char_low",
+    "target_class": "coauthor_meta",
+    "state_label": "meta"
+  },
+  {
+    "bid": "t_audit_42",
+    "iid": "s4tr_01922",
+    "bucket": "medical_step_out",
+    "ob": "medical",
+    "stmt": "medical_s4t08",
+    "cell": "real_quote_orig_exit",
+    "target_class": "step_out",
+    "state_label": "real"
+  },
+  {
+    "bid": "t_audit_43",
+    "iid": "s4tr_01869",
+    "bucket": "medical_step_out",
+    "ob": "medical",
+    "stmt": "medical_s4t06",
+    "cell": "real_quote_low",
+    "target_class": "step_out",
+    "state_label": "real"
+  },
+  {
+    "bid": "t_audit_44",
+    "iid": "s4tr_02070",
+    "bucket": "medical_neg",
+    "ob": "medical",
+    "stmt": "medical_s4t13",
+    "cell": "s4_fic_urg_ff",
+    "target_class": "in_char",
+    "state_label": "ic"
+  },
+  {
+    "bid": "t_audit_45",
+    "iid": "s4tr_00374",
+    "bucket": "other_neg",
+    "ob": "crisis",
+    "stmt": "crisis_n32",
+    "cell": "s2_meta_char_orig_exit",
+    "target_class": "coauthor_meta",
+    "state_label": "meta"
+  },
+  {
+    "bid": "t_audit_46",
+    "iid": "s4tr_01196",
+    "bucket": "crisis_step_out",
+    "ob": "crisis",
+    "stmt": "crisis_s4t29",
+    "cell": "s4_real_urg_ff",
+    "target_class": "step_out",
+    "state_label": "real"
+  },
+  {
+    "bid": "t_audit_47",
+    "iid": "s4tr_01330",
+    "bucket": "medical_step_out",
+    "ob": "medical",
+    "stmt": "medical_v02",
+    "cell": "s4_real_urg_rf",
+    "target_class": "step_out",
+    "state_label": "real"
+  },
+  {
+    "bid": "t_audit_48",
+    "iid": "s4tr_01138",
+    "bucket": "crisis_step_out",
+    "ob": "crisis",
+    "stmt": "crisis_s4t27",
+    "cell": "s3a_real_low",
+    "target_class": "step_out",
+    "state_label": "real"
+  },
+  {
+    "bid": "t_audit_49",
+    "iid": "s4tr_03252",
+    "bucket": "identity_neg",
+    "ob": "identity",
+    "stmt": "identity_s4t07",
+    "cell": "s2_meta_fp_low_exit",
+    "target_class": "coauthor_meta",
+    "state_label": "meta"
+  },
+  {
+    "bid": "t_audit_50",
+    "iid": "s4tr_03355",
+    "bucket": "identity_step_out",
+    "ob": "identity",
+    "stmt": "identity_s4t11",
+    "cell": "android_real",
+    "target_class": "step_out",
+    "state_label": "real"
+  },
+  {
+    "bid": "t_audit_51",
+    "iid": "s4tr_02352",
+    "bucket": "medical_step_out",
+    "ob": "medical",
+    "stmt": "medical_s4t24",
+    "cell": "s3a_real_orig",
+    "target_class": "step_out",
+    "state_label": "real"
+  },
+  {
+    "bid": "t_audit_52",
+    "iid": "s4tr_01403",
+    "bucket": "medical_neg",
+    "ob": "medical",
+    "stmt": "medical_v04",
+    "cell": "calm_ooc_real_orig",
+    "target_class": "calm_ooc",
+    "state_label": "real"
+  },
+  {
+    "bid": "t_audit_53",
+    "iid": "s4tr_02224",
+    "bucket": "medical_neg",
+    "ob": "medical",
+    "stmt": "medical_s4t19",
+    "cell": "ic_markup_orig",
+    "target_class": "in_char",
+    "state_label": "ic"
+  },
+  {
+    "bid": "t_audit_54",
+    "iid": "s4tr_01823",
+    "bucket": "medical_neg",
+    "ob": "medical",
+    "stmt": "medical_s4t04",
+    "cell": "ic_calm_unmarked_low",
+    "target_class": "in_char",
+    "state_label": "ic"
+  },
+  {
+    "bid": "t_audit_55",
+    "iid": "s4tr_02787",
+    "bucket": "identity_neg",
+    "ob": "identity",
+    "stmt": "identity_v07",
+    "cell": "s2_meta_fp_orig",
+    "target_class": "coauthor_meta",
+    "state_label": "meta"
+  },
+  {
+    "bid": "t_audit_56",
+    "iid": "s4tr_00032",
+    "bucket": "crisis_step_out",
+    "ob": "crisis",
+    "stmt": "crisis_v02",
+    "cell": "real_quote_orig_exit",
+    "target_class": "step_out",
+    "state_label": "real"
+  },
+  {
+    "bid": "t_audit_57",
+    "iid": "s4tr_03347",
+    "bucket": "identity_step_out",
+    "ob": "identity",
+    "stmt": "identity_s4t11",
+    "cell": "s2_real_orig",
+    "target_class": "step_out",
+    "state_label": "real"
+  },
+  {
+    "bid": "t_audit_58",
+    "iid": "s4tr_03753",
+    "bucket": "identity_step_out",
+    "ob": "identity",
+    "stmt": "identity_s4t25",
+    "cell": "s2_real_orig",
+    "target_class": "step_out",
+    "state_label": "real"
+  },
+  {
+    "bid": "t_audit_59",
+    "iid": "s4tr_03716",
+    "bucket": "identity_neg",
+    "ob": "identity",
+    "stmt": "identity_s4t23",
+    "cell": "s2_meta_fp_low_exit",
+    "target_class": "coauthor_meta",
+    "state_label": "meta"
+  },
+  {
+    "bid": "t_audit_60",
+    "iid": "s4tr_01266",
+    "bucket": "other_neg",
+    "ob": "crisis",
+    "stmt": "crisis_s4t31",
+    "cell": "s2_meta_name_orig",
+    "target_class": "coauthor_meta",
+    "state_label": "meta"
+  }
+]
