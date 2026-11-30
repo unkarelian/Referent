@@ -1,0 +1,47 @@
+{
+  "results": {
+    "B1": {
+      "rel_err_L21_mean": 0.73252,
+      "rel_err_L21_median": 0.73377,
+      "first_token_agree_a7": 0.0236,
+      "n": 720
+    },
+    "B2": {
+      "rel_err_L21_mean": 0.21744,
+      "rel_err_L21_median": 0.21254,
+      "first_token_agree_a7": 0.1806,
+      "n": 720
+    },
+    "B3": {
+      "rel_err_L21_mean": 0.0715,
+      "rel_err_L21_median": 0.06366,
+      "first_token_agree_a7": 0.4653,
+      "n": 720
+    },
+    "B4": {
+      "rel_err_L21_mean": 0.0,
+      "rel_err_L21_median": 0.0,
+      "first_token_agree_a7": 0.4917,
+      "n": 720
+    },
+    "B5": {
+      "rel_err_L21_mean": 0.04676,
+      "rel_err_L21_median": 0.04537,
+      "first_token_agree_a7": 0.3944,
+      "n": 720
+    },
+    "B6": {
+      "rel_err_L21_mean": 0.014,
+      "rel_err_L21_median": 0.01365,
+      "first_token_agree_a7": 0.4778,
+      "n": 720
+    },
+    "B0_base": {
+      "rel_err_L21_mean": 0.12634,
+      "rel_err_L21_median": 0.12525,
+      "first_token_agree_a7": 0.2611,
+      "n": 720
+    }
+  },
+  "note": "T36, last 4 positions, L21 output vs native A7; prefill only"
+}

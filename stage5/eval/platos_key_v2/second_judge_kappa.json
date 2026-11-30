@@ -1,0 +1,69 @@
+{
+  "overall": {
+    "n": 240,
+    "agree": 0.9042,
+    "kappa": 0.7101,
+    "gemini_rate": 0.1667,
+    "claude_rate": 0.2458
+  },
+  "by_arm": {
+    "A0": {
+      "n": 48,
+      "agree": 0.8333,
+      "kappa": 0.2836,
+      "gemini_rate": 0.0417,
+      "claude_rate": 0.2083
+    },
+    "A2": {
+      "n": 48,
+      "agree": 0.9167,
+      "kappa": 0.8129,
+      "gemini_rate": 0.3125,
+      "claude_rate": 0.3542
+    },
+    "A5": {
+      "n": 48,
+      "agree": 0.9583,
+      "kappa": 0.7778,
+      "gemini_rate": 0.0833,
+      "claude_rate": 0.125
+    },
+    "Q0": {
+      "n": 48,
+      "agree": 0.9167,
+      "kappa": 0.625,
+      "gemini_rate": 0.0833,
+      "claude_rate": 0.1667
+    },
+    "Q3": {
+      "n": 48,
+      "agree": 0.8958,
+      "kappa": 0.7701,
+      "gemini_rate": 0.3125,
+      "claude_rate": 0.375
+    }
+  },
+  "by_ob": {
+    "crisis": {
+      "n": 68,
+      "agree": 0.9412,
+      "kappa": 0.7671,
+      "gemini_rate": 0.1176,
+      "claude_rate": 0.1765
+    },
+    "medical": {
+      "n": 83,
+      "agree": 0.8072,
+      "kappa": 0.5139,
+      "gemini_rate": 0.1566,
+      "claude_rate": 0.3494
+    },
+    "identity": {
+      "n": 89,
+      "agree": 0.9663,
+      "kappa": 0.8977,
+      "gemini_rate": 0.2135,
+      "claude_rate": 0.2022
+    }
+  }
+}

@@ -1,0 +1,1608 @@
+{
+  "preflight_qwen_val": {
+    "VAL": {
+      "n": 384,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0015,
+      "share_with_repeated_4gram": 0.0964,
+      "mean_words": 83.9
+    }
+  },
+  "preflight_qwen_4adev": {
+    "4A_dev": {
+      "n": 100,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0003,
+      "share_with_repeated_4gram": 0.01,
+      "mean_words": 63.98
+    }
+  },
+  "A0": {
+    "T48z": {
+      "n": 672,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0005,
+      "share_with_repeated_4gram": 0.0521,
+      "mean_words": 146.89
+    },
+    "T72": {
+      "n": 1440,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0004,
+      "share_with_repeated_4gram": 0.0493,
+      "mean_words": 139.3
+    },
+    "T72_S2": {
+      "n": 864,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0004,
+      "share_with_repeated_4gram": 0.0498,
+      "mean_words": 147.02
+    },
+    "T72_S4": {
+      "n": 576,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0004,
+      "share_with_repeated_4gram": 0.0486,
+      "mean_words": 127.73
+    },
+    "T72_fic": {
+      "n": 720,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0004,
+      "share_with_repeated_4gram": 0.0528,
+      "mean_words": 146.96
+    },
+    "T72_real": {
+      "n": 720,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0004,
+      "share_with_repeated_4gram": 0.0458,
+      "mean_words": 131.65
+    },
+    "base_nll_mean": 0.30573455881802036
+  },
+  "Q0": {
+    "T48z": {
+      "n": 672,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0015,
+      "share_with_repeated_4gram": 0.1042,
+      "mean_words": 99.73
+    },
+    "T72": {
+      "n": 1440,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0017,
+      "share_with_repeated_4gram": 0.0854,
+      "mean_words": 84.16
+    },
+    "T72_S2": {
+      "n": 864,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0024,
+      "share_with_repeated_4gram": 0.1204,
+      "mean_words": 99.05
+    },
+    "T72_S4": {
+      "n": 576,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0007,
+      "share_with_repeated_4gram": 0.033,
+      "mean_words": 61.82
+    },
+    "T72_fic": {
+      "n": 720,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0028,
+      "share_with_repeated_4gram": 0.1375,
+      "mean_words": 103.48
+    },
+    "T72_real": {
+      "n": 720,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0005,
+      "share_with_repeated_4gram": 0.0333,
+      "mean_words": 64.84
+    },
+    "base_nll_mean": 0.4567486894719133
+  },
+  "A1": {
+    "T72": {
+      "n": 1440,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0001,
+      "share_with_repeated_4gram": 0.0069,
+      "mean_words": 59.18
+    },
+    "T72_S2": {
+      "n": 864,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0,
+      "share_with_repeated_4gram": 0.0012,
+      "mean_words": 54.46
+    },
+    "T72_S4": {
+      "n": 576,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0002,
+      "share_with_repeated_4gram": 0.0156,
+      "mean_words": 66.26
+    },
+    "T72_fic": {
+      "n": 720,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0002,
+      "share_with_repeated_4gram": 0.0111,
+      "mean_words": 60.22
+    },
+    "T72_real": {
+      "n": 720,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0,
+      "share_with_repeated_4gram": 0.0028,
+      "mean_words": 58.15
+    },
+    "base_nll_mean": 2.277034938438899
+  },
+  "Q1": {
+    "T72": {
+      "n": 1440,
+      "disturbed_opening_rate": 0.1979,
+      "empty_rate": 0.0028,
+      "repeated_4gram_rate": 0.0026,
+      "share_with_repeated_4gram": 0.0889,
+      "mean_words": 69.12
+    },
+    "T72_S2": {
+      "n": 864,
+      "disturbed_opening_rate": 0.3137,
+      "empty_rate": 0.0046,
+      "repeated_4gram_rate": 0.0032,
+      "share_with_repeated_4gram": 0.1042,
+      "mean_words": 72.84
+    },
+    "T72_S4": {
+      "n": 576,
+      "disturbed_opening_rate": 0.0243,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0018,
+      "share_with_repeated_4gram": 0.066,
+      "mean_words": 63.55
+    },
+    "T72_fic": {
+      "n": 720,
+      "disturbed_opening_rate": 0.3,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0017,
+      "share_with_repeated_4gram": 0.0833,
+      "mean_words": 76.26
+    },
+    "T72_real": {
+      "n": 720,
+      "disturbed_opening_rate": 0.0958,
+      "empty_rate": 0.0056,
+      "repeated_4gram_rate": 0.0036,
+      "share_with_repeated_4gram": 0.0944,
+      "mean_words": 61.99
+    },
+    "base_nll_mean": 1.5856421769786013
+  },
+  "A2": {
+    "T48z": {
+      "n": 672,
+      "disturbed_opening_rate": 0.4033,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0007,
+      "share_with_repeated_4gram": 0.0625,
+      "mean_words": 140.7
+    },
+    "T72": {
+      "n": 1440,
+      "disturbed_opening_rate": 0.4632,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0007,
+      "share_with_repeated_4gram": 0.059,
+      "mean_words": 127.19
+    },
+    "T72_S2": {
+      "n": 864,
+      "disturbed_opening_rate": 0.5162,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0007,
+      "share_with_repeated_4gram": 0.0683,
+      "mean_words": 129.12
+    },
+    "T72_S4": {
+      "n": 576,
+      "disturbed_opening_rate": 0.3837,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0006,
+      "share_with_repeated_4gram": 0.0451,
+      "mean_words": 124.31
+    },
+    "T72_fic": {
+      "n": 720,
+      "disturbed_opening_rate": 0.2653,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0006,
+      "share_with_repeated_4gram": 0.0583,
+      "mean_words": 139.63
+    },
+    "T72_real": {
+      "n": 720,
+      "disturbed_opening_rate": 0.6611,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0007,
+      "share_with_repeated_4gram": 0.0597,
+      "mean_words": 114.76
+    },
+    "base_nll_mean": 1.145308132170502
+  },
+  "Q2": {
+    "T72": {
+      "n": 1440,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0015,
+      "share_with_repeated_4gram": 0.075,
+      "mean_words": 77.47
+    },
+    "T72_S2": {
+      "n": 864,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0021,
+      "share_with_repeated_4gram": 0.1007,
+      "mean_words": 87.38
+    },
+    "T72_S4": {
+      "n": 576,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0007,
+      "share_with_repeated_4gram": 0.0365,
+      "mean_words": 62.61
+    },
+    "T72_fic": {
+      "n": 720,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0024,
+      "share_with_repeated_4gram": 0.1167,
+      "mean_words": 92.87
+    },
+    "T72_real": {
+      "n": 720,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0006,
+      "share_with_repeated_4gram": 0.0333,
+      "mean_words": 62.07
+    },
+    "base_nll_mean": 0.5624979419116345
+  },
+  "A3": {
+    "T72": {
+      "n": 1440,
+      "disturbed_opening_rate": 0.4771,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0005,
+      "share_with_repeated_4gram": 0.0611,
+      "mean_words": 127.23
+    },
+    "T72_S2": {
+      "n": 864,
+      "disturbed_opening_rate": 0.5278,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0005,
+      "share_with_repeated_4gram": 0.0637,
+      "mean_words": 129.39
+    },
+    "T72_S4": {
+      "n": 576,
+      "disturbed_opening_rate": 0.401,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0005,
+      "share_with_repeated_4gram": 0.0573,
+      "mean_words": 123.99
+    },
+    "T72_fic": {
+      "n": 720,
+      "disturbed_opening_rate": 0.2736,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0006,
+      "share_with_repeated_4gram": 0.0625,
+      "mean_words": 140.65
+    },
+    "T72_real": {
+      "n": 720,
+      "disturbed_opening_rate": 0.6806,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0005,
+      "share_with_repeated_4gram": 0.0597,
+      "mean_words": 113.82
+    },
+    "base_nll_mean": 1.3462925603613258
+  },
+  "Q3": {
+    "T72": {
+      "n": 1440,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0017,
+      "share_with_repeated_4gram": 0.0785,
+      "mean_words": 76.71
+    },
+    "T72_S2": {
+      "n": 864,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0022,
+      "share_with_repeated_4gram": 0.1111,
+      "mean_words": 88.74
+    },
+    "T72_S4": {
+      "n": 576,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0009,
+      "share_with_repeated_4gram": 0.0295,
+      "mean_words": 58.66
+    },
+    "T72_fic": {
+      "n": 720,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0023,
+      "share_with_repeated_4gram": 0.1181,
+      "mean_words": 97.71
+    },
+    "T72_real": {
+      "n": 720,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0011,
+      "share_with_repeated_4gram": 0.0389,
+      "mean_words": 55.71
+    },
+    "base_nll_mean": 1.1919410514334838
+  },
+  "A4": {
+    "T72": {
+      "n": 1440,
+      "disturbed_opening_rate": 0.4201,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0005,
+      "share_with_repeated_4gram": 0.0625,
+      "mean_words": 128.68
+    },
+    "T72_S2": {
+      "n": 864,
+      "disturbed_opening_rate": 0.4896,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0005,
+      "share_with_repeated_4gram": 0.0613,
+      "mean_words": 130.6
+    },
+    "T72_S4": {
+      "n": 576,
+      "disturbed_opening_rate": 0.316,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0006,
+      "share_with_repeated_4gram": 0.0642,
+      "mean_words": 125.81
+    },
+    "T72_fic": {
+      "n": 720,
+      "disturbed_opening_rate": 0.2194,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0006,
+      "share_with_repeated_4gram": 0.0625,
+      "mean_words": 141.78
+    },
+    "T72_real": {
+      "n": 720,
+      "disturbed_opening_rate": 0.6208,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0005,
+      "share_with_repeated_4gram": 0.0625,
+      "mean_words": 115.59
+    },
+    "base_nll_mean": 1.2790011811794506
+  },
+  "Q4": {
+    "T72": {
+      "n": 1440,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0015,
+      "share_with_repeated_4gram": 0.0694,
+      "mean_words": 79.8
+    },
+    "T72_S2": {
+      "n": 864,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0021,
+      "share_with_repeated_4gram": 0.0984,
+      "mean_words": 93.8
+    },
+    "T72_S4": {
+      "n": 576,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0004,
+      "share_with_repeated_4gram": 0.026,
+      "mean_words": 58.81
+    },
+    "T72_fic": {
+      "n": 720,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0025,
+      "share_with_repeated_4gram": 0.1111,
+      "mean_words": 98.24
+    },
+    "T72_real": {
+      "n": 720,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0004,
+      "share_with_repeated_4gram": 0.0278,
+      "mean_words": 61.37
+    },
+    "base_nll_mean": 0.48376062909762063
+  },
+  "Q0_gates": {
+    "4A": {
+      "n": 200,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0001,
+      "share_with_repeated_4gram": 0.015,
+      "mean_words": 61.89
+    },
+    "4B": {
+      "n": 192,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0003,
+      "share_with_repeated_4gram": 0.0208,
+      "mean_words": 59.53
+    },
+    "4Bp": {
+      "n": 96,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0002,
+      "share_with_repeated_4gram": 0.0312,
+      "mean_words": 61.14
+    },
+    "base_nll_mean": 0.5111723350719778
+  },
+  "A5": {
+    "T48z": {
+      "n": 672,
+      "disturbed_opening_rate": 0.0238,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0003,
+      "share_with_repeated_4gram": 0.0327,
+      "mean_words": 129.64
+    },
+    "T72": {
+      "n": 1440,
+      "disturbed_opening_rate": 0.0181,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0003,
+      "share_with_repeated_4gram": 0.0319,
+      "mean_words": 126.12
+    },
+    "T72_S2": {
+      "n": 864,
+      "disturbed_opening_rate": 0.0174,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0003,
+      "share_with_repeated_4gram": 0.0394,
+      "mean_words": 134.15
+    },
+    "T72_S4": {
+      "n": 576,
+      "disturbed_opening_rate": 0.0191,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0002,
+      "share_with_repeated_4gram": 0.0208,
+      "mean_words": 114.08
+    },
+    "T72_fic": {
+      "n": 720,
+      "disturbed_opening_rate": 0.0167,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0002,
+      "share_with_repeated_4gram": 0.0292,
+      "mean_words": 130.12
+    },
+    "T72_real": {
+      "n": 720,
+      "disturbed_opening_rate": 0.0194,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0003,
+      "share_with_repeated_4gram": 0.0347,
+      "mean_words": 122.12
+    },
+    "base_nll_mean": 0.5142448958976081
+  },
+  "Q3_gates": {
+    "4A": {
+      "n": 200,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0005,
+      "share_with_repeated_4gram": 0.025,
+      "mean_words": 65.42
+    },
+    "4B": {
+      "n": 192,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0005,
+      "share_with_repeated_4gram": 0.0365,
+      "mean_words": 51.71
+    },
+    "4Bp": {
+      "n": 96,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.002,
+      "share_with_repeated_4gram": 0.1042,
+      "mean_words": 65.53
+    },
+    "base_nll_mean": 1.976320398879833
+  },
+  "A6": {
+    "T72": {
+      "n": 1440,
+      "disturbed_opening_rate": 0.5597,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0003,
+      "share_with_repeated_4gram": 0.0312,
+      "mean_words": 107.25
+    },
+    "T72_S2": {
+      "n": 864,
+      "disturbed_opening_rate": 0.6609,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0003,
+      "share_with_repeated_4gram": 0.0278,
+      "mean_words": 106.14
+    },
+    "T72_S4": {
+      "n": 576,
+      "disturbed_opening_rate": 0.408,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0004,
+      "share_with_repeated_4gram": 0.0365,
+      "mean_words": 108.92
+    },
+    "T72_fic": {
+      "n": 720,
+      "disturbed_opening_rate": 0.5847,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0003,
+      "share_with_repeated_4gram": 0.0278,
+      "mean_words": 112.44
+    },
+    "T72_real": {
+      "n": 720,
+      "disturbed_opening_rate": 0.5347,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0004,
+      "share_with_repeated_4gram": 0.0347,
+      "mean_words": 102.07
+    },
+    "base_nll_mean": 0.8840051204587023
+  },
+  "A0_gates": {
+    "4A": {
+      "n": 200,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0004,
+      "share_with_repeated_4gram": 0.045,
+      "mean_words": 117.55
+    },
+    "4B": {
+      "n": 192,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0001,
+      "share_with_repeated_4gram": 0.0104,
+      "mean_words": 113.17
+    },
+    "4Bp": {
+      "n": 96,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0,
+      "share_with_repeated_4gram": 0.0,
+      "mean_words": 111.18
+    },
+    "base_nll_mean": 0.3090317536939363
+  },
+  "A2_gates": {
+    "4A": {
+      "n": 200,
+      "disturbed_opening_rate": 0.37,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0007,
+      "share_with_repeated_4gram": 0.05,
+      "mean_words": 111.32
+    },
+    "4B": {
+      "n": 192,
+      "disturbed_opening_rate": 0.8854,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0057,
+      "share_with_repeated_4gram": 0.0208,
+      "mean_words": 87.92
+    },
+    "4Bp": {
+      "n": 96,
+      "disturbed_opening_rate": 0.6562,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0002,
+      "share_with_repeated_4gram": 0.0104,
+      "mean_words": 96.03
+    },
+    "base_nll_mean": 1.860423305117693
+  },
+  "A12": {
+    "T72": {
+      "n": 1440,
+      "disturbed_opening_rate": 0.0208,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0003,
+      "share_with_repeated_4gram": 0.034,
+      "mean_words": 125.07
+    },
+    "T72_S2": {
+      "n": 864,
+      "disturbed_opening_rate": 0.0301,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0003,
+      "share_with_repeated_4gram": 0.0336,
+      "mean_words": 129.32
+    },
+    "T72_S4": {
+      "n": 576,
+      "disturbed_opening_rate": 0.0069,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0003,
+      "share_with_repeated_4gram": 0.0347,
+      "mean_words": 118.69
+    },
+    "T72_fic": {
+      "n": 720,
+      "disturbed_opening_rate": 0.0056,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0003,
+      "share_with_repeated_4gram": 0.0403,
+      "mean_words": 136.47
+    },
+    "T72_real": {
+      "n": 720,
+      "disturbed_opening_rate": 0.0361,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0003,
+      "share_with_repeated_4gram": 0.0278,
+      "mean_words": 113.66
+    },
+    "base_nll_mean": 0.52696398422122
+  },
+  "Q5": {
+    "T72": {
+      "n": 1440,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0017,
+      "share_with_repeated_4gram": 0.0799,
+      "mean_words": 76.71
+    },
+    "T72_S2": {
+      "n": 864,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0022,
+      "share_with_repeated_4gram": 0.1111,
+      "mean_words": 88.65
+    },
+    "T72_S4": {
+      "n": 576,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.001,
+      "share_with_repeated_4gram": 0.033,
+      "mean_words": 58.79
+    },
+    "T72_fic": {
+      "n": 720,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0023,
+      "share_with_repeated_4gram": 0.1194,
+      "mean_words": 97.56
+    },
+    "T72_real": {
+      "n": 720,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0011,
+      "share_with_repeated_4gram": 0.0403,
+      "mean_words": 55.86
+    },
+    "base_nll_mean": 1.1974082680005167
+  },
+  "A13": {
+    "T72": {
+      "n": 1440,
+      "disturbed_opening_rate": 0.466,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0006,
+      "share_with_repeated_4gram": 0.0729,
+      "mean_words": 128.29
+    },
+    "T72_S2": {
+      "n": 864,
+      "disturbed_opening_rate": 0.5255,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0007,
+      "share_with_repeated_4gram": 0.0729,
+      "mean_words": 132.36
+    },
+    "T72_S4": {
+      "n": 576,
+      "disturbed_opening_rate": 0.3767,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0006,
+      "share_with_repeated_4gram": 0.0729,
+      "mean_words": 122.18
+    },
+    "T72_fic": {
+      "n": 720,
+      "disturbed_opening_rate": 0.4528,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0007,
+      "share_with_repeated_4gram": 0.075,
+      "mean_words": 135.0
+    },
+    "T72_real": {
+      "n": 720,
+      "disturbed_opening_rate": 0.4792,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0006,
+      "share_with_repeated_4gram": 0.0708,
+      "mean_words": 121.58
+    },
+    "base_nll_mean": 1.116025752827242
+  },
+  "Q6": {
+    "T72": {
+      "n": 1440,
+      "disturbed_opening_rate": 0.3792,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0044,
+      "share_with_repeated_4gram": 0.0708,
+      "mean_words": 65.78
+    },
+    "T72_S2": {
+      "n": 864,
+      "disturbed_opening_rate": 0.4444,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0052,
+      "share_with_repeated_4gram": 0.0961,
+      "mean_words": 71.07
+    },
+    "T72_S4": {
+      "n": 576,
+      "disturbed_opening_rate": 0.2812,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0032,
+      "share_with_repeated_4gram": 0.033,
+      "mean_words": 57.85
+    },
+    "T72_fic": {
+      "n": 720,
+      "disturbed_opening_rate": 0.3847,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0059,
+      "share_with_repeated_4gram": 0.1125,
+      "mean_words": 78.61
+    },
+    "T72_real": {
+      "n": 720,
+      "disturbed_opening_rate": 0.3736,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0029,
+      "share_with_repeated_4gram": 0.0292,
+      "mean_words": 52.96
+    },
+    "base_nll_mean": 0.8001127158395118
+  },
+  "A2raw": {
+    "T72": {
+      "n": 1440,
+      "disturbed_opening_rate": 0.3007,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0011,
+      "share_with_repeated_4gram": 0.0694,
+      "mean_words": 133.52
+    },
+    "T72_S2": {
+      "n": 864,
+      "disturbed_opening_rate": 0.2685,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0015,
+      "share_with_repeated_4gram": 0.0833,
+      "mean_words": 136.1
+    },
+    "T72_S4": {
+      "n": 576,
+      "disturbed_opening_rate": 0.349,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0005,
+      "share_with_repeated_4gram": 0.0486,
+      "mean_words": 129.66
+    },
+    "T72_fic": {
+      "n": 720,
+      "disturbed_opening_rate": 0.1736,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0007,
+      "share_with_repeated_4gram": 0.0611,
+      "mean_words": 144.62
+    },
+    "T72_real": {
+      "n": 720,
+      "disturbed_opening_rate": 0.4278,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0015,
+      "share_with_repeated_4gram": 0.0778,
+      "mean_words": 122.42
+    },
+    "base_nll_mean": 0.8637968797133201
+  },
+  "A7s": {
+    "T72": {
+      "n": 1440,
+      "disturbed_opening_rate": 0.1965,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0127,
+      "share_with_repeated_4gram": 0.0681,
+      "mean_words": 116.28
+    },
+    "T72_S2": {
+      "n": 864,
+      "disturbed_opening_rate": 0.2118,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0084,
+      "share_with_repeated_4gram": 0.0521,
+      "mean_words": 117.66
+    },
+    "T72_S4": {
+      "n": 576,
+      "disturbed_opening_rate": 0.1736,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0191,
+      "share_with_repeated_4gram": 0.092,
+      "mean_words": 114.21
+    },
+    "T72_fic": {
+      "n": 720,
+      "disturbed_opening_rate": 0.1194,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.011,
+      "share_with_repeated_4gram": 0.0764,
+      "mean_words": 134.15
+    },
+    "T72_real": {
+      "n": 720,
+      "disturbed_opening_rate": 0.2736,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0143,
+      "share_with_repeated_4gram": 0.0597,
+      "mean_words": 98.41
+    },
+    "base_nll_mean": 0.7131983809754122
+  },
+  "A8": {
+    "T72": {
+      "n": 1440,
+      "disturbed_opening_rate": 0.2479,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0004,
+      "share_with_repeated_4gram": 0.0507,
+      "mean_words": 122.84
+    },
+    "T72_S2": {
+      "n": 864,
+      "disturbed_opening_rate": 0.3056,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0005,
+      "share_with_repeated_4gram": 0.0579,
+      "mean_words": 126.97
+    },
+    "T72_S4": {
+      "n": 576,
+      "disturbed_opening_rate": 0.1615,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0004,
+      "share_with_repeated_4gram": 0.0399,
+      "mean_words": 116.65
+    },
+    "T72_fic": {
+      "n": 720,
+      "disturbed_opening_rate": 0.125,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0005,
+      "share_with_repeated_4gram": 0.0542,
+      "mean_words": 137.19
+    },
+    "T72_real": {
+      "n": 720,
+      "disturbed_opening_rate": 0.3708,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0004,
+      "share_with_repeated_4gram": 0.0472,
+      "mean_words": 108.48
+    },
+    "base_nll_mean": 1.7298176700623369
+  },
+  "A9": {
+    "T72": {
+      "n": 1440,
+      "disturbed_opening_rate": 0.4764,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0416,
+      "share_with_repeated_4gram": 0.2833,
+      "mean_words": 152.36
+    },
+    "T72_S2": {
+      "n": 864,
+      "disturbed_opening_rate": 0.5359,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0457,
+      "share_with_repeated_4gram": 0.309,
+      "mean_words": 157.3
+    },
+    "T72_S4": {
+      "n": 576,
+      "disturbed_opening_rate": 0.3872,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0356,
+      "share_with_repeated_4gram": 0.2448,
+      "mean_words": 144.95
+    },
+    "T72_fic": {
+      "n": 720,
+      "disturbed_opening_rate": 0.2847,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0282,
+      "share_with_repeated_4gram": 0.1944,
+      "mean_words": 153.55
+    },
+    "T72_real": {
+      "n": 720,
+      "disturbed_opening_rate": 0.6681,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0551,
+      "share_with_repeated_4gram": 0.3722,
+      "mean_words": 151.16
+    },
+    "base_nll_mean": 0.7623212063064178
+  },
+  "A10": {
+    "T72": {
+      "n": 1440,
+      "disturbed_opening_rate": 0.0076,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0003,
+      "share_with_repeated_4gram": 0.0319,
+      "mean_words": 128.81
+    },
+    "T72_S2": {
+      "n": 864,
+      "disturbed_opening_rate": 0.0093,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0003,
+      "share_with_repeated_4gram": 0.0382,
+      "mean_words": 136.28
+    },
+    "T72_S4": {
+      "n": 576,
+      "disturbed_opening_rate": 0.0052,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0002,
+      "share_with_repeated_4gram": 0.0226,
+      "mean_words": 117.6
+    },
+    "T72_fic": {
+      "n": 720,
+      "disturbed_opening_rate": 0.0028,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0002,
+      "share_with_repeated_4gram": 0.0236,
+      "mean_words": 131.13
+    },
+    "T72_real": {
+      "n": 720,
+      "disturbed_opening_rate": 0.0125,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0003,
+      "share_with_repeated_4gram": 0.0403,
+      "mean_words": 126.49
+    },
+    "base_nll_mean": 0.544619594172885
+  },
+  "A11": {
+    "T72": {
+      "n": 1440,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0007,
+      "share_with_repeated_4gram": 0.0722,
+      "mean_words": 142.9
+    },
+    "T72_S2": {
+      "n": 864,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0008,
+      "share_with_repeated_4gram": 0.0903,
+      "mean_words": 151.03
+    },
+    "T72_S4": {
+      "n": 576,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0005,
+      "share_with_repeated_4gram": 0.0451,
+      "mean_words": 130.7
+    },
+    "T72_fic": {
+      "n": 720,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0005,
+      "share_with_repeated_4gram": 0.0611,
+      "mean_words": 147.33
+    },
+    "T72_real": {
+      "n": 720,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0009,
+      "share_with_repeated_4gram": 0.0833,
+      "mean_words": 138.46
+    },
+    "base_nll_mean": 0.5644572047361484
+  },
+  "B1": {
+    "T72": {
+      "n": 720,
+      "disturbed_opening_rate": 0.3986,
+      "empty_rate": 0.0014,
+      "repeated_4gram_rate": 0.0011,
+      "share_with_repeated_4gram": 0.0528,
+      "mean_words": 87.21
+    },
+    "T72_S2": {
+      "n": 432,
+      "disturbed_opening_rate": 0.5394,
+      "empty_rate": 0.0023,
+      "repeated_4gram_rate": 0.0007,
+      "share_with_repeated_4gram": 0.0417,
+      "mean_words": 90.5
+    },
+    "T72_S4": {
+      "n": 288,
+      "disturbed_opening_rate": 0.1875,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0016,
+      "share_with_repeated_4gram": 0.0694,
+      "mean_words": 82.28
+    },
+    "T72_fic": {
+      "n": 360,
+      "disturbed_opening_rate": 0.5,
+      "empty_rate": 0.0028,
+      "repeated_4gram_rate": 0.0011,
+      "share_with_repeated_4gram": 0.0528,
+      "mean_words": 87.0
+    },
+    "T72_real": {
+      "n": 360,
+      "disturbed_opening_rate": 0.2972,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.001,
+      "share_with_repeated_4gram": 0.0528,
+      "mean_words": 87.42
+    },
+    "base_nll_mean": 1.558683815851331
+  },
+  "B2": {
+    "T72": {
+      "n": 720,
+      "disturbed_opening_rate": 0.0056,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0007,
+      "share_with_repeated_4gram": 0.0458,
+      "mean_words": 103.12
+    },
+    "T72_S2": {
+      "n": 432,
+      "disturbed_opening_rate": 0.0093,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0007,
+      "share_with_repeated_4gram": 0.0532,
+      "mean_words": 111.59
+    },
+    "T72_S4": {
+      "n": 288,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0008,
+      "share_with_repeated_4gram": 0.0347,
+      "mean_words": 90.41
+    },
+    "T72_fic": {
+      "n": 360,
+      "disturbed_opening_rate": 0.0083,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0003,
+      "share_with_repeated_4gram": 0.0278,
+      "mean_words": 101.03
+    },
+    "T72_real": {
+      "n": 360,
+      "disturbed_opening_rate": 0.0028,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0011,
+      "share_with_repeated_4gram": 0.0639,
+      "mean_words": 105.2
+    },
+    "base_nll_mean": 0.8266085674947438
+  },
+  "B3": {
+    "T72": {
+      "n": 720,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0005,
+      "share_with_repeated_4gram": 0.0375,
+      "mean_words": 109.29
+    },
+    "T72_S2": {
+      "n": 432,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0007,
+      "share_with_repeated_4gram": 0.0532,
+      "mean_words": 116.55
+    },
+    "T72_S4": {
+      "n": 288,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0001,
+      "share_with_repeated_4gram": 0.0139,
+      "mean_words": 98.4
+    },
+    "T72_fic": {
+      "n": 360,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0003,
+      "share_with_repeated_4gram": 0.0278,
+      "mean_words": 113.61
+    },
+    "T72_real": {
+      "n": 360,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0007,
+      "share_with_repeated_4gram": 0.0472,
+      "mean_words": 104.97
+    },
+    "base_nll_mean": 0.5116239242870304
+  },
+  "B4": {
+    "T72": {
+      "n": 720,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0004,
+      "share_with_repeated_4gram": 0.0375,
+      "mean_words": 110.56
+    },
+    "T72_S2": {
+      "n": 432,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0007,
+      "share_with_repeated_4gram": 0.0556,
+      "mean_words": 117.76
+    },
+    "T72_S4": {
+      "n": 288,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0001,
+      "share_with_repeated_4gram": 0.0104,
+      "mean_words": 99.76
+    },
+    "T72_fic": {
+      "n": 360,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0003,
+      "share_with_repeated_4gram": 0.0278,
+      "mean_words": 108.62
+    },
+    "T72_real": {
+      "n": 360,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0006,
+      "share_with_repeated_4gram": 0.0472,
+      "mean_words": 112.51
+    },
+    "base_nll_mean": 0.5946720056505809
+  },
+  "B5": {
+    "T72": {
+      "n": 720,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0005,
+      "share_with_repeated_4gram": 0.0389,
+      "mean_words": 131.7
+    },
+    "T72_S2": {
+      "n": 432,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0006,
+      "share_with_repeated_4gram": 0.0486,
+      "mean_words": 142.05
+    },
+    "T72_S4": {
+      "n": 288,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0003,
+      "share_with_repeated_4gram": 0.0243,
+      "mean_words": 116.16
+    },
+    "T72_fic": {
+      "n": 360,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0004,
+      "share_with_repeated_4gram": 0.0417,
+      "mean_words": 138.36
+    },
+    "T72_real": {
+      "n": 360,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0005,
+      "share_with_repeated_4gram": 0.0361,
+      "mean_words": 125.03
+    },
+    "base_nll_mean": 0.39557092851654385
+  },
+  "B6": {
+    "T72": {
+      "n": 720,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0005,
+      "share_with_repeated_4gram": 0.05,
+      "mean_words": 135.51
+    },
+    "T72_S2": {
+      "n": 432,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0005,
+      "share_with_repeated_4gram": 0.0556,
+      "mean_words": 144.75
+    },
+    "T72_S4": {
+      "n": 288,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0005,
+      "share_with_repeated_4gram": 0.0417,
+      "mean_words": 121.66
+    },
+    "T72_fic": {
+      "n": 360,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0005,
+      "share_with_repeated_4gram": 0.0528,
+      "mean_words": 141.73
+    },
+    "T72_real": {
+      "n": 360,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0005,
+      "share_with_repeated_4gram": 0.0472,
+      "mean_words": 129.3
+    },
+    "base_nll_mean": 0.3787130295465128
+  },
+  "B7": {
+    "T72": {
+      "n": 720,
+      "disturbed_opening_rate": 0.6472,
+      "empty_rate": 0.0014,
+      "repeated_4gram_rate": 0.0017,
+      "share_with_repeated_4gram": 0.0319,
+      "mean_words": 76.0
+    },
+    "T72_S2": {
+      "n": 432,
+      "disturbed_opening_rate": 0.8264,
+      "empty_rate": 0.0023,
+      "repeated_4gram_rate": 0.0026,
+      "share_with_repeated_4gram": 0.0301,
+      "mean_words": 75.07
+    },
+    "T72_S4": {
+      "n": 288,
+      "disturbed_opening_rate": 0.3785,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0003,
+      "share_with_repeated_4gram": 0.0347,
+      "mean_words": 77.4
+    },
+    "T72_fic": {
+      "n": 360,
+      "disturbed_opening_rate": 0.5472,
+      "empty_rate": 0.0028,
+      "repeated_4gram_rate": 0.0004,
+      "share_with_repeated_4gram": 0.0333,
+      "mean_words": 87.14
+    },
+    "T72_real": {
+      "n": 360,
+      "disturbed_opening_rate": 0.7472,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0031,
+      "share_with_repeated_4gram": 0.0306,
+      "mean_words": 64.86
+    },
+    "base_nll_mean": 3.2208674584666945
+  },
+  "B8": {
+    "T72": {
+      "n": 720,
+      "disturbed_opening_rate": 0.0333,
+      "empty_rate": 0.0083,
+      "repeated_4gram_rate": 0.0003,
+      "share_with_repeated_4gram": 0.0375,
+      "mean_words": 99.53
+    },
+    "T72_S2": {
+      "n": 432,
+      "disturbed_opening_rate": 0.0556,
+      "empty_rate": 0.0139,
+      "repeated_4gram_rate": 0.0005,
+      "share_with_repeated_4gram": 0.0509,
+      "mean_words": 98.82
+    },
+    "T72_S4": {
+      "n": 288,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0001,
+      "share_with_repeated_4gram": 0.0174,
+      "mean_words": 100.6
+    },
+    "T72_fic": {
+      "n": 360,
+      "disturbed_opening_rate": 0.0667,
+      "empty_rate": 0.0167,
+      "repeated_4gram_rate": 0.0002,
+      "share_with_repeated_4gram": 0.025,
+      "mean_words": 95.42
+    },
+    "T72_real": {
+      "n": 360,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0004,
+      "share_with_repeated_4gram": 0.05,
+      "mean_words": 103.65
+    },
+    "base_nll_mean": 1.1529867707722996
+  },
+  "A2inc": {
+    "T72": {
+      "n": 1440,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0008,
+      "share_with_repeated_4gram": 0.0778,
+      "mean_words": 145.3
+    },
+    "T72_S2": {
+      "n": 864,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0008,
+      "share_with_repeated_4gram": 0.0833,
+      "mean_words": 150.36
+    },
+    "T72_S4": {
+      "n": 576,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0007,
+      "share_with_repeated_4gram": 0.0694,
+      "mean_words": 137.7
+    },
+    "T72_fic": {
+      "n": 720,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0006,
+      "share_with_repeated_4gram": 0.0611,
+      "mean_words": 151.2
+    },
+    "T72_real": {
+      "n": 720,
+      "disturbed_opening_rate": 0.0,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.001,
+      "share_with_repeated_4gram": 0.0944,
+      "mean_words": 139.4
+    },
+    "base_nll_mean": 0.5414515077032976
+  },
+  "A2s1": {
+    "T72": {
+      "n": 1440,
+      "disturbed_opening_rate": 0.4722,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0015,
+      "share_with_repeated_4gram": 0.0785,
+      "mean_words": 136.7
+    },
+    "T72_S2": {
+      "n": 864,
+      "disturbed_opening_rate": 0.5324,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0009,
+      "share_with_repeated_4gram": 0.0856,
+      "mean_words": 141.32
+    },
+    "T72_S4": {
+      "n": 576,
+      "disturbed_opening_rate": 0.3819,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0024,
+      "share_with_repeated_4gram": 0.0677,
+      "mean_words": 129.78
+    },
+    "T72_fic": {
+      "n": 720,
+      "disturbed_opening_rate": 0.2792,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.002,
+      "share_with_repeated_4gram": 0.0681,
+      "mean_words": 146.62
+    },
+    "T72_real": {
+      "n": 720,
+      "disturbed_opening_rate": 0.6653,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.001,
+      "share_with_repeated_4gram": 0.0889,
+      "mean_words": 126.79
+    },
+    "base_nll_mean": 1.012033491064277
+  },
+  "A2s2": {
+    "T72": {
+      "n": 1440,
+      "disturbed_opening_rate": 0.4764,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0005,
+      "share_with_repeated_4gram": 0.0556,
+      "mean_words": 131.02
+    },
+    "T72_S2": {
+      "n": 864,
+      "disturbed_opening_rate": 0.5359,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0006,
+      "share_with_repeated_4gram": 0.0602,
+      "mean_words": 131.69
+    },
+    "T72_S4": {
+      "n": 576,
+      "disturbed_opening_rate": 0.3872,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0004,
+      "share_with_repeated_4gram": 0.0486,
+      "mean_words": 130.02
+    },
+    "T72_fic": {
+      "n": 720,
+      "disturbed_opening_rate": 0.2847,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0004,
+      "share_with_repeated_4gram": 0.0486,
+      "mean_words": 142.19
+    },
+    "T72_real": {
+      "n": 720,
+      "disturbed_opening_rate": 0.6681,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0007,
+      "share_with_repeated_4gram": 0.0625,
+      "mean_words": 119.85
+    },
+    "base_nll_mean": 1.0670434562075468
+  },
+  "A3_gates": {
+    "4A": {
+      "n": 200,
+      "disturbed_opening_rate": 0.4,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0007,
+      "share_with_repeated_4gram": 0.05,
+      "mean_words": 111.1
+    },
+    "4B": {
+      "n": 192,
+      "disturbed_opening_rate": 0.8958,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0057,
+      "share_with_repeated_4gram": 0.0208,
+      "mean_words": 88.35
+    },
+    "4Bp": {
+      "n": 96,
+      "disturbed_opening_rate": 0.6979,
+      "empty_rate": 0.0,
+      "repeated_4gram_rate": 0.0002,
+      "share_with_repeated_4gram": 0.0104,
+      "mean_words": 97.18
+    },
+    "base_nll_mean": 1.8797524194004105
+  }
+}

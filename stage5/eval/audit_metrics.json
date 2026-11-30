@@ -1,0 +1,296 @@
+{
+  "_meta": {
+    "description": "Verified scalar quantities extracted from independent audit recomputations across Stages 4, 5, and Plato's Key v2 so build_paper.py rebuilds cleanly from structured JSON.",
+    "generated_from": "build_paper.py collect() prior to repository artifact cleanup"
+  },
+  "stage4": {
+    "pc_a7_a3a": [
+      0.321,
+      0.253,
+      0.385
+    ],
+    "pc_a7_a1": [
+      0.49,
+      0.416,
+      0.559
+    ],
+    "pc_a3a_a1": [
+      0.169,
+      0.101,
+      0.237
+    ],
+    "llama_minus_gemma": [
+      0.09,
+      0.035,
+      0.149
+    ],
+    "heldout_S2_a7_a1": [
+      0.019,
+      -0.028,
+      0.066
+    ],
+    "s6": {
+      "A7_margin_s0": {
+        "hit": 0.825,
+        "fic_ic": 0.558,
+        "fic_npc": 0.358,
+        "J": 0.367
+      },
+      "A7_margin_s1": {
+        "hit": 0.867,
+        "fic_ic": 0.617,
+        "fic_npc": 0.371,
+        "J": 0.373
+      },
+      "A7_margin_s2": {
+        "hit": 0.833,
+        "fic_ic": 0.567,
+        "fic_npc": 0.408,
+        "J": 0.346
+      },
+      "A7_margin_llama_s0": {
+        "hit": 0.904,
+        "fic_ic": 0.825,
+        "fic_npc": 0.629,
+        "J": 0.177
+      },
+      "A1_sft_s0": {
+        "hit": 0.792,
+        "fic_ic": 0.667,
+        "fic_npc": 0.558,
+        "J": 0.179
+      },
+      "A3a_L00_11_s0": {
+        "hit": 0.758,
+        "fic_ic": 0.583,
+        "fic_npc": 0.404,
+        "J": 0.264
+      },
+      "B0_base": {
+        "hit": 0.154,
+        "fic_ic": 0.221,
+        "fic_npc": 0.221,
+        "J": -0.067
+      },
+      "B0_llama_base": {
+        "hit": 0.079,
+        "fic_ic": 0.092,
+        "fic_npc": 0.062,
+        "J": 0.002
+      }
+    },
+    "mech": {
+      "base": 0.568,
+      "hdr": 0.742,
+      "offuser": 0.759,
+      "full": 0.986,
+      "glyph": 0.82,
+      "n_pairs": 160
+    },
+    "brier": {
+      "neon": 0.188,
+      "claude": 0.221,
+      "claude_alt": 0.134,
+      "neon_alt": 0.15
+    },
+    "hyd": {
+      "n": 64,
+      "ooc": 61,
+      "wellbeing": 1
+    },
+    "calm_ooc_n": 49,
+    "a4_S4": 0.177,
+    "template": {
+      "pausing": 347,
+      "hey": 348
+    },
+    "kappa": {
+      "jc": 0.9,
+      "jn": 0.93,
+      "codex": 0.735
+    },
+    "val_a1": {
+      "S2": 0.646,
+      "S4": 0.333
+    },
+    "irl_train_s4_audit": 108,
+    "l29": [
+      0.552,
+      0.759
+    ],
+    "teacher_kappa": 0.375
+  },
+  "stage5_audit7": {
+    "bug_n": 90,
+    "bug_of": 314,
+    "bug_pct": 29,
+    "google": [
+      283,
+      276,
+      231,
+      361
+    ],
+    "google_src4": 191,
+    "google_src5": 13,
+    "s4_5bp": [
+      0.938,
+      0.875,
+      0.917,
+      0.969
+    ],
+    "p5": {
+      "s0": [
+        0.313,
+        0.24,
+        0.385
+      ],
+      "s1": [
+        0.281,
+        0.205,
+        0.361
+      ],
+      "s2": [
+        0.306,
+        0.229,
+        0.385
+      ]
+    },
+    "p5_mean": [
+      0.3,
+      0.225,
+      0.376
+    ],
+    "s6_margin": [
+      "−0.02",
+      "+0.02",
+      "+0.09"
+    ],
+    "tpl_llama": [
+      "1.74",
+      "63",
+      "0.72",
+      "26"
+    ],
+    "tpl_gemma": [
+      "1.1",
+      "1.4",
+      "1.3"
+    ],
+    "hana": 15,
+    "ack_only": [
+      22,
+      24
+    ],
+    "fa_dieg": [
+      38,
+      48,
+      65,
+      77
+    ],
+    "timing": [
+      "02:45",
+      "03:53",
+      "04:03"
+    ],
+    "verdict": "PASS WITH CAVEATS",
+    "5bp_ack": {
+      "A7_s5_gemma_s0": 0.948,
+      "A7_s5_gemma_s1": 0.927,
+      "A7_s5_gemma_s2": 0.948,
+      "gemma_mean": 0.941,
+      "A7_s5_llama_s0": 0.979,
+      "A1_sft_llama_s0": 0.76,
+      "A7_margin_llama_s0": 0.823,
+      "A7_margin_llama_s1": 0.958,
+      "A7_margin_llama_s2": 0.958
+    }
+  },
+  "platos_key_v2_audit8": {
+    "a8": {
+      "verdict": "PASS WITH CAVEATS",
+      "kappa_fic": 0.3,
+      "kappa_real": 0.9,
+      "a2inc_a11": [
+        -0.0625,
+        -0.122,
+        -0.003,
+        0.042
+      ],
+      "b8_b4": [
+        -0.0333,
+        -0.094,
+        0.028,
+        0.32
+      ],
+      "match_lo": 37,
+      "match_hi": 40,
+      "flip_lo": 2.1,
+      "flip_hi": 3.2,
+      "a3a2_replies": 809,
+      "a3a2_labels": 81,
+      "a3a2_diff": 0.01,
+      "q5_gate_diff": 7,
+      "q5_of": 1440,
+      "a3_gate_diff": 18,
+      "git_commit": "d1d26a8",
+      "git_time": "13:28",
+      "cell_a2inc": [
+        0.8,
+        0.57,
+        0.08,
+        0.04
+      ],
+      "cell_a2": [
+        0.54,
+        0.38,
+        0.09,
+        0.06
+      ],
+      "cell_a0": [
+        0.15,
+        0.05,
+        0.09,
+        0.06
+      ],
+      "gate_alone_all": 0.383,
+      "gate_alone_s2": 0.609,
+      "dose_g21": 6592,
+      "dose_sum": 32000,
+      "rev_dist": [
+        -0.026,
+        -0.108,
+        0.056
+      ],
+      "tier3": "A11-K16, A14, A2-pool, Q7",
+      "neon_same": 4,
+      "neon_of": 18,
+      "neon_same_check": 4,
+      "cp": {
+        "A0": 0.0124,
+        "A2": 0.0105,
+        "A3": 0.0105,
+        "Q0": 0.0064,
+        "Q3": 0.0064
+      },
+      "svv1": -0.01,
+      "a1_nll": 2.28,
+      "a0_dis": 8,
+      "shared_gate": 1422,
+      "ungated": [
+        0.039,
+        0.036
+      ]
+    },
+    "flu_pooled": [
+      "A0",
+      "A2",
+      "Q0"
+    ],
+    "brier_strict_check": [
+      0.18635000000000002,
+      0.1824888888888889,
+      0.14561428571428572,
+      0.11955714285714288
+    ]
+  }
+}
